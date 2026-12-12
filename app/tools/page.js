@@ -5,7 +5,7 @@ import { ToolCard } from "@/components/Cards";
 export const metadata = {
   title: "Free GTA 6 Tools",
   description:
-    "100% Progress Tracker, Missable Save Checker, Money Planner, Cheat Practice Tool and Settings Wizard, each with clear English explanation.",
+    "Progress Tracker, Money Planner, Save Slot Planner, Budget Splitter, Completion Pace, Download Estimator and more free tools, each with clear English explanation.",
   alternates: { canonical: "/tools" },
 };
 
@@ -21,7 +21,7 @@ export default function ToolsPage() {
           Free <span className="gradient-text">Tools</span>
         </h1>
         <p className="sub">
-          These tools make planning easier. None of them connects to the game
+          All {tools.length} tools make planning easier. None of them connects to the game
           and none sends your data anywhere. The Progress Tracker saves your
           checklist in your own browser. Every tool page explains why and how
           to use it, so no page is just a bare tool.

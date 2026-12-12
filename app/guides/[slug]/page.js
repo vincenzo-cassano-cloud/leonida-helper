@@ -4,6 +4,10 @@ import { guides, getGuide, getRelatedGuides } from "@/lib/guides";
 import { GuideCard } from "@/components/Cards";
 import { site, disclaimerShort } from "@/lib/site";
 
+function headingId(text) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 export function generateStaticParams() {
   return guides.map((guide) => ({ slug: guide.slug }));
 }
@@ -34,7 +38,16 @@ export default async function GuidePage({ params }) {
   const { slug } = await params;
   const guide = getGuide(slug);
   if (!guide) notFound();
-  const related = getRelatedGuides(guide);
+  let related = getRelatedGuides(guide);
+  if (related.length < 3) {
+    const fillers = guides.filter(
+      (g) => g.slug !== guide.slug && g.category === guide.category && !related.includes(g)
+    );
+    related = [...related, ...fillers].slice(0, 3);
+  }
+  const index = guides.findIndex((g) => g.slug === guide.slug);
+  const prevGuide = index > 0 ? guides[index - 1] : null;
+  const nextGuide = index < guides.length - 1 ? guides[index + 1] : null;
   const base = site.url.replace(/\/$/, "");
 
   const articleLd = {
@@ -83,9 +96,22 @@ export default async function GuidePage({ params }) {
           <strong>{guide.description}</strong>
         </p>
 
+        <nav className="toc-box" aria-label="In this guide">
+          <h2>In This Guide</h2>
+          <ol>
+            {guide.sections.map((section) => (
+              <li key={section.heading}>
+                <a href={`#${headingId(section.heading)}`}>{section.heading}</a>
+              </li>
+            ))}
+            <li><a href="#quick-checklist">Quick Checklist</a></li>
+            <li><a href="#guide-faqs">Frequently Asked Questions</a></li>
+          </ol>
+        </nav>
+
         {guide.sections.map((section) => (
           <section key={section.heading}>
-            <h2>{section.heading}</h2>
+            <h2 id={headingId(section.heading)}>{section.heading}</h2>
             {section.body.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
@@ -93,7 +119,7 @@ export default async function GuidePage({ params }) {
         ))}
 
         <div className="tips-box">
-          <h2>Quick Checklist</h2>
+          <h2 id="quick-checklist">Quick Checklist</h2>
           <ul>
             {guide.tips.map((tip) => (
               <li key={tip}>{tip}</li>
@@ -102,7 +128,7 @@ export default async function GuidePage({ params }) {
         </div>
 
         <div className="faq-box">
-          <h2>Frequently Asked Questions</h2>
+          <h2 id="guide-faqs">Frequently Asked Questions</h2>
           {guide.faqs.map((faq) => (
             <div key={faq.q}>
               <h3>{faq.q}</h3>
@@ -114,6 +140,21 @@ export default async function GuidePage({ params }) {
         <div className="notice">
           <p>{disclaimerShort}</p>
         </div>
+
+        <nav className="prev-next" aria-label="More guides">
+          {prevGuide ? (
+            <Link className="prev-next-link" href={`/guides/${prevGuide.slug}`}>
+              <span className="muted">Previous guide</span>
+              <strong>{prevGuide.title}</strong>
+            </Link>
+          ) : <span />}
+          {nextGuide ? (
+            <Link className="prev-next-link next" href={`/guides/${nextGuide.slug}`}>
+              <span className="muted">Next guide</span>
+              <strong>{nextGuide.title}</strong>
+            </Link>
+          ) : <span />}
+        </nav>
 
         <p style={{ marginTop: 24 }}>
           <Link href="/guides">Back to all guides</Link> ·{" "}

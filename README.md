@@ -1,9 +1,12 @@
 # Leonida Helper — GTA 6 Guide + Tools Website
 
-Ye ek mukammal Next.js website hai: **21 English guides + 5 working tools**
-(100% Progress Tracker, Missable Save Checker, Money Planner, Cheat
-Practice Tool, Settings Wizard), search, categories, About / Contact /
-Privacy / Terms / Disclaimer pages, sitemap aur robots ke sath.
+Ye ek mukammal Next.js website hai (Ultimate version): **37 English
+guides + 10 working tools** (100% Progress Tracker, Missable Save
+Checker, Money Planner, Cheat Practice Tool, Settings Wizard, Session
+Planner, Save Slot Planner, Budget Splitter, Completion Pace Calculator,
+Download Time Estimator), search, categories, trending/featured sections,
+About / Contact / Privacy / Terms / Disclaimer pages, sitemap aur robots
+ke sath.
 
 Site ka sara content **English aur 100% original** hai. Kisi viral site ka
 content, theme, logo ya image copy nahi ki gayi. Yehi originality AdSense
@@ -111,18 +114,21 @@ Aakhir mein pages ki list ani chahiye aur koi red error nahi hona chahiye.
   `app/globals.css` poori site ka design (rang, cards, mobile menu).
   `app/sitemap.js` aur `app/robots.js` Google ke liye hain.
 - `components/` — Dobara istemal honay walay hisay: Header, Footer,
-  cards, aur `components/tools/` mein 5 tools ka asal code.
+  cards, aur `components/tools/` mein 10 tools ka asal code.
 - `lib/` — Data aur settings. **`lib/site.js` sab se ahem file hai**
-  (email aur site settings). `lib/guides.js` mein saari 21 guides ka
-  content hai. `lib/tools.js` mein tools ki list hai.
+  (email aur site settings). Guides ka content `lib/guides.js`,
+  `lib/guides-extra-a.js` aur `lib/guides-extra-b.js` mein hai (kul 37
+  guides). `lib/tools.js` mein 10 tools ki list hai.
 - `public/` — Favicon aur `ads.txt.example` (asal ads.txt approval ke
   baad bane gi, neeche dekho).
 - `package.json` — Project ki settings aur commands (`npm run dev` waghera).
 - `.env.example` — Site URL wali setting ki misaal.
 
 ### Nayi guide add karna
-`lib/guides.js` kholo, ek guide ka object copy karo, `slug`, `title` aur
-sections badal do. Naya page khud ban jayega: `/guides/tumhara-slug`.
+`lib/guides.js` (ya `lib/guides-extra-a.js` / `lib/guides-extra-b.js`)
+kholo, ek guide ka object copy karo, `slug`, `title` aur sections badal
+do. Naya page khud ban jayega: `/guides/tumhara-slug`, aur sitemap mein
+bhi khud shamil ho jayega.
 Guide hamesha apne alfaaz mein original likho, kisi site se copy mat karo.
 
 ---
