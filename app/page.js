@@ -4,6 +4,7 @@ import { tools } from "@/lib/tools";
 import { site, disclaimerShort } from "@/lib/site";
 import { ToolCard, GuideCard } from "@/components/Cards";
 import CopyChecklist from "@/components/CopyChecklist";
+import Logo from "@/components/Logo";
 
 const FAQS = [
   {
@@ -32,7 +33,7 @@ const FAQS = [
   },
   {
     q: "Is this site official?",
-    a: "No. Leonida Helper is an unofficial fan guide with original writing. It is not affiliated with Rockstar Games or Take-Two Interactive.",
+    a: "No. Leonida HQ is an unofficial fan guide with original writing. It is not affiliated with Rockstar Games or Take-Two Interactive.",
     href: "/disclaimer",
     linkText: "Read the disclaimer",
   },
@@ -84,6 +85,9 @@ export default function HomePage() {
   return (
     <div className="container">
       <section className="hero hero-ultimate">
+        <div className="hero-logo-wrap" aria-hidden="true">
+          <Logo size={118} className="hero-logo" />
+        </div>
         <span className="hero-badge">
           Unofficial Fan Guide · Original English Content · Updated {site.lastUpdated}
         </span>

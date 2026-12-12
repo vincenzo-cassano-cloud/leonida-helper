@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Page Not Found",
-  description: "The page you were looking for does not exist on Leonida Helper.",
+  description: "The page you were looking for does not exist on Leonida HQ.",
 };
 
 export default function NotFound() {

@@ -1,6 +1,6 @@
-# Leonida Helper — GTA 6 Guide + Tools Website
+# Leonida HQ — GTA 6 Guides & Tools Headquarters
 
-Ye ek mukammal Next.js website hai (Ultimate version): **37 English
+Ye ek mukammal Next.js website hai (Ultimate version, naya naam **Leonida HQ**, naya logo, sunset-neon theme aur 3D animations ke sath): **37 English
 guides + 10 working tools** (100% Progress Tracker, Missable Save
 Checker, Money Planner, Cheat Practice Tool, Settings Wizard, Session
 Planner, Save Slot Planner, Budget Splitter, Completion Pace Calculator,
@@ -89,7 +89,7 @@ browser mein ye address kholo:
 http://localhost:3000
 ```
 
-Tumhein Leonida Helper ki homepage nazar ani chahiye: hero, search,
+Tumhein Leonida HQ ki homepage nazar ani chahiye: hero, search,
 tools, guides aur FAQ ke sath. Guides aur tools par click karke check
 kar lo ke sab khul raha hai.
 

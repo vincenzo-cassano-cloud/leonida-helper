@@ -4,7 +4,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
-  "description": "Leonida Helper - unofficial GTA 6 guide and tools site in clear English",
+  "description": "Leonida HQ - unofficial GTA 6 guides and tools headquarters in clear English",
   "name": "leonida-helper",
   "private": true,
   "scripts": {
@@ -12,5 +12,5 @@
     "dev": "next dev",
     "start": "next start"
   },
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

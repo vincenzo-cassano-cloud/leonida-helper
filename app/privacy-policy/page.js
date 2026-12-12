@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 export const metadata = {
   title: "Privacy Policy",
   description:
-    "How Leonida Helper handles data, cookies, Google AdSense advertising cookies, analytics and affiliate links.",
+    "How Leonida HQ handles data, cookies, Google AdSense advertising cookies, analytics and affiliate links.",
   alternates: { canonical: "/privacy-policy" },
 };
 

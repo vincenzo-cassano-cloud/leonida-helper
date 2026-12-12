@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 export const metadata = {
   title: "Contact",
   description:
-    "Contact Leonida Helper with corrections, questions or suggestions about our GTA 6 guides and tools.",
+    "Contact Leonida HQ with corrections, questions or suggestions about our GTA 6 guides and tools.",
   alternates: { canonical: "/contact" },
 };
 

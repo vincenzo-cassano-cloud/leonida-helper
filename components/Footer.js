@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { site, disclaimerShort } from "@/lib/site";
 import { tools } from "@/lib/tools";
+import Logo from "@/components/Logo";
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div>
-          <strong>{site.name}</strong>
+          <span className="footer-brand"><Logo size={40} /><strong>{site.name}</strong></span>
           <p>{site.tagline}</p>
           <p className="muted">Last updated: {site.lastUpdated}</p>
         </div>

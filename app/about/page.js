@@ -4,9 +4,9 @@ import { guides } from "@/lib/guides";
 import { tools } from "@/lib/tools";
 
 export const metadata = {
-  title: "About Leonida Helper",
+  title: "About Leonida HQ",
   description:
-    "What Leonida Helper is, who it helps, how its original guides and tools are made, and its unofficial status.",
+    "What Leonida HQ is, who it helps, how its original guides and tools are made, and its unofficial status.",
   alternates: { canonical: "/about" },
 };
 

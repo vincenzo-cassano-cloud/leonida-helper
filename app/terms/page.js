@@ -4,7 +4,7 @@ import { site, disclaimerShort } from "@/lib/site";
 export const metadata = {
   title: "Terms of Use",
   description:
-    "The terms for using Leonida Helper guides and tools, including accuracy, acceptable use and liability.",
+    "The terms for using Leonida HQ guides and tools, including accuracy, acceptable use and liability.",
   alternates: { canonical: "/terms" },
 };
 

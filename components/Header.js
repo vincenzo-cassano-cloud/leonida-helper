@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import Logo from "@/components/Logo";
 
 const links = [
   { href: "/", label: "Home" },
@@ -19,10 +20,10 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label={`${site.name} home`}>
-          <span className="brand-mark" aria-hidden="true" />
+          <Logo size={46} />
           <span>
             <strong>{site.name}</strong>
-            <small>Unofficial GTA 6 Guide</small>
+            <small>Unofficial GTA 6 Guides &amp; Tools HQ</small>
           </span>
         </Link>
         <button

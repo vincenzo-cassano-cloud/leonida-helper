@@ -5,7 +5,7 @@ import { GuideCard, ToolCard } from "@/components/Cards";
 
 export const metadata = {
   title: "Search Guides and Tools",
-  description: "Search every Leonida Helper guide and tool in one place.",
+  description: "Search every Leonida HQ guide and tool in one place.",
   alternates: { canonical: "/search" },
 };
 

@@ -4,7 +4,7 @@ import { site, disclaimerShort } from "@/lib/site";
 export const metadata = {
   title: "Disclaimer",
   description:
-    "Leonida Helper is an unofficial fan guide, not affiliated with Rockstar Games or Take-Two Interactive.",
+    "Leonida HQ is an unofficial fan guide, not affiliated with Rockstar Games or Take-Two Interactive.",
   alternates: { canonical: "/disclaimer" },
 };
 

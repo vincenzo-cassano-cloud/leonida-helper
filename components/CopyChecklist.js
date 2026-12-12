@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const CHECKLIST = `Leonida Helper - Beginner Checklist
+const CHECKLIST = `Leonida HQ - Beginner Checklist
 [ ] Make a manual save before every major mission
 [ ] Keep three save slots: current, backup, old safe point
 [ ] Spend in order: needs, improvements, style

@@ -90,7 +90,7 @@ export default async function GuidePage({ params }) {
         <h1>{guide.title}</h1>
         <p className="meta">
           Updated {guide.updated} · {guide.readingTime} min read · Leonida
-          Helper (unofficial fan guide)
+          HQ (unofficial fan guide)
         </p>
         <p>
           <strong>{guide.description}</strong>
