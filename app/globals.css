@@ -578,3 +578,154 @@ body {
   .tool-panel:hover, .btn:hover, .btn:active, .chip:hover, .main-nav a:hover,
   .trending-item:hover .trending-rank { transform: none !important; }
 }
+
+/* ===== Loading splash (full load / refresh) ===== */
+.splash {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(700px 420px at 50% 32%, rgba(255, 46, 126, 0.28), transparent 65%),
+    radial-gradient(600px 400px at 80% 85%, rgba(25, 227, 255, 0.16), transparent 65%),
+    linear-gradient(180deg, #050816, #120826);
+  perspective: 900px;
+  /* Fallback: auto-hide even if JS never runs */
+  animation: splashAutoHide 0.5s ease 1.9s forwards;
+}
+.splash-exit {
+  pointer-events: none;
+  animation: splashExit 0.45s cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+}
+@keyframes splashAutoHide {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+@keyframes splashExit {
+  from { opacity: 1; transform: scale(1) rotateX(0); }
+  to { opacity: 0; transform: scale(1.06) rotateX(7deg); visibility: hidden; }
+}
+.splash-inner {
+  text-align: center; padding: 24px;
+  transform-style: preserve-3d;
+  animation: splashIn 0.55s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+@keyframes splashIn {
+  from { opacity: 0; transform: translateY(26px) rotateX(16deg) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+}
+.splash-ring {
+  position: relative; width: 132px; height: 132px; margin: 0 auto;
+  display: grid; place-items: center;
+}
+.splash-ring::before,
+.splash-ring::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, #ffc53d, #ff7a3d, #ff2e7e, #7c3aed, #19e3ff, #ffc53d);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  animation: splashRingSpin 1.6s linear infinite;
+}
+.splash-ring::after {
+  inset: 9px; opacity: 0.55;
+  animation: splashRingSpin 2.6s linear infinite reverse;
+}
+@keyframes splashRingSpin { to { transform: rotate(360deg); } }
+.splash-logo {
+  animation: splashLogoFloat 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 14px 30px rgba(255, 46, 126, 0.45));
+}
+@keyframes splashLogoFloat {
+  0%, 100% { transform: translateY(0) rotateY(-7deg); }
+  50% { transform: translateY(-7px) rotateY(7deg); }
+}
+.splash-name {
+  margin: 20px 0 2px; font-size: clamp(1.7rem, 6vw, 2.5rem);
+  font-weight: 800; letter-spacing: 0.14em; color: #fff;
+  text-shadow: 0 2px 0 rgba(255, 46, 126, 0.55), 0 6px 22px rgba(25, 227, 255, 0.35);
+}
+.splash-letter {
+  display: inline-block;
+  animation: splashLetter 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+@keyframes splashLetter {
+  from { opacity: 0; transform: translateY(20px) rotateX(80deg); }
+  to { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+.splash-tag {
+  margin: 0; color: var(--muted); font-size: 0.92rem; letter-spacing: 0.06em;
+  animation: splashIn 0.5s ease 0.45s both;
+}
+.splash-bar {
+  width: min(260px, 70vw); height: 6px; margin: 22px auto 0;
+  border-radius: 999px; overflow: hidden;
+  background: rgba(196, 184, 232, 0.18);
+}
+.splash-bar-fill {
+  display: block; height: 100%; width: 100%; border-radius: inherit;
+  transform-origin: left;
+  background: linear-gradient(90deg, #ffc53d, #ff7a3d, #ff2e7e, #7c3aed, #19e3ff);
+  background-size: 200% 100%;
+  animation: splashBarFill 0.95s cubic-bezier(0.3, 0.7, 0.4, 1) forwards,
+    gradientFlow 1.2s linear infinite;
+  position: relative;
+}
+@keyframes splashBarFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ===== Click / navigation transition ===== */
+.nav-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 110;
+  pointer-events: none; opacity: 0; transition: opacity 0.25s ease;
+}
+.nav-progress.is-active { opacity: 1; }
+.nav-progress-fill {
+  display: block; height: 100%; width: 100%;
+  transform-origin: left; transform: scaleX(0);
+  background: linear-gradient(90deg, #ffc53d, #ff2e7e, #7c3aed, #19e3ff);
+  background-size: 200% 100%;
+  box-shadow: 0 0 14px rgba(255, 46, 126, 0.8);
+}
+.nav-progress.is-active .nav-progress-fill {
+  transform: scaleX(0.85);
+  transition: transform 7s cubic-bezier(0.1, 0.6, 0.2, 1);
+  animation: gradientFlow 1.2s linear infinite;
+}
+.nav-progress.is-finishing { opacity: 0; transition: opacity 0.3s ease 0.12s; }
+.nav-progress.is-finishing .nav-progress-fill {
+  transform: scaleX(1);
+  transition: transform 0.22s ease;
+}
+.nav-overlay {
+  position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  display: grid; place-items: center;
+  background: radial-gradient(520px 340px at 50% 45%, rgba(18, 8, 38, 0.55), rgba(5, 8, 22, 0.28) 70%, transparent);
+  animation: navOverlayIn 0.22s ease both;
+  transition: opacity 0.3s ease;
+}
+.nav-overlay.is-finishing { opacity: 0; }
+@keyframes navOverlayIn { from { opacity: 0; } to { opacity: 1; } }
+.nav-overlay-logo {
+  animation: navLogoPulse 0.75s ease-in-out infinite;
+  filter: drop-shadow(0 10px 26px rgba(255, 46, 126, 0.55));
+}
+@keyframes navLogoPulse {
+  0%, 100% { transform: scale(1) rotateY(-10deg); }
+  50% { transform: scale(1.12) rotateY(10deg); }
+}
+
+/* ===== Page entrance on every route change ===== */
+#main { perspective: 1200px; }
+#main.page-enter {
+  animation: pageEnter 0.55s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+  transform-origin: 50% 0;
+}
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(22px) rotateX(4deg) scale(0.995); }
+  to { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+}
+
+/* Reduced motion: no splash, no transitions */
+@media (prefers-reduced-motion: reduce) {
+  .splash, .nav-progress, .nav-overlay { display: none !important; }
+  #main.page-enter { animation: none !important; }
+}

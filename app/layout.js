@@ -2,6 +2,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TiltFX from "@/components/TiltFX";
+import PageTransitions from "@/components/PageTransitions";
 import { site } from "@/lib/site";
 
 export const metadata = {
@@ -50,6 +51,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <PageTransitions />
         <Header />
         <TiltFX />
         <main id="main">{children}</main>
