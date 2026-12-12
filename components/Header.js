@@ -20,10 +20,10 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label={`${site.name} home`}>
-          <Logo size={46} />
+          <Logo size={40} />
           <span>
             <strong>{site.name}</strong>
-            <small>Unofficial GTA 6 Guides &amp; Tools HQ</small>
+            <small>Unofficial GTA 6 Guides &amp; Tools</small>
           </span>
         </Link>
         <button

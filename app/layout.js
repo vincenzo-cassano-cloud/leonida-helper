@@ -1,20 +1,19 @@
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import TiltFX from "@/components/TiltFX";
 import PageTransitions from "@/components/PageTransitions";
 import { site } from "@/lib/site";
 
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} - Unofficial GTA 6 Guides & Tools Headquarters`,
-    template: `%s | ${site.name}`,
+    default: "Leonida HQ — Unofficial GTA 6 Guides & Tools",
+    template: "%s | Leonida HQ",
   },
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${site.name} - Unofficial GTA 6 Guides & Tools Headquarters`,
+    title: "Leonida HQ — Unofficial GTA 6 Guides & Tools",
     description: site.description,
     url: site.url,
     siteName: site.name,
@@ -22,7 +21,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary",
-    title: `${site.name} - Unofficial GTA 6 Guides & Tools Headquarters`,
+    title: "Leonida HQ — Unofficial GTA 6 Guides & Tools",
     description: site.description,
   },
   icons: { icon: "/favicon.svg" },
@@ -53,7 +52,6 @@ export default function RootLayout({ children }) {
         />
         <PageTransitions />
         <Header />
-        <TiltFX />
         <main id="main">{children}</main>
         <Footer />
       </body>

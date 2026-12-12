@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guides, getGuide, getRelatedGuides } from "@/lib/guides";
 import { GuideCard } from "@/components/Cards";
-import { site, disclaimerShort } from "@/lib/site";
+import { site, author, disclaimerShort } from "@/lib/site";
 
 function headingId(text) {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }) {
       title: guide.title,
       description: guide.description,
       type: "article",
+      siteName: site.name,
       url: `${site.url.replace(/\/$/, "")}/guides/${guide.slug}`,
     },
     twitter: {
@@ -56,9 +57,12 @@ export default async function GuidePage({ params }) {
     headline: guide.title,
     description: guide.description,
     dateModified: "2026-12-12",
-    author: { "@type": "Organization", name: site.name },
+    author: { "@type": "Organization", name: author },
     publisher: { "@type": "Organization", name: site.name },
-    mainEntityOfPage: `${base}/guides/${guide.slug}`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${base}/guides/${guide.slug}`,
+    },
   };
   const faqLd = {
     "@context": "https://schema.org",
@@ -88,13 +92,11 @@ export default async function GuidePage({ params }) {
         </nav>
         <p className="card-kicker">{guide.category}</p>
         <h1>{guide.title}</h1>
-        <p className="meta">
-          Updated {guide.updated} · {guide.readingTime} min read · Leonida
-          HQ (unofficial fan guide)
+        <p className="byline">
+          By {author} · Updated {guide.updated} · {guide.readingTime} min
+          read
         </p>
-        <p>
-          <strong>{guide.description}</strong>
-        </p>
+        <p className="lead-summary">{guide.description}</p>
 
         <nav className="toc-box" aria-label="In this guide">
           <h2>In This Guide</h2>
@@ -137,8 +139,19 @@ export default async function GuidePage({ params }) {
           ))}
         </div>
 
-        <div className="notice">
-          <p>{disclaimerShort}</p>
+        <div className="editorial-note">
+          <p>
+            <strong>How this guide was made:</strong> written and checked
+            by the {author}. Verified facts, reported information and
+            general advice are labelled as such, and details we cannot
+            verify are not invented. Read our{" "}
+            <Link href="/editorial-policy">Editorial Policy</Link> for the
+            full standards, and our{" "}
+            <Link href="/disclaimer">Disclaimer</Link> for the site&apos;s
+            unofficial status. Spotted an error?{" "}
+            <Link href="/contact">Tell us</Link> and we will check it.
+          </p>
+          <p className="muted">{disclaimerShort}</p>
         </div>
 
         <nav className="prev-next" aria-label="More guides">

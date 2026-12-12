@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 export const metadata = {
   title: "Contact",
   description:
-    "Contact Leonida HQ with corrections, questions or suggestions about our GTA 6 guides and tools.",
+    "Contact the Leonida HQ editorial team with corrections, questions, suggestions, or copyright and trademark concerns about our unofficial GTA 6 guides and tools.",
   alternates: { canonical: "/contact" },
 };
 
@@ -17,10 +17,11 @@ export default function ContactPage() {
           <span aria-current="page">Contact</span>
         </nav>
         <h1>Contact Us</h1>
-        <p>
-          Found an error in a guide, have a question about a tool, or want to
-          suggest a topic we should cover? We read every message and use
-          corrections to keep the guides accurate and dated.
+        <p className="lead-summary">
+          Found an error in a guide, have a question about a tool, or want
+          to suggest a topic we should cover? Email the {site.name}{" "}
+          editorial team. We read every message, and corrections are used
+          to keep the guides accurate and dated.
         </p>
         <div className="notice">
           <p>
@@ -28,24 +29,71 @@ export default function ContactPage() {
             <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
           </p>
           <p className="muted">
-            Site owner: replace this placeholder address in lib/site.js with
-            your real contact email before going live. Until then, messages
-            sent to it will not reach anyone.
+            We aim to reply to corrections and rights concerns as promptly
+            as we can. General questions are answered when time allows, and
+            common questions may be added to the relevant guide instead of
+            answered individually.
           </p>
         </div>
-        <h2>Before you write</h2>
+
+        <h2>What to include in your message</h2>
+        <ul>
+          <li>
+            <strong>Corrections:</strong> the guide or tool name, the page
+            address, what the page currently says, and what you believe is
+            correct, with a source if you have one. We check every reported
+            correction before changing a guide, as described in our{" "}
+            <Link href="/editorial-policy">Editorial Policy</Link>.
+          </li>
+          <li>
+            <strong>Tool questions:</strong> the tool name, what you
+            entered, and what result you expected, so we can reproduce the
+            problem.
+          </li>
+          <li>
+            <strong>Suggestions:</strong> the topic you would like covered
+            and what you are trying to do in the game, so the guide can be
+            written around a real need.
+          </li>
+          <li>
+            <strong>Privacy questions:</strong> what you would like to know
+            about data or cookies. Our{" "}
+            <Link href="/privacy-policy">Privacy Policy</Link> covers most
+            of this in detail.
+          </li>
+        </ul>
+
+        <h2>Copyright and trademark concerns</h2>
         <p>
-          Please include the guide or tool name and what you found, so we can
-          check it quickly. For game support, account problems or purchase
-          issues, contact the platform or store you bought from, because an
-          unofficial fan site cannot access your account. Never send passwords
-          or login codes to anyone, including us.
+          {site.name} is an unofficial fan site. All writing, design and
+          tools here are original, and we do not use Rockstar Games
+          artwork, logos or screenshots. If you are a rights holder, or
+          you believe a page on this site infringes your copyright or
+          trademark, please email us with the page address, a description
+          of the material concerned, and how to contact you. We will
+          review the concern promptly and, where a problem is confirmed,
+          correct or remove the material. Our{" "}
+          <Link href="/disclaimer">Disclaimer</Link> explains the
+          site&apos;s unofficial status and trademark position in full.
         </p>
+
+        <h2>Stay safe: what we will never ask for</h2>
         <p>
-          For copyright or trademark concerns, please write with the page
-          address and a description of the concern so it can be reviewed
-          promptly. Our <Link href="/disclaimer">Disclaimer</Link> explains
-          the site&apos;s unofficial status in full.
+          Never send passwords, login codes, payment details or account
+          recovery information to anyone, including us. We will never ask
+          for them, and no message from this site will ever need them. If
+          someone claiming to represent {site.name} asks for your password
+          or payment, it is a scam.
+        </p>
+
+        <h2>Official game and account support</h2>
+        <p>
+          As an unofficial fan site, we cannot access your game account,
+          fix purchases, recover saves, or lift bans. For account problems,
+          purchase issues, refunds or technical support with the game
+          itself, please contact the platform or store you bought from, or
+          the publisher&apos;s official support channels. They are the only
+          people who can help with your account.
         </p>
       </article>
     </div>

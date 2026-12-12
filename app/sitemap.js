@@ -14,6 +14,7 @@ export default function sitemap() {
     "/privacy-policy",
     "/terms",
     "/disclaimer",
+    "/editorial-policy",
   ].map((path) => ({
     url: `${base}${path}`,
     lastModified: new Date("2026-12-12"),

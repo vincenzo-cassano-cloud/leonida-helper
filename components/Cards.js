@@ -3,8 +3,10 @@ import Link from "next/link";
 export function ToolCard({ tool }) {
   return (
     <article className="card tool-card">
-      <p className="card-kicker">Free Tool{tool.isNew ? <span className="new-badge">New</span> : null}</p>
-      <h3>{tool.name}</h3>
+      <p className="card-kicker">Browser Tool</p>
+      <h3>
+        <Link href={tool.href}>{tool.name}</Link>
+      </h3>
       <p className="card-tagline">{tool.tagline}</p>
       <p>{tool.description}</p>
       <Link className="card-link" href={tool.href}>

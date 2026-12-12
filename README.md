@@ -1,12 +1,12 @@
-# Leonida HQ — GTA 6 Guides & Tools Headquarters
+# Leonida HQ — Unofficial GTA 6 Guides & Tools
 
-Ye ek mukammal Next.js website hai (Ultimate version, naya naam **Leonida HQ**, naya logo, sunset-neon theme aur 3D animations ke sath): **37 English
+Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **37 English
 guides + 10 working tools** (100% Progress Tracker, Missable Save
 Checker, Money Planner, Cheat Practice Tool, Settings Wizard, Session
 Planner, Save Slot Planner, Budget Splitter, Completion Pace Calculator,
-Download Time Estimator), search, categories, trending/featured sections,
-About / Contact / Privacy / Terms / Disclaimer pages, sitemap aur robots
-ke sath.
+Download Time Estimator), search, categories, Editor's Picks / recommended sections,
+About / Contact / Privacy / Terms / Disclaimer / Editorial Policy pages,
+sitemap aur robots ke sath.
 
 Site ka sara content **English aur 100% original** hai. Kisi viral site ka
 content, theme, logo ya image copy nahi ki gayi. Yehi originality AdSense
@@ -32,10 +32,11 @@ Is file mein ye TODO values apni asal values se badlo:
 AdSense publisher ID abhi kahin nahi likhni. Wo approval ke **baad**
 milti hai (neeche AdSense steps dekho).
 
-Is ke ilawa `app/privacy-policy/page.js` mein analytics aur affiliate
-walay 2 TODO paragraph hain: agar analytics/affiliate istemal karo to
-wahan naam likho, warna wo paragraph hata kar saaf likho ke istemal nahi
-karte.
+Privacy Policy mukammal likhi hui hai: is mein saaf likha hai ke abhi
+koi analytics, ads ya affiliate links nahi chal rahe, aur jab AdSense
+ads lagenge to Google cookies kaise kaam karengi. Agar baad mein
+analytics ya affiliate links lagao to Privacy Policy mein un ka naam
+zaroor add karna.
 
 ---
 
@@ -158,8 +159,9 @@ Guide hamesha apne alfaaz mein original likho, kisi site se copy mat karo.
    domain par live ho jayegi.
 6. **Email badlo:** `lib/site.js` mein `contactEmail` apna asal email
    likho, code GitHub par dobara push karo, Vercel khud redeploy kar dega.
-7. **Privacy page ke TODO** (analytics/affiliate) mukammal karo, jaisa
-   upar bataya gaya hai.
+7. **Privacy Policy check karo:** abhi is mein likha hai ke koi
+   analytics/ads/affiliate nahi hai. Jab in mein se kuch lagao, usi din
+   Privacy Policy update karo.
 
 ---
 
@@ -185,9 +187,11 @@ Apply karne se pehle ye checklist puri karo:
 - [ ] Site apne domain par live hai (Vercel wala temporary address nahi)
 - [ ] `lib/site.js` mein asal email likha hai
 - [ ] `NEXT_PUBLIC_SITE_URL` asal domain par set hai
-- [ ] Privacy Policy ke TODO mukammal hain
+- [ ] Privacy Policy asal halat se match karti hai (analytics/ads/affiliate jo bhi laga ho, wo likha ho)
 - [ ] Saaray pages khul rahe hain, koi page adhoora nahi
 - [ ] Content original hai aur updated hai (copy bilkul nahi)
+- [ ] About, Contact, Disclaimer aur Editorial Policy pages live hain
+- [ ] Koi fake download button, popup ya ad jaisa placeholder nahi hai
 - [ ] Search Console mein sitemap submit hai
 
 Phir:
