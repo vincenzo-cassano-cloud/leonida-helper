@@ -1,0 +1,77 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { guides, categories } from "@/lib/guides";
+import { GuideCard } from "@/components/Cards";
+
+export default function GuidesClient() {
+  const searchParams = useSearchParams();
+  const initialCategory = searchParams.get("category");
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState(
+    categories.includes(initialCategory) ? initialCategory : "All"
+  );
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return guides.filter((guide) => {
+      const inCategory = category === "All" || guide.category === category;
+      const inSearch =
+        !q ||
+        guide.title.toLowerCase().includes(q) ||
+        guide.description.toLowerCase().includes(q) ||
+        guide.category.toLowerCase().includes(q);
+      return inCategory && inSearch;
+    });
+  }, [query, category]);
+
+  return (
+    <>
+      <label
+        htmlFor="guide-search"
+        style={{ fontWeight: 700, display: "block", marginBottom: 6 }}
+      >
+        Search guides
+      </label>
+      <input
+        id="guide-search"
+        className="search-input"
+        type="search"
+        placeholder="Try: money, save, PC, settings..."
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+      />
+      <div className="chip-row" role="group" aria-label="Category filter">
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            className={`chip${category === cat ? " active" : ""}`}
+            onClick={() => setCategory(cat)}
+            aria-pressed={category === cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+      <p className="muted" aria-live="polite">
+        {filtered.length} guide{filtered.length === 1 ? "" : "s"} found
+      </p>
+      {filtered.length > 0 ? (
+        <div className="grid">
+          {filtered.map((guide) => (
+            <GuideCard key={guide.slug} guide={guide} />
+          ))}
+        </div>
+      ) : (
+        <div className="notice">
+          <p>
+            No guide matched that search. Try a shorter word such as money,
+            save or PC, or set the category back to All.
+          </p>
+        </div>
+      )}
+    </>
+  );
+}

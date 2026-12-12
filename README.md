@@ -1,0 +1,228 @@
+# Leonida Helper — GTA 6 Guide + Tools Website
+
+Ye ek mukammal Next.js website hai: **21 English guides + 5 working tools**
+(100% Progress Tracker, Missable Save Checker, Money Planner, Cheat
+Practice Tool, Settings Wizard), search, categories, About / Contact /
+Privacy / Terms / Disclaimer pages, sitemap aur robots ke sath.
+
+Site ka sara content **English aur 100% original** hai. Kisi viral site ka
+content, theme, logo ya image copy nahi ki gayi. Yehi originality AdSense
+approval ke liye zaroori hoti hai.
+
+---
+
+## SAB SE PEHLE: Sirf EK file badalni hai
+
+Live karne se pehle jo cheezein badalni hain, wo sab **ek hi file** mein
+hain:
+
+**File: `lib/site.js`** (project folder ke andar `lib` folder mein)
+
+Is file mein ye TODO values apni asal values se badlo:
+
+1. `contactEmail` — apna asal email likho (abhi placeholder hai).
+2. Site ka address environment variable se aata hai:
+   `NEXT_PUBLIC_SITE_URL` — domain lene ke baad isay
+   `https://www.tumhara-domain.com` set karo (neeche deploy steps mein
+   bataya hai ke kahan set karna hai).
+
+AdSense publisher ID abhi kahin nahi likhni. Wo approval ke **baad**
+milti hai (neeche AdSense steps dekho).
+
+Is ke ilawa `app/privacy-policy/page.js` mein analytics aur affiliate
+walay 2 TODO paragraph hain: agar analytics/affiliate istemal karo to
+wahan naam likho, warna wo paragraph hata kar saaf likho ke istemal nahi
+karte.
+
+---
+
+## VS Code mein site chalana (step by step)
+
+### Step 1 — ZIP extract karo (MOVE / EXTRACT)
+- `leonida-helper.zip` ko apne computer par extract karo.
+- Extract ke baad tumhein ek folder milega: **`leonida-helper`**
+- Us folder ke andar `package.json` file honi chahiye. Agar
+  `leonida-helper` ke andar ek aur `leonida-helper` folder hai, to andar
+  wala asal folder hai — usi ko istemal karo.
+
+### Step 2 — VS Code mein folder kholo (OPEN)
+- VS Code kholo.
+- **File → Open Folder** par click karo.
+- `leonida-helper` folder select karo (wo folder jis ke andar
+  `package.json` hai).
+- Left side par `app`, `components`, `lib`, `public` folders nazar anay
+  chahiyein.
+
+### Step 3 — Terminal kholo (RUN)
+- VS Code mein upar menu se **Terminal → New Terminal** kholo.
+- Terminal ke prompt mein tumhara folder path `leonida-helper` par khatam
+  hona chahiye. Agar nahi hai, to Step 2 dobara karo — ghalat folder mein
+  commands chalane se error ayega.
+- Pehle computer par **Node.js** install hona chahiye
+  (https://nodejs.org se LTS version). Check karne ke liye terminal mein
+  likho: `node -v` — version number ana chahiye.
+
+### Step 4 — Packages install karo (RUN)
+Terminal mein ye command likho aur Enter dabao:
+
+```
+npm install
+```
+
+Pehli dafa is mein kuch minute lag sakte hain. Aakhir mein error nahi ana
+chahiye. Is se `node_modules` folder ban jayega — ye normal hai.
+
+### Step 5 — Site chalao (RUN)
+Phir ye command likho:
+
+```
+npm run dev
+```
+
+Jab terminal mein `Ready` aur `http://localhost:3000` nazar aye, to
+browser mein ye address kholo:
+
+```
+http://localhost:3000
+```
+
+Tumhein Leonida Helper ki homepage nazar ani chahiye: hero, search,
+tools, guides aur FAQ ke sath. Guides aur tools par click karke check
+kar lo ke sab khul raha hai.
+
+Site band karne ke liye terminal mein **Ctrl + C** dabao.
+
+### Step 6 — Production build check (RUN, optional lekin recommended)
+Live karne se pehle ye command chala kar dekho ke koi error to nahi:
+
+```
+npm run build
+```
+
+Aakhir mein pages ki list ani chahiye aur koi red error nahi hona chahiye.
+
+---
+
+## Folders ka matlab (kis file mein kya hai)
+
+- `app/` — Saaray pages. Har folder ek page hai, maslan `app/guides/`
+  guides ka page, `app/tools/money-planner/` money planner ka page.
+  `app/page.js` homepage hai, `app/layout.js` header/footer wala frame,
+  `app/globals.css` poori site ka design (rang, cards, mobile menu).
+  `app/sitemap.js` aur `app/robots.js` Google ke liye hain.
+- `components/` — Dobara istemal honay walay hisay: Header, Footer,
+  cards, aur `components/tools/` mein 5 tools ka asal code.
+- `lib/` — Data aur settings. **`lib/site.js` sab se ahem file hai**
+  (email aur site settings). `lib/guides.js` mein saari 21 guides ka
+  content hai. `lib/tools.js` mein tools ki list hai.
+- `public/` — Favicon aur `ads.txt.example` (asal ads.txt approval ke
+  baad bane gi, neeche dekho).
+- `package.json` — Project ki settings aur commands (`npm run dev` waghera).
+- `.env.example` — Site URL wali setting ki misaal.
+
+### Nayi guide add karna
+`lib/guides.js` kholo, ek guide ka object copy karo, `slug`, `title` aur
+sections badal do. Naya page khud ban jayega: `/guides/tumhara-slug`.
+Guide hamesha apne alfaaz mein original likho, kisi site se copy mat karo.
+
+---
+
+## Live karna: Domain + Vercel (step by step)
+
+1. **Domain khareedo** kisi bharosay wali jagah se (maslan Namecheap,
+   Cloudflare ya Porkbun). Naam mein "GTA" ya "Rockstar" istemal karne se
+   bacho — ye un ke trademarks hain aur masla ban sakta hai.
+2. **GitHub par code rakho:** github.com par account banao, naya
+   repository banao, aur `leonida-helper` folder ka code wahan upload karo
+   (VS Code ke Source Control se, ya GitHub ki website se upload karke).
+   `node_modules` upload nahi karna — `.gitignore` file ye khud rok deti hai.
+3. **Vercel par deploy karo:** vercel.com par GitHub se sign in karo,
+   **Add New → Project** mein apna repository select karo, aur Deploy
+   dabao. Framework khud Next.js pehchan lega, koi setting badalne ki
+   zaroorat nahi.
+4. **Site URL set karo:** Vercel project mein **Settings → Environment
+   Variables** mein ye add karo:
+   - Name: `NEXT_PUBLIC_SITE_URL`
+   - Value: `https://www.tumhara-domain.com`
+   Phir **Deployments** se ek dafa dobara deploy (Redeploy) karo taake
+   sitemap aur links mein asal domain aye.
+5. **Domain connect karo:** Vercel project mein **Settings → Domains**
+   mein apna domain add karo. Vercel tumhein DNS records dega; wo records
+   wahan lagao jahan se domain khareeda tha. Kuch ghanton mein site tumhare
+   domain par live ho jayegi.
+6. **Email badlo:** `lib/site.js` mein `contactEmail` apna asal email
+   likho, code GitHub par dobara push karo, Vercel khud redeploy kar dega.
+7. **Privacy page ke TODO** (analytics/affiliate) mukammal karo, jaisa
+   upar bataya gaya hai.
+
+---
+
+## Google Search Console (AdSense se pehle)
+
+1. search.google.com/search-console par apna domain add karo aur verify
+   karo (Vercel/DNS se verification asaan hoti hai).
+2. **Sitemaps** mein ye submit karo: `https://www.tumhara-domain.com/sitemap.xml`
+3. Kuch din site ko index honay do. Search Console mein dekho ke pages
+   index ho rahe hain aur koi error to nahi.
+
+---
+
+## AdSense apply karna (step by step)
+
+**Pehle ye samajh lo: AdSense approval ki koi guarantee nahi hoti.**
+Google har site ko khud check karta hai. Original content, saaf pages
+aur asal visitors approval ke chances barhate hain, lekin faisla Google
+ka hota hai.
+
+Apply karne se pehle ye checklist puri karo:
+
+- [ ] Site apne domain par live hai (Vercel wala temporary address nahi)
+- [ ] `lib/site.js` mein asal email likha hai
+- [ ] `NEXT_PUBLIC_SITE_URL` asal domain par set hai
+- [ ] Privacy Policy ke TODO mukammal hain
+- [ ] Saaray pages khul rahe hain, koi page adhoora nahi
+- [ ] Content original hai aur updated hai (copy bilkul nahi)
+- [ ] Search Console mein sitemap submit hai
+
+Phir:
+
+1. google.com/adsense par account banao aur apni site add karo.
+2. Google jo verification code de, usay site mein lagana hoga. Us waqt
+   mujh se poochh lena, main bata dunga code kahan lagana hai
+   (`app/layout.js` mein).
+3. Review mein kuch din se kuch haftay lag sakte hain. Is doran site par
+   kaam jari rakho: nayi original guides add karo.
+4. **Approval ke baad:** Google tumhein publisher ID dega
+   (`pub-` se shuru hoti hai). Tab `public/ads.txt.example` ko copy karke
+   `public/ads.txt` banao aur us mein apni asal publisher ID likho.
+   **Approval se pehle fake ID kabhi mat likho.**
+5. Ads lagane ke baad bhi content original aur updated rakho. Copy kiya
+   hua content, fake download pages ya click karwane wali harkatein
+   AdSense account band karwa sakti hain.
+
+---
+
+## Ahem warnings
+
+- **Content hamesha original rakho.** Kisi site ka text, theme ya image
+  copy karna AdSense rejection aur copyright maslay dono la sakta hai.
+- **Fake download / APK / online cheat** wali cheezein site par kabhi mat
+  lagao. Ye AdSense policy ke khilaf hai.
+- **Rockstar ke logo, artwork ya screenshots** istemal mat karo. Site par
+  pehle se "unofficial fan guide" disclaimer mojood hai, usay mat hatao.
+- Guide mein jo cheez verify na ho (mission, cheat code, location),
+  usay invented detail ke sath mat likho. Date ke sath reported/general
+  advice likho, jaisa mojooda guides mein hai.
+- AdSense approval aur earning ki **koi guarantee nahi**. Traffic aur
+  waqt ke sath hi natija milta hai.
+
+---
+
+## Commands ka khulasa
+
+| Kaam | Command | Kahan chalani hai |
+|---|---|---|
+| Packages install | `npm install` | `leonida-helper` folder ke terminal mein |
+| Site chalana (test) | `npm run dev` | Phir browser mein `localhost:3000` |
+| Production check | `npm run build` | Live se pehle |
+| Production chalana | `npm run start` | Build ke baad |

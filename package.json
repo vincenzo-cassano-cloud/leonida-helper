@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "description": "Leonida Helper - unofficial GTA 6 guide and tools site in clear English",
+  "name": "leonida-helper",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "start": "next start"
+  },
+  "version": "1.0.0"
+}
