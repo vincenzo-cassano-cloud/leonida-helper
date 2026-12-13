@@ -4,12 +4,12 @@ import { site, author, disclaimerShort } from "@/lib/site";
 export const metadata = {
   title: "Editorial Policy",
   description:
-    "How Leonida HQ writes and checks its unofficial GTA 6 guides: originality, fact-checking, no invented details, dated updates, corrections, tool estimates and advertising independence.",
+    "How Leonida HQ writes and checks its unofficial GTA 6 guides: original work, honest labelling, no invented details, dated updates, corrections and advertising independence.",
   alternates: { canonical: "/editorial-policy" },
   openGraph: {
     title: "Editorial Policy",
     description:
-      "How Leonida HQ writes and checks its unofficial GTA 6 guides: originality, fact-checking, dated updates and corrections.",
+      "How Leonida HQ writes and checks its unofficial GTA 6 guides: original work, honest labelling, dated updates and corrections.",
     type: "article",
     siteName: site.name,
     url: `${site.url.replace(/\/$/, "")}/editorial-policy`,
@@ -27,9 +27,9 @@ export default function EditorialPolicyPage() {
         <h1>Editorial Policy</h1>
         <p className="meta">Last updated: {site.lastUpdated}</p>
         <p className="lead-summary">
-          This page explains how the {author} writes, checks and updates
-          the guides and tools on {site.name}, so readers can judge the
-          information for themselves.
+          This page is about how we work: how the {author} writes, checks and
+          updates the guides and tools on {site.name}. Read it and you can
+          judge for yourself how much to trust what you find here.
         </p>
         <div className="notice">
           <p>
@@ -40,126 +40,129 @@ export default function EditorialPolicyPage() {
 
         <h2>Originality</h2>
         <p>
-          Every guide on this site is original writing created for{" "}
-          {site.name}. We do not copy text, images, tables or page layouts
-          from other websites, and we do not rewrite another site&apos;s
-          guide to disguise copying. Covering the same popular topics as
-          other guide sites is normal; the words, structure, examples and
-          advice here are our own.
+          Every guide here was written for {site.name}, from scratch. We
+          don&apos;t copy text, images, tables or page layouts from other
+          websites, and we don&apos;t paraphrase someone else&apos;s guide
+          and call it ours. Covering the same popular topics as other guide
+          sites is normal — everyone writes about money and saves. The
+          words, structure, examples and advice, though, are our own.
         </p>
         <p>
-          We do not use Rockstar Games artwork, logos, screenshots, trailers
-          or other copyrighted game assets. Game and company names appear
-          only to identify the subject of the guides. Any graphics on this
-          site are original creations. If you believe material on a page
-          infringes your rights, contact us through the{" "}
-          <Link href="/contact">Contact page</Link> and we will review it
-          promptly.
+          You also won&apos;t find Rockstar Games artwork, logos,
+          screenshots, trailers or other copyrighted game assets here. Game
+          and company names appear only so you know what a guide is about,
+          and the graphics on the site are original creations. If you think
+          something on a page infringes your rights, tell us through the{" "}
+          <Link href="/contact">Contact page</Link> and we&apos;ll review
+          it promptly.
         </p>
 
         <h2>Fact-checking: verified, reported and general advice</h2>
         <p>
-          Before publication, claims in a guide are checked and labelled by
-          how certain they are:
+          Before a guide goes up, a person reads it through and checks its
+          claims, labelling each by how certain it actually is:
         </p>
         <ul>
           <li>
-            <strong>Verified:</strong> confirmed by an official source or
-            directly observable in the released game. Verified facts are
-            stated plainly.
+            <strong>Verified:</strong> confirmed by an official source, or
+            something you can see for yourself in the released game. We
+            state these plainly.
           </li>
           <li>
-            <strong>Reported:</strong> described by credible reporting but
-            not officially confirmed. Reported information is always
-            described as reported, never presented as confirmed fact.
+            <strong>Reported:</strong> covered by credible reporting, but
+            not officially confirmed. We always call it reported — never
+            quietly upgrade it to fact.
           </li>
           <li>
             <strong>General advice:</strong> planning guidance, habits and
-            judgement calls that help most players. Advice is presented as
-            advice, not as a game fact, and guides say when results depend
-            on play style, luck or platform.
+            judgement calls that help most players. It&apos;s presented as
+            advice, not as a game fact, and where results depend on your
+            play style, luck or platform, the guide says so.
           </li>
         </ul>
         <p>
-          Rumours, leaks and speculation are not published as facts. If a
-          widely shared claim cannot be verified, a guide either labels it
-          clearly as unconfirmed or leaves it out.
+          Rumours, leaks and speculation don&apos;t get published as facts.
+          If a claim is doing the rounds but we can&apos;t verify it, we
+          either label it clearly as unconfirmed or leave it out entirely.
         </p>
 
         <h2>No invented details</h2>
         <p>
-          We do not invent missions, cheat codes, collectible locations,
-          vehicle statistics, prices, release dates or any other specific
-          detail to fill a page or attract searches. Where a specific
-          detail cannot be verified, the guide says so and instead teaches
-          the reader how to check it in the game or with official sources.
-          A shorter, honest guide is worth more than a long, invented one.
+          We don&apos;t invent missions, cheat codes, collectible
+          locations, vehicle statistics, prices or release dates to fill a
+          page or chase searches. It would be easy. It would also be
+          wrong. When a detail can&apos;t be verified, the guide admits it
+          and shows you how to check for yourself, in the game or through
+          official sources. A shorter, honest guide beats a long, invented
+          one every time.
         </p>
 
         <h2>Dates, patches and updates</h2>
         <p>
-          Every guide shows the date it was last updated, and the byline
-          names the {author}. Games change after launch: patches can alter
-          money methods, fix glitches, rebalance activities or change
-          settings, and store offers and editions change by region and
-          over time. When a patch or a verified announcement affects a
-          guide, we recheck the guide, update the text and refresh its
-          date. Advice that no longer works is corrected or removed rather
-          than left online. Readers should still confirm prices, editions
-          and platform details with official sources before buying, because
-          those can change between our update and your purchase.
+          Every guide shows when it was last updated, and the byline names
+          the {author}. Dates earn their place here: patches can kill a
+          money method overnight, fix a glitch, rebalance an activity or
+          shuffle settings around, while store offers and editions drift by
+          region and over time. When a patch or a verified announcement
+          affects a guide, we recheck it, update the text and refresh the
+          date. Advice that no longer works gets corrected or removed, not
+          left sitting there. One request, though — before you buy, confirm
+          prices, editions and platform details with official sources.
+          Things can change between our update and your purchase.
         </p>
 
         <h2>Corrections</h2>
         <p>
-          We correct mistakes. If you find an error, please report it
-          through the <Link href="/contact">Contact page</Link> with the
-          page address, what the guide says, and what you believe is
-          correct. We check the report against the game and official
-          sources before changing the guide, then update the text and the
-          guide&apos;s date. Significant corrections are made in the guide
-          itself so future readers see the corrected information, not the
-          error.
+          We get things wrong sometimes, and when we do, we fix them. Found
+          an error? Send it through the{" "}
+          <Link href="/contact">Contact page</Link> with the page address,
+          what the guide says, and what you believe is right. We&apos;ll
+          check your report against the game and official sources before
+          changing anything — then update the text and the guide&apos;s
+          date. Bigger corrections are made in the guide itself, so the
+          next reader sees the right information, not the mistake.
         </p>
 
         <h2>Tools are estimates</h2>
         <p>
-          Our tools run entirely in your browser and calculate from the
-          numbers you enter. Results such as money plans, completion pace
-          and download times are estimates and planning aids, not
-          guarantees, and they do not connect to the game or read your save
-          data. Entries some tools save are stored only in your own
-          browser, as explained in our{" "}
-          <Link href="/privacy-policy">Privacy Policy</Link>. Always
-          confirm your real progress inside the game itself.
+          Our tools run entirely in your browser and work from the numbers
+          you enter. So a money plan, a completion pace, a download time —
+          those are estimates to plan around, not guarantees. The tools
+          don&apos;t connect to the game and can&apos;t read your save
+          data. Anything some of them save lives only in your own browser,
+          as our{" "}
+          <Link href="/privacy-policy">Privacy Policy</Link> explains. And
+          whatever a tracker says, your real progress is the number inside
+          the game.
         </p>
 
         <h2>Advertising independence</h2>
         <p>
-          At the date above, this site displays no advertising and contains
-          no affiliate links. If advertising is added in the future, it
-          will be clearly distinguishable from editorial content, and
-          advertisers will have no influence over what our guides say,
-          which topics we cover, or what we recommend. We do not accept
+          As of the date at the top of this page, the site carries no
+          advertising and no affiliate links. That may change one day. If
+          it does, ads will look like ads — clearly separate from the
+          guides — and advertisers won&apos;t get a say in what we write,
+          which topics we cover or what we recommend. We don&apos;t accept
           payment for favourable coverage, and any future affiliate links
-          would be disclosed beside the links and in our{" "}
+          would be disclosed next to the links and in our{" "}
           <Link href="/privacy-policy">Privacy Policy</Link>.
         </p>
 
         <h2>What we do not publish</h2>
         <p>
-          We do not provide game downloads, APKs, pirated content, online
-          cheating tools, mod menus or account sales, and we do not help
-          readers bypass platform rules. Guides about safety explain how to
-          recognise and avoid those offers, not how to use them.
+          No game downloads, APKs or pirated content. No online cheating
+          tools, mod menus or account sales. And we won&apos;t help anyone
+          bypass platform rules. When our safety guides mention those
+          offers, it&apos;s to help you recognise and avoid them — not to
+          show you how to use them.
         </p>
 
         <h2>Questions about this policy</h2>
         <p>
-          Questions about how a guide was written or checked, or about
-          this policy, are welcome through the{" "}
-          <Link href="/contact">Contact page</Link>. Background on the
-          site itself is on the <Link href="/about">About page</Link>.
+          Wondering how a particular guide was written or checked? Ask us
+          through the <Link href="/contact">Contact page</Link>. For
+          background on the site itself, the{" "}
+          <Link href="/about">About page</Link> is the place.
         </p>
       </article>
     </div>

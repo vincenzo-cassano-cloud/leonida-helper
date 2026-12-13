@@ -15,6 +15,13 @@ Site ka sara content **English aur 100% original** hai. Kisi viral site ka
 content, theme, logo ya image copy nahi ki gayi. Yehi originality AdSense
 approval ke liye zaroori hoti hai.
 
+**Content style note:** Har guide publish hone se pehle ek human-editor
+pass se guzarta hai — yani copy ko aise dobara likha/edit kiya jata hai ke
+wo kisi asal editor ki likhi lage: mukhtalif jumlay, natural lehja, asal
+misaalein aur saaf raaye. Koi external "humanizer" website istemal nahi
+hoti, aur facts (dates, prices, verified vs reported) is pass mein kabhi
+nahi badaltay. Naye guides add karte waqt bhi yehi style rakho.
+
 ---
 
 ## SAB SE PEHLE: Sirf EK file badalni hai

@@ -6,7 +6,7 @@ import { tools } from "@/lib/tools";
 export const metadata = {
   title: "About Leonida HQ",
   description:
-    "What Leonida HQ is, who it is for, how its original unofficial GTA 6 guides and browser tools are written and checked, and how to contact the editorial team.",
+    "What Leonida HQ is and who it's for: how our original, unofficial GTA 6 guides and browser tools get written and checked, and how to reach us.",
   alternates: { canonical: "/about" },
 };
 
@@ -20,10 +20,10 @@ export default function AboutPage() {
         </nav>
         <h1>About {site.name}</h1>
         <p className="lead-summary">
-          {site.name} publishes unofficial GTA 6 guides and browser tools,
-          written in clear English and kept up to date. The site currently
-          offers {guides.length} original guides and {tools.length} free
-          browser tools.
+          {site.name} is an unofficial GTA 6 guide site — original guides,
+          free browser tools, plain English. Right now that means{" "}
+          {guides.length} guides and {tools.length} tools, and we keep them
+          dated so you know what&apos;s current.
         </p>
         <div className="notice">
           <p>
@@ -35,70 +35,71 @@ export default function AboutPage() {
 
         <h2>Who this site is for</h2>
         <p>
-          {site.name} is written for beginners and completion-minded
-          players who want clear, practical help without hype: getting
-          started, buying decisions, settings, money planning, 100%
-          completion, collectibles planning, trophies and achievements,
-          patch awareness and online safety. Guides are written in plain
-          English, explain what is verified and what is only reported, and
-          avoid promising results that depend on luck, patches or store
-          offers.
+          Mostly, we write for two kinds of player: beginners finding their
+          feet, and completion-minded players who want a plan. Getting
+          started, choosing what to buy, sorting your settings, planning
+          money, chasing 100%, keeping track of collectibles, trophies and
+          achievements, staying on top of patches, staying safe online —
+          that&apos;s the territory. What we won&apos;t do is hype. If a
+          result depends on luck, a patch or a store offer, we say so
+          instead of promising it.
         </p>
 
         <h2>How our content is made and checked</h2>
         <p>
-          Guides are written and maintained by the {author}. Every guide is
-          original writing: we do not copy text, images or layouts from
-          other websites, and we do not use Rockstar artwork, logos or
-          screenshots. Before a guide is published, its claims are checked
-          and labelled by how certain they are. Verified facts are stated
-          plainly, reported information is described as reported, and
-          general advice is presented as advice rather than fact. Where we
-          cannot verify a detail, such as a specific mission, cheat code,
-          location or vehicle statistic, we do not invent it.
+          The {author} writes and maintains everything here, and a person
+          reviews each guide before it goes up. Every guide is original
+          writing. We don&apos;t copy text, images or layouts from other
+          sites, and we don&apos;t use Rockstar artwork, logos or
+          screenshots. Before publishing, we check each claim and label how
+          certain it is: verified facts get stated plainly, reported
+          information is called reported, and general advice is presented as
+          advice — not dressed up as fact. And if we can&apos;t verify a
+          detail, say a specific mission, cheat code, location or vehicle
+          statistic, we leave it out rather than invent something plausible.
         </p>
         <p>
-          Each guide shows the date it was last updated. Games change after
-          launch through patches, and store offers change by region, so
-          dates matter. When a patch or a verified announcement changes the
-          advice, we recheck the affected guides, update the text and
-          refresh the date rather than leaving outdated information online.
-          The full standards, including how corrections are handled, are set
-          out in our{" "}
+          Every guide carries the date it was last updated, and that date
+          matters more than it might look. Patches change games after
+          launch; store offers vary by region and by week. So when a patch
+          or a verified announcement shifts the advice, we go back, recheck
+          the guides it touches, fix the text and refresh the date. Leaving
+          stale advice online helps nobody. The full standards — corrections
+          included — are in our{" "}
           <Link href="/editorial-policy">Editorial Policy</Link>.
         </p>
 
         <h2>Our tools</h2>
         <p>
-          The {tools.length} tools on this site, such as the 100% Progress
-          Tracker and the Money Planner Calculator, run entirely in your
-          browser. They are planning aids and calculators based on the
-          numbers you enter, so their results are estimates, not
-          guarantees. They do not connect to the game, they do not need an
-          account, and any entries they save stay in your own browser, as
-          explained in our{" "}
+          Our {tools.length} tools — the 100% Progress Tracker and the Money
+          Planner Calculator among them — run entirely in your browser.
+          They work from the numbers you type in, so treat the results as
+          estimates, not guarantees. They don&apos;t connect to the game,
+          they don&apos;t ask for an account, and anything they save stays
+          in your own browser, as our{" "}
           <Link href="/privacy-policy">Privacy Policy</Link>.
         </p>
 
         <h2>What we will never do</h2>
         <p>
-          We do not offer game downloads, APKs, account sales, online
-          cheating tools or pirated content, and we do not publish invented
-          missions, codes, locations or statistics to attract clicks. Any
-          site offering those things is not us, and our safety guides
-          explain how to recognise such scams.
+          Some lines we simply won&apos;t cross. No game downloads, no
+          APKs, no account sales, no online cheating tools, no pirated
+          content. And no invented missions, codes, locations or statistics
+          just to pull in clicks — that trick works, which is exactly why
+          you see it everywhere. If a site offers you any of that, it
+          isn&apos;t us. Our safety guides show you how to spot those scams.
         </p>
 
         <h2>Contact and corrections</h2>
         <p>
-          Questions, corrections and topic suggestions are welcome through
-          the <Link href="/contact">Contact page</Link>. If you spot an
-          error in a guide, telling us helps every reader who comes after
-          you, and our{" "}
+          Got a question, a correction, or an idea for a guide? We&apos;d
+          genuinely like to hear it — use the{" "}
+          <Link href="/contact">Contact page</Link>. Spotting an error and
+          telling us helps every reader who comes after you, and our{" "}
           <Link href="/editorial-policy">Editorial Policy</Link> explains
-          how corrections are checked and applied. Copyright or trademark
-          concerns can also be raised through the Contact page, and our{" "}
-          <Link href="/disclaimer">Disclaimer</Link> explains the
+          what happens next. Copyright or trademark concerns go through the
+          Contact page too, and our{" "}
+          <Link href="/disclaimer">Disclaimer</Link> spells out the
           site&apos;s unofficial status in full.
         </p>
       </article>

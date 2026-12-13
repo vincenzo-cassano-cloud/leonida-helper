@@ -9,37 +9,37 @@ import { HeroArt, CategoryArt } from "@/components/Illustrations";
 const FAQS = [
   {
     q: "When is GTA 6 coming to PC?",
-    a: "No official PC release date has been announced. Any site offering a PC download or phone APK today is not an official source. Read our PC release warning guide before clicking anything.",
+    a: "There isn't one yet — no official PC date has been announced. So if a site is offering you a PC download or a phone APK today, it isn't an official source, whatever the page claims. Worth a two-minute read before you click anything:",
     href: "/guides/pc-release-fake-download-warning",
     linkText: "PC release warning guide",
   },
   {
     q: "Standard or Ultimate edition?",
-    a: "Reported prices are $79.99 for Standard and $99.99 for Ultimate; check your platform store for the current price in your region. Most beginners are well served by Standard, and our edition guide explains how to decide.",
+    a: "Reported prices are $79.99 for Standard and $99.99 for Ultimate, though your platform store has the final word for your region. For most people starting out, Standard is honestly enough. Our guide walks through the decision:",
     href: "/guides/standard-vs-ultimate-edition",
     linkText: "Edition comparison guide",
   },
   {
     q: "PS5 or Xbox Series X|S?",
-    a: "The game launched on both. Compare total cost, controller comfort, where your friends play and warranty instead of relying on unverified performance claims.",
+    a: "It launched on both, so this is less about the game and more about your setup. What will the whole thing cost you? Which controller feels right in your hands? Where do your friends play? Those answers matter more than unverified performance claims floating around online.",
     href: "/guides/ps5-vs-xbox-series-x-s",
     linkText: "Console comparison guide",
   },
   {
     q: "How do I avoid losing progress?",
-    a: "Use rotating manual saves: current progress, a backup before big moments, and an older safe point. Our Save Slot Planner helps you label every slot.",
+    a: "Rotate your manual saves instead of overwriting the same slot every time. Keep one for where you are now, one from just before a big moment, and one older save you know is safe. It takes seconds, and it has saved many playthroughs. Our planner helps you keep the slots straight:",
     href: "/tools/save-rotation",
     linkText: "Save Slot Planner",
   },
   {
     q: "Is this site official?",
-    a: "No. Leonida HQ is an unofficial fan guide with original writing. It is not affiliated with Rockstar Games or Take-Two Interactive.",
+    a: "No, and we'd rather be upfront about that. Leonida HQ is an unofficial fan guide with original writing. We're not affiliated with Rockstar Games or Take-Two Interactive.",
     href: "/disclaimer",
     linkText: "Read the disclaimer",
   },
   {
     q: "Do the tools collect my data?",
-    a: "No. The tools run in your browser. Trackers save only in your own browser storage, and nothing is sent to us.",
+    a: "No. The tools run right in your browser, and the trackers save to your own browser storage — nothing gets sent to us. Close the tab and it's still there when you come back, on that device at least.",
     href: "/privacy-policy",
     linkText: "Privacy policy",
   },
@@ -48,7 +48,7 @@ const FAQS = [
 const PATHS = [
   {
     title: "New Player Path",
-    text: "Just starting in Leonida? Follow the roadmap, learn the controls calmly and build the manual-save habit from day one.",
+    text: "New to Leonida? Start here. You'll get your bearings, learn the controls without rushing, and pick up the manual-save habit before you need it — not after.",
     links: [
       { href: "/guides/gta-6-start-here-roadmap", label: "Start Here Roadmap" },
       { href: "/guides/first-week-play-plan", label: "First Week Play Plan" },
@@ -57,7 +57,7 @@ const PATHS = [
   },
   {
     title: "Completionist Path",
-    text: "Aiming for 100%? Plan categories, pace yourself with real numbers and keep a journal so nothing gets lost.",
+    text: "Going for 100%? Then a bit of planning saves a lot of backtracking. Work category by category, pace yourself against real numbers, and keep notes so nothing slips through.",
     links: [
       { href: "/guides/hundred-percent-planning", label: "100% Planning" },
       { href: "/tools/progress-tracker", label: "Progress Tracker" },
@@ -66,7 +66,7 @@ const PATHS = [
   },
   {
     title: "Smart Buyer Path",
-    text: "Buying a console, edition or accessories? Compare total cost, avoid fakes and keep your account and money safe.",
+    text: "About to spend money — a console, an edition, maybe accessories? Compare the total cost first, steer clear of fakes, and don't hand your account details to anyone promising a shortcut.",
     links: [
       { href: "/guides/standard-vs-ultimate-edition", label: "Edition Guide" },
       { href: "/guides/budget-gaming-setup", label: "Budget Gaming Setup" },
@@ -90,10 +90,10 @@ export default function HomePage() {
         </span>
         <h1>GTA 6 guides &amp; tools, <span className="hero-accent">written clearly.</span></h1>
         <p className="lead lead-summary">
-          Leonida HQ publishes original, dated guides for GTA 6 players,
-          alongside free tools that run in your browser. We explain what is
-          known, label what is only reported, and do not offer downloads or
-          invented cheat codes.
+          Welcome to Leonida HQ. We write original, dated GTA 6 guides and
+          build free tools that run in your browser. If something&apos;s
+          confirmed, we say so. If it&apos;s only reported, we label it that
+          way. And no, we don&apos;t offer downloads or made-up cheat codes.
         </p>
         <p className="byline">
           By the {site.name} editors · Last updated {site.lastUpdated}
@@ -149,8 +149,8 @@ export default function HomePage() {
         <figure className="hero-figure">
           <HeroArt />
           <figcaption>
-            Original Leonida HQ illustration. This site uses no game artwork
-            or screenshots.
+            Our own illustration, drawn for Leonida HQ. You won&apos;t find
+            game artwork or screenshots anywhere on this site.
           </figcaption>
         </figure>
         <div className="hero-float-card hero-float-guide">
@@ -165,9 +165,10 @@ export default function HomePage() {
         </div>
         </div>
         <p className="muted hero-facts">
-          GTA VI launched on 19 November 2026 for PS5 and Xbox Series X|S. It
-          is set in Leonida, including Vice City, and follows Jason Duval and
-          Lucia Caminos. No official PC release date has been announced.
+          A quick refresher: GTA VI launched on 19 November 2026 for PS5 and
+          Xbox Series X|S. It&apos;s set in Leonida — Vice City included —
+          and follows Jason Duval and Lucia Caminos. A PC release date still
+          hasn&apos;t been announced.
         </p>
       </section>
 
@@ -189,7 +190,7 @@ export default function HomePage() {
       <section className="section" aria-labelledby="paths-heading">
         <h2 id="paths-heading">Choose Your Path</h2>
         <p className="sub">
-          Three simple routes through the site, depending on how you play.
+          Not sure where to begin? Pick the route that sounds like you.
         </p>
         <div className="grid">
           {PATHS.map((path, i) => (
@@ -211,7 +212,7 @@ export default function HomePage() {
 
       <section className="section" aria-labelledby="picks-heading">
         <h2 id="picks-heading">Editor&apos;s Picks</h2>
-        <p className="sub">Guides our editors recommend starting with.</p>
+        <p className="sub">The guides we&apos;d hand a friend first.</p>
         <div className="picks-magazine">
           <article className="picks-feature">
             <Link className="picks-feature-art" href={`/guides/${editorsPicks[0].slug}`} tabIndex={-1} aria-hidden="true">
@@ -241,9 +242,9 @@ export default function HomePage() {
       <section className="section tools-band" aria-labelledby="tools-heading">
         <h2 id="tools-heading">Free Browser Tools</h2>
         <p className="sub">
-          Practical planners and trackers that run in your browser. Each tool
-          page explains what it does and how to use it; nothing you enter is
-          sent to us.
+          Small planners and trackers that do one job each, right in your
+          browser. Every tool page explains itself as you go, and nothing you
+          type in is sent to us.
         </p>
         <div className="grid">
           {tools.map((tool) => (
@@ -257,7 +258,7 @@ export default function HomePage() {
 
       <section className="section categories-band" aria-labelledby="categories-heading">
         <h2 id="categories-heading">Browse by Category</h2>
-        <p className="sub">Jump straight to the kind of help you need.</p>
+        <p className="sub">Know what you&apos;re looking for? Jump straight to it.</p>
         <div className="grid category-grid">
           {realCategories.map((cat) => {
             const count = guides.filter((g) => g.category === cat).length;
@@ -284,8 +285,8 @@ export default function HomePage() {
       <section className="section" aria-labelledby="guides-heading">
         <h2 id="guides-heading">Recommended Guides</h2>
         <p className="sub">
-          A short selection for new players. Every guide shows when it was
-          last updated.
+          A short list for newer players. Each guide shows when it was last
+          updated, so you can judge how fresh the advice is.
         </p>
         <div className="grid">
           {recommendedGuides.map((guide) => (
@@ -300,7 +301,8 @@ export default function HomePage() {
       <section className="section" aria-labelledby="latest-heading">
         <h2 id="latest-heading">Latest Guides</h2>
         <p className="sub">
-          The most recently added guides. Site last updated {site.lastUpdated}.
+          Fresh off the desk, newest first. The site was last updated{" "}
+          {site.lastUpdated}.
         </p>
         <div className="grid">
           {latestGuides.map((guide) => (
@@ -312,7 +314,8 @@ export default function HomePage() {
       <section className="section" aria-labelledby="checklist-heading">
         <h2 id="checklist-heading">Before Your Next Session</h2>
         <p className="sub">
-          A short checklist to copy and reuse before you play.
+          Thirty seconds before you press play. Copy it, reuse it, thank
+          yourself later.
         </p>
         <CopyChecklist />
       </section>
@@ -331,12 +334,12 @@ export default function HomePage() {
         </div>
         <div className="notice editorial-note" style={{ marginTop: 24 }}>
           <p>
-            <strong>A note on updates:</strong> this site was last updated on{" "}
-            {site.lastUpdated}. After the reported 8 December 2026 patch, older
-            money tricks may no longer work, so check dates before following
-            any guide. See the{" "}
-            <Link href="/guides/patch-notes-hub">Patch Notes Hub</Link> for
-            dates and details.
+            <strong>One word of caution:</strong> this site was last updated
+            on {site.lastUpdated}. After the reported 8 December 2026 patch,
+            some older money tricks may simply have stopped working — so
+            glance at the date on a guide before you follow it. The{" "}
+            <Link href="/guides/patch-notes-hub">Patch Notes Hub</Link> keeps
+            the dates and details in one place.
           </p>
           <p>{disclaimerShort}</p>
         </div>
