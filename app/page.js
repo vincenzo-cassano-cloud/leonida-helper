@@ -88,7 +88,7 @@ export default function HomePage() {
         <span className="hero-badge">
           Unofficial fan guide · Original content · Updated {site.lastUpdated}
         </span>
-        <h1>GTA 6 guides and tools, written clearly.</h1>
+        <h1>GTA 6 guides &amp; tools, <span className="hero-accent">written clearly.</span></h1>
         <p className="lead lead-summary">
           Leonida HQ publishes original, dated guides for GTA 6 players,
           alongside free tools that run in your browser. We explain what is
@@ -138,7 +138,14 @@ export default function HomePage() {
             Browse All Guides
           </Link>
         </div>
+        <ul className="hero-stats" aria-label="Site highlights">
+          <li><strong>{guides.length}</strong> original guides</li>
+          <li><strong>{tools.length}</strong> free tools</li>
+          <li><strong>{realCategories.length}</strong> categories</li>
+          <li><strong>0</strong> downloads or fake codes</li>
+        </ul>
         </div>
+        <div className="hero-visual">
         <figure className="hero-figure">
           <HeroArt />
           <figcaption>
@@ -146,6 +153,17 @@ export default function HomePage() {
             or screenshots.
           </figcaption>
         </figure>
+        <div className="hero-float-card hero-float-guide">
+          <span className="float-label">Editor&apos;s Pick</span>
+          <Link href={`/guides/${editorsPicks[0].slug}`}>{editorsPicks[0].title}</Link>
+          <span className="float-meta">{editorsPicks[0].readingTime} min read</span>
+        </div>
+        <div className="hero-float-card hero-float-tool">
+          <span className="float-label">Free Tool</span>
+          <Link href={tools[0].href}>{tools[0].name}</Link>
+          <span className="float-meta">Runs in your browser</span>
+        </div>
+        </div>
         <p className="muted hero-facts">
           GTA VI launched on 19 November 2026 for PS5 and Xbox Series X|S. It
           is set in Leonida, including Vice City, and follows Jason Duval and
@@ -174,8 +192,9 @@ export default function HomePage() {
           Three simple routes through the site, depending on how you play.
         </p>
         <div className="grid">
-          {PATHS.map((path) => (
+          {PATHS.map((path, i) => (
             <article key={path.title} className="card path-card">
+              <span className="path-number" aria-hidden="true">{i + 1}</span>
               <h3>{path.title}</h3>
               <p>{path.text}</p>
               <ul className="path-links">
@@ -193,25 +212,33 @@ export default function HomePage() {
       <section className="section" aria-labelledby="picks-heading">
         <h2 id="picks-heading">Editor&apos;s Picks</h2>
         <p className="sub">Guides our editors recommend starting with.</p>
-        <ol className="picks-list">
-          {editorsPicks.map((guide, index) => (
-            <li key={guide.slug} className="picks-item">
-              <span className="picks-rank" aria-hidden="true">
-                {index + 1}
-              </span>
-              <div>
-                <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>
-                <p className="muted">
-                  {guide.category} · {guide.readingTime} min read · Updated{" "}
-                  {guide.updated}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="picks-magazine">
+          <article className="picks-feature">
+            <Link className="picks-feature-art" href={`/guides/${editorsPicks[0].slug}`} tabIndex={-1} aria-hidden="true">
+              <CategoryArt category={editorsPicks[0].category} title="" />
+            </Link>
+            <div className="picks-feature-body">
+              <p className="card-kicker">Top pick · {editorsPicks[0].category}</p>
+              <h3><Link href={`/guides/${editorsPicks[0].slug}`}>{editorsPicks[0].title}</Link></h3>
+              <p>{editorsPicks[0].description}</p>
+              <p className="muted">{editorsPicks[0].readingTime} min read · Updated {editorsPicks[0].updated}</p>
+            </div>
+          </article>
+          <ol className="picks-list">
+            {editorsPicks.slice(1).map((guide, index) => (
+              <li key={guide.slug} className="picks-item">
+                <span className="picks-rank" aria-hidden="true">{index + 2}</span>
+                <div>
+                  <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>
+                  <p className="muted">{guide.category} · {guide.readingTime} min read · Updated {guide.updated}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      <section className="section" aria-labelledby="tools-heading">
+      <section className="section tools-band" aria-labelledby="tools-heading">
         <h2 id="tools-heading">Free Browser Tools</h2>
         <p className="sub">
           Practical planners and trackers that run in your browser. Each tool
@@ -228,7 +255,7 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section className="section" aria-labelledby="categories-heading">
+      <section className="section categories-band" aria-labelledby="categories-heading">
         <h2 id="categories-heading">Browse by Category</h2>
         <p className="sub">Jump straight to the kind of help you need.</p>
         <div className="grid category-grid">
