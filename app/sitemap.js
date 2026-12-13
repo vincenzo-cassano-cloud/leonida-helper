@@ -17,21 +17,21 @@ export default function sitemap() {
     "/editorial-policy",
   ].map((path) => ({
     url: `${base}${path}`,
-    lastModified: new Date("2026-12-12"),
+    lastModified: new Date(site.lastUpdated),
     changeFrequency: path === "" ? "weekly" : "monthly",
     priority: path === "" ? 1 : 0.7,
   }));
 
   const guidePages = guides.map((guide) => ({
     url: `${base}/guides/${guide.slug}`,
-    lastModified: new Date("2026-12-12"),
+    lastModified: new Date(guide.updated),
     changeFrequency: "monthly",
     priority: 0.8,
   }));
 
   const toolPages = tools.map((tool) => ({
     url: `${base}${tool.href}`,
-    lastModified: new Date("2026-12-12"),
+    lastModified: new Date(site.lastUpdated),
     changeFrequency: "monthly",
     priority: 0.8,
   }));

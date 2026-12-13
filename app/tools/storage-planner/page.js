@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolExtras from "@/components/ToolExtras";
 import StoragePlanner from "@/components/tools/StoragePlanner";
 
 export const metadata = {
@@ -54,6 +55,7 @@ export default function Page() {
           <Link href="/tools/download-estimator">Download Time Estimator</Link>{" "}
           to plan both space and time before a big install.
         </p>
+        <ToolExtras slug="storage-planner" name="Storage Space Planner" />
       </article>
     </div>
   );

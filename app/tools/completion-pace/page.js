@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolExtras from "@/components/ToolExtras";
 import CompletionPace from "@/components/tools/CompletionPace";
 
 export const metadata = {
@@ -51,6 +52,7 @@ export default function Page() {
           </Link>
           .
         </p>
+        <ToolExtras slug="completion-pace" name="Completion Pace Calculator" />
       </article>
     </div>
   );

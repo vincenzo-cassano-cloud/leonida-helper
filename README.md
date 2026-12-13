@@ -1,12 +1,15 @@
 # Leonida HQ — Unofficial GTA 6 Guides & Tools
 
-Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **42 English
+Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **45 English
 guides + 11 working tools** (100% Progress Tracker, Missable Save
 Checker, Money Planner, Cheat Practice Tool, Settings Wizard, Session
 Planner, Save Slot Planner, Budget Splitter, Completion Pace Calculator,
 Download Time Estimator, Storage Space Planner), search, categories, Editor's Picks / recommended sections,
 About / Contact / Privacy / Terms / Disclaimer / Editorial Policy pages,
-sitemap aur robots ke sath.
+sitemap, robots, RSS feed (`/feed.xml`) aur social share image
+(OG/Twitter) ke sath. Site ki tamam images original SVG illustrations
+hain jo code mein bani hain (`components/Illustrations.js`) — koi game
+artwork, screenshot ya stock photo nahi, is liye copyright ka masla nahi.
 
 Site ka sara content **English aur 100% original** hai. Kisi viral site ka
 content, theme, logo ya image copy nahi ki gayi. Yehi originality AdSense
@@ -119,7 +122,8 @@ Aakhir mein pages ki list ani chahiye aur koi red error nahi hona chahiye.
 - `lib/` — Data aur settings. **`lib/site.js` sab se ahem file hai**
   (email aur site settings). Guides ka content `lib/guides.js`,
   `lib/guides-extra-a.js`, `lib/guides-extra-b.js` aur
-  `lib/guides-extra-c.js` mein hai (kul 42 guides). `lib/tools.js` mein 11
+  `lib/guides-extra-c.js` aur
+  `lib/guides-extra-d.js` mein hai (kul 45 guides). `lib/tools.js` mein 11
   tools ki list hai.
 - `public/` — Favicon aur `ads.txt.example` (asal ads.txt approval ke
   baad bane gi, neeche dekho).

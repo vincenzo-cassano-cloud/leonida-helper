@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolExtras from "@/components/ToolExtras";
 import CheatPractice from "@/components/tools/CheatPractice";
 
 export const metadata = {
@@ -46,6 +47,7 @@ export default function Page() {
           </Link>
           .
         </p>
+        <ToolExtras slug="cheat-practice" name="Cheat Practice Tool" />
       </article>
     </div>
   );

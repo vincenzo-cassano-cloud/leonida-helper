@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolExtras from "@/components/ToolExtras";
 import SessionPlanner from "@/components/tools/SessionPlanner";
 
 export const metadata = {
@@ -49,6 +50,7 @@ export default function Page() {
           </Link>
           .
         </p>
+        <ToolExtras slug="session-planner" name="Session Planner" />
       </article>
     </div>
   );

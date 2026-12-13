@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolExtras from "@/components/ToolExtras";
 import BudgetSplitter from "@/components/tools/BudgetSplitter";
 
 export const metadata = {
@@ -51,6 +52,7 @@ export default function Page() {
           </Link>
           .
         </p>
+        <ToolExtras slug="budget-splitter" name="Budget Splitter" />
       </article>
     </div>
   );

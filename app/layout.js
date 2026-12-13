@@ -11,7 +11,10 @@ export const metadata = {
     template: "%s | Leonida HQ",
   },
   description: site.description,
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": "/feed.xml" },
+  },
   openGraph: {
     title: "Leonida HQ — Unofficial GTA 6 Guides & Tools",
     description: site.description,
@@ -20,7 +23,7 @@ export const metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Leonida HQ — Unofficial GTA 6 Guides & Tools",
     description: site.description,
   },

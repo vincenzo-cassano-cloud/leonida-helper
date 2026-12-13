@@ -1440,3 +1440,121 @@ button.chip:hover,
     transform: none;
   }
 }
+
+/* ---------- Original illustrations (SEO/visual batch) ---------- */
+
+.hero-with-art {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-figure {
+  margin: 0;
+}
+
+.hero-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 380;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--inset);
+}
+
+.hero-figure figcaption,
+.guide-figure figcaption {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-top: 0.6rem;
+}
+
+.hero-with-art .hero-facts {
+  grid-column: 1 / -1;
+  max-width: none;
+}
+
+.card-thumb {
+  display: block;
+  margin: -1.55rem -1.55rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.category-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 120 / 80;
+}
+
+.category-thumb {
+  display: block;
+  margin: -1.55rem -1.55rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.category-card {
+  overflow: hidden;
+}
+
+.tool-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--inset);
+  color: var(--accent);
+}
+
+.tool-icon {
+  width: 2rem;
+  height: 2rem;
+  display: block;
+}
+
+.guide-figure {
+  margin: 0 0 2.2rem;
+}
+
+.guide-figure .category-art {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  aspect-ratio: 120 / 52;
+}
+
+.tool-related {
+  margin-top: 2.6rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.tool-related-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+}
+
+@media (max-width: 860px) {
+  .hero-with-art {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .hero-figure {
+    order: 2;
+  }
+}

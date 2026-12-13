@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolExtras from "@/components/ToolExtras";
 import MoneyPlanner from "@/components/tools/MoneyPlanner";
 
 export const metadata = {
@@ -45,6 +46,7 @@ export default function Page() {
           </Link>
           .
         </p>
+        <ToolExtras slug="money-planner" name="Money Planner Calculator" />
       </article>
     </div>
   );

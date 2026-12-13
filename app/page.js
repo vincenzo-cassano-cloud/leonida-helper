@@ -4,6 +4,7 @@ import { tools } from "@/lib/tools";
 import { site, disclaimerShort } from "@/lib/site";
 import { ToolCard, GuideCard } from "@/components/Cards";
 import CopyChecklist from "@/components/CopyChecklist";
+import { HeroArt, CategoryArt } from "@/components/Illustrations";
 
 const FAQS = [
   {
@@ -82,7 +83,8 @@ export default function HomePage() {
 
   return (
     <div className="container">
-      <section className="hero">
+      <section className="hero hero-with-art">
+        <div className="hero-copy">
         <span className="hero-badge">
           Unofficial fan guide · Original content · Updated {site.lastUpdated}
         </span>
@@ -136,6 +138,14 @@ export default function HomePage() {
             Browse All Guides
           </Link>
         </div>
+        </div>
+        <figure className="hero-figure">
+          <HeroArt />
+          <figcaption>
+            Original Leonida HQ illustration. This site uses no game artwork
+            or screenshots.
+          </figcaption>
+        </figure>
         <p className="muted hero-facts">
           GTA VI launched on 19 November 2026 for PS5 and Xbox Series X|S. It
           is set in Leonida, including Vice City, and follows Jason Duval and
@@ -230,6 +240,9 @@ export default function HomePage() {
                 className="card category-card"
                 href={`/guides?category=${encodeURIComponent(cat)}`}
               >
+                <span className="category-thumb" aria-hidden="true">
+                  <CategoryArt category={cat} title="" />
+                </span>
                 <h3>{cat}</h3>
                 <p>
                   {count} {count === 1 ? "guide" : "guides"}

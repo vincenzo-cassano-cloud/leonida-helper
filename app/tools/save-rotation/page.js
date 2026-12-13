@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolExtras from "@/components/ToolExtras";
 import SaveRotation from "@/components/tools/SaveRotation";
 
 export const metadata = {
@@ -48,6 +49,7 @@ export default function Page() {
           </Link>
           .
         </p>
+        <ToolExtras slug="save-rotation" name="Save Slot Planner" />
       </article>
     </div>
   );

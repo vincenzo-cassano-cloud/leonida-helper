@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guides, getGuide, getRelatedGuides } from "@/lib/guides";
-import { GuideCard } from "@/components/Cards";
+import { GuideCard, ToolCard } from "@/components/Cards";
+import { CategoryArt } from "@/components/Illustrations";
+import { tools } from "@/lib/tools";
+import { toolsForCategory } from "@/lib/related";
 import { site, author, disclaimerShort } from "@/lib/site";
 
 function headingId(text) {
@@ -28,7 +31,7 @@ export async function generateMetadata({ params }) {
       url: `${site.url.replace(/\/$/, "")}/guides/${guide.slug}`,
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: guide.title,
       description: guide.description,
     },
@@ -56,7 +59,8 @@ export default async function GuidePage({ params }) {
     "@type": "Article",
     headline: guide.title,
     description: guide.description,
-    dateModified: "2026-12-12",
+    dateModified: new Date(guide.updated).toISOString().slice(0, 10),
+    image: `${base}/opengraph-image`,
     author: { "@type": "Organization", name: author },
     publisher: { "@type": "Organization", name: site.name },
     mainEntityOfPage: {
@@ -64,6 +68,23 @@ export default async function GuidePage({ params }) {
       "@id": `${base}/guides/${guide.slug}`,
     },
   };
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: base },
+      { "@type": "ListItem", position: 2, name: "Guides", item: `${base}/guides` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: guide.title,
+        item: `${base}/guides/${guide.slug}`,
+      },
+    ],
+  };
+  const relatedTools = (toolsForCategory[guide.category] || [])
+    .map((slug) => tools.find((tool) => tool.slug === slug))
+    .filter(Boolean);
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -84,6 +105,10 @@ export default async function GuidePage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <article className="article">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
@@ -97,6 +122,16 @@ export default async function GuidePage({ params }) {
           read
         </p>
         <p className="lead-summary">{guide.description}</p>
+        <figure className="guide-figure">
+          <CategoryArt
+            category={guide.category}
+            title={`Original Leonida HQ illustration for this ${guide.category} guide: a sunset over a city skyline with palm trees`}
+          />
+          <figcaption>
+            Original Leonida HQ illustration for {guide.category} guides. No
+            game artwork or screenshots are used on this site.
+          </figcaption>
+        </figure>
 
         <nav className="toc-box" aria-label="In this guide">
           <h2>In This Guide</h2>
@@ -174,6 +209,21 @@ export default async function GuidePage({ params }) {
           <Link href="/tools">Try the free tools</Link>
         </p>
       </article>
+
+      {relatedTools.length > 0 && (
+        <section className="section" aria-labelledby="guide-tools-heading">
+          <h2 id="guide-tools-heading">Free Tools for This Topic</h2>
+          <p className="sub">
+            Browser tools that pair with this guide. They run on your device
+            and send nothing to us.
+          </p>
+          <div className="grid">
+            {relatedTools.map((tool) => (
+              <ToolCard key={tool.slug} tool={tool} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="section" aria-labelledby="related-heading">

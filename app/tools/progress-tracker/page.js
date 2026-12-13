@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolExtras from "@/components/ToolExtras";
 import ProgressTracker from "@/components/tools/ProgressTracker";
 
 export const metadata = {
@@ -49,6 +50,7 @@ export default function Page() {
           </Link>
           .
         </p>
+        <ToolExtras slug="progress-tracker" name="100% Progress Tracker" />
       </article>
     </div>
   );

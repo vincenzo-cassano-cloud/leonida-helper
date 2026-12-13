@@ -1,8 +1,12 @@
 import Link from "next/link";
+import { CategoryArt, ToolIcon } from "@/components/Illustrations";
 
 export function ToolCard({ tool }) {
   return (
     <article className="card tool-card">
+      <span className="tool-icon-wrap">
+        <ToolIcon slug={tool.slug} />
+      </span>
       <p className="card-kicker">Browser Tool</p>
       <h3>
         <Link href={tool.href}>{tool.name}</Link>
@@ -19,6 +23,14 @@ export function ToolCard({ tool }) {
 export function GuideCard({ guide }) {
   return (
     <article className="card guide-card">
+      <Link
+        className="card-thumb"
+        href={`/guides/${guide.slug}`}
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        <CategoryArt category={guide.category} title="" />
+      </Link>
       <p className="card-kicker">{guide.category}</p>
       <h3>
         <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>

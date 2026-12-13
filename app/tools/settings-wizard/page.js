@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolExtras from "@/components/ToolExtras";
 import SettingsWizard from "@/components/tools/SettingsWizard";
 
 export const metadata = {
@@ -45,6 +46,7 @@ export default function Page() {
           </Link>
           .
         </p>
+        <ToolExtras slug="settings-wizard" name="Settings Wizard" />
       </article>
     </div>
   );

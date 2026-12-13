@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolExtras from "@/components/ToolExtras";
 import DownloadEstimator from "@/components/tools/DownloadEstimator";
 
 export const metadata = {
@@ -50,6 +51,7 @@ export default function Page() {
           </Link>
           .
         </p>
+        <ToolExtras slug="download-estimator" name="Download Time Estimator" />
       </article>
     </div>
   );

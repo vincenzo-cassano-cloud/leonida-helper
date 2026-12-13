@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolExtras from "@/components/ToolExtras";
 import MissableChecker from "@/components/tools/MissableChecker";
 
 export const metadata = {
@@ -47,6 +48,7 @@ export default function Page() {
           <Link href="/tools/progress-tracker">Progress Tracker</Link>{" "}
           alongside it.
         </p>
+        <ToolExtras slug="missable-checker" name="Missable Save Checker" />
       </article>
     </div>
   );

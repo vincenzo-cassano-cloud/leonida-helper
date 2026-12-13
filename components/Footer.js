@@ -20,6 +20,7 @@ export default function Footer() {
           <Link href="/guides">Guides</Link>
           <Link href="/tools">Tools</Link>
           <Link href="/search">Search</Link>
+          <a href="/feed.xml">RSS Feed</a>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
         </nav>
