@@ -1,10 +1,10 @@
 # Leonida HQ — Unofficial GTA 6 Guides & Tools
 
-Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **37 English
-guides + 10 working tools** (100% Progress Tracker, Missable Save
+Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **42 English
+guides + 11 working tools** (100% Progress Tracker, Missable Save
 Checker, Money Planner, Cheat Practice Tool, Settings Wizard, Session
 Planner, Save Slot Planner, Budget Splitter, Completion Pace Calculator,
-Download Time Estimator), search, categories, Editor's Picks / recommended sections,
+Download Time Estimator, Storage Space Planner), search, categories, Editor's Picks / recommended sections,
 About / Contact / Privacy / Terms / Disclaimer / Editorial Policy pages,
 sitemap aur robots ke sath.
 
@@ -115,11 +115,12 @@ Aakhir mein pages ki list ani chahiye aur koi red error nahi hona chahiye.
   `app/globals.css` poori site ka design (rang, cards, mobile menu).
   `app/sitemap.js` aur `app/robots.js` Google ke liye hain.
 - `components/` — Dobara istemal honay walay hisay: Header, Footer,
-  cards, aur `components/tools/` mein 10 tools ka asal code.
+  cards, aur `components/tools/` mein 11 tools ka asal code.
 - `lib/` — Data aur settings. **`lib/site.js` sab se ahem file hai**
   (email aur site settings). Guides ka content `lib/guides.js`,
-  `lib/guides-extra-a.js` aur `lib/guides-extra-b.js` mein hai (kul 37
-  guides). `lib/tools.js` mein 10 tools ki list hai.
+  `lib/guides-extra-a.js`, `lib/guides-extra-b.js` aur
+  `lib/guides-extra-c.js` mein hai (kul 42 guides). `lib/tools.js` mein 11
+  tools ki list hai.
 - `public/` — Favicon aur `ads.txt.example` (asal ads.txt approval ke
   baad bane gi, neeche dekho).
 - `package.json` — Project ki settings aur commands (`npm run dev` waghera).
