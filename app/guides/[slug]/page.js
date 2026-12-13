@@ -117,14 +117,14 @@ export default async function GuidePage({ params }) {
           <Link href="/guides">Guides</Link> <span aria-hidden="true">/</span>{" "}
           <span aria-current="page">{guide.category}</span>
         </nav>
-        <p className="card-kicker">{guide.category}</p>
-        <h1>{guide.title}</h1>
-        <p className="byline">
+        <p className="card-kicker hero-anim">{guide.category}</p>
+        <h1 className="hero-anim" style={{ "--d": "70ms" }}>{guide.title}</h1>
+        <p className="byline hero-anim" style={{ "--d": "140ms" }}>
           By {author} · Updated {guide.updated} · {guide.readingTime} min
           read
         </p>
-        <p className="lead-summary">{guide.description}</p>
-        <figure className="guide-figure">
+        <p className="lead-summary hero-anim" style={{ "--d": "210ms" }}>{guide.description}</p>
+        <figure className="guide-figure hero-anim" style={{ "--d": "290ms" }}>
           <CategoryArt
             category={guide.category}
             title={`Original Leonida HQ illustration for this ${guide.category} guide: a sunset over a city skyline with palm trees`}

@@ -18,10 +18,10 @@ export default function GuidesPage() {
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
           <span aria-current="page">Guides</span>
         </nav>
-        <h1 style={{ fontSize: "clamp(1.9rem,5vw,2.8rem)", margin: "10px 0" }}>
+        <h1 className="hero-anim" style={{ fontSize: "clamp(1.9rem,5vw,2.8rem)", margin: "10px 0" }}>
           GTA 6 <span className="gradient-text">Guides</span>
         </h1>
-        <p className="sub">
+        <p className="sub hero-anim" style={{ "--d": "100ms" }}>
           All {guides.length} guides are original writing in clear English.
           Search by keyword or filter by category. Every guide shows its
           updated date so you know when the information was last checked.

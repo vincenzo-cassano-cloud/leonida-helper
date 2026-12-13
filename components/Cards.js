@@ -3,7 +3,7 @@ import { CategoryArt, ToolIcon } from "@/components/Illustrations";
 
 export function ToolCard({ tool }) {
   return (
-    <article className="card tool-card">
+    <article className="card tool-card reveal">
       <span className="tool-icon-wrap">
         <ToolIcon slug={tool.slug} />
       </span>
@@ -22,7 +22,7 @@ export function ToolCard({ tool }) {
 
 export function GuideCard({ guide }) {
   return (
-    <article className="card guide-card">
+    <article className="card guide-card reveal">
       <Link
         className="card-thumb"
         href={`/guides/${guide.slug}`}

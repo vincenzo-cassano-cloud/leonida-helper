@@ -2,6 +2,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageTransitions from "@/components/PageTransitions";
+import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 
 export const metadata = {
@@ -46,6 +47,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');" +
+              "window.__revealFallback=setTimeout(function(){" +
+              "document.documentElement.classList.add('reveal-fallback')},2500);",
+          }}
+        />
         <a className="skip-link" href="#main">
           Skip to main content
         </a>
@@ -54,6 +63,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <PageTransitions />
+        <Reveal />
         <Header />
         <main id="main">{children}</main>
         <Footer />

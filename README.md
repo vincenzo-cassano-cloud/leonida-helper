@@ -22,6 +22,14 @@ misaalein aur saaf raaye. Koi external "humanizer" website istemal nahi
 hoti, aur facts (dates, prices, verified vs reported) is pass mein kabhi
 nahi badaltay. Naye guides add karte waqt bhi yehi style rakho.
 
+**Animation note (version 1.8.0):** Site par halki phulki entrance
+animations hain — hero ki cheezein load par narmi se ek-ek karke ati
+hain, cards/sections scroll karne par fade + halka sa upar uth kar
+nazar ate hain, aur page badalne par soft fade hota hai. Koi splash
+screen, 3D tilt ya heavy animation nahi hai. Jin visitors ne apne
+device par "reduce motion" on kiya ho, un ke liye animations khud band
+ho jati hain, aur JavaScript band ho to bhi sara content nazar ata hai.
+
 ---
 
 ## SAB SE PEHLE: Sirf EK file badalni hai

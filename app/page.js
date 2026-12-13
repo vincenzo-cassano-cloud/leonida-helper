@@ -85,20 +85,20 @@ export default function HomePage() {
     <div className="container">
       <section className="hero hero-with-art">
         <div className="hero-copy">
-        <span className="hero-badge">
+        <span className="hero-badge hero-anim">
           Unofficial fan guide · Original content · Updated {site.lastUpdated}
         </span>
-        <h1>GTA 6 guides &amp; tools, <span className="hero-accent">written clearly.</span></h1>
-        <p className="lead lead-summary">
+        <h1 className="hero-anim" style={{ "--d": "80ms" }}>GTA 6 guides &amp; tools, <span className="hero-accent">written clearly.</span></h1>
+        <p className="lead lead-summary hero-anim" style={{ "--d": "160ms" }}>
           Welcome to Leonida HQ. We write original, dated GTA 6 guides and
           build free tools that run in your browser. If something&apos;s
           confirmed, we say so. If it&apos;s only reported, we label it that
           way. And no, we don&apos;t offer downloads or made-up cheat codes.
         </p>
-        <p className="byline">
+        <p className="byline hero-anim" style={{ "--d": "220ms" }}>
           By the {site.name} editors · Last updated {site.lastUpdated}
         </p>
-        <form action="/search" method="get" role="search" className="hero-search">
+        <form action="/search" method="get" role="search" className="hero-search hero-anim" style={{ "--d": "280ms" }}>
           <label htmlFor="hero-search" className="visually-hidden">
             Search guides and tools
           </label>
@@ -113,8 +113,8 @@ export default function HomePage() {
             Search
           </button>
         </form>
-        <p className="muted">Suggested searches</p>
-        <div className="chip-row hero-chips" aria-label="Suggested searches">
+        <p className="muted hero-anim" style={{ "--d": "340ms" }}>Suggested searches</p>
+        <div className="chip-row hero-chips hero-anim" style={{ "--d": "380ms" }} aria-label="Suggested searches">
           {["money", "save", "PC", "settings", "tracker", "download"].map(
             (word) => (
               <Link
@@ -127,7 +127,7 @@ export default function HomePage() {
             )
           )}
         </div>
-        <div className="hero-actions">
+        <div className="hero-actions hero-anim" style={{ "--d": "440ms" }}>
           <Link className="btn btn-primary" href="/guides/gta-6-start-here-roadmap">
             Start Here Guide
           </Link>
@@ -139,13 +139,13 @@ export default function HomePage() {
           </Link>
         </div>
         <ul className="hero-stats" aria-label="Site highlights">
-          <li><strong>{guides.length}</strong> original guides</li>
-          <li><strong>{tools.length}</strong> free tools</li>
-          <li><strong>{realCategories.length}</strong> categories</li>
-          <li><strong>0</strong> downloads or fake codes</li>
+          <li className="hero-anim" style={{ "--d": "520ms" }}><strong>{guides.length}</strong> original guides</li>
+          <li className="hero-anim" style={{ "--d": "580ms" }}><strong>{tools.length}</strong> free tools</li>
+          <li className="hero-anim" style={{ "--d": "640ms" }}><strong>{realCategories.length}</strong> categories</li>
+          <li className="hero-anim" style={{ "--d": "700ms" }}><strong>0</strong> downloads or fake codes</li>
         </ul>
         </div>
-        <div className="hero-visual">
+        <div className="hero-visual hero-anim" style={{ "--d": "200ms" }}>
         <figure className="hero-figure">
           <HeroArt />
           <figcaption>
@@ -153,18 +153,18 @@ export default function HomePage() {
             game artwork or screenshots anywhere on this site.
           </figcaption>
         </figure>
-        <div className="hero-float-card hero-float-guide">
+        <div className="hero-float-card hero-float-guide hero-anim" style={{ "--d": "560ms" }}>
           <span className="float-label">Editor&apos;s Pick</span>
           <Link href={`/guides/${editorsPicks[0].slug}`}>{editorsPicks[0].title}</Link>
           <span className="float-meta">{editorsPicks[0].readingTime} min read</span>
         </div>
-        <div className="hero-float-card hero-float-tool">
+        <div className="hero-float-card hero-float-tool hero-anim" style={{ "--d": "660ms" }}>
           <span className="float-label">Free Tool</span>
           <Link href={tools[0].href}>{tools[0].name}</Link>
           <span className="float-meta">Runs in your browser</span>
         </div>
         </div>
-        <p className="muted hero-facts">
+        <p className="muted hero-facts hero-anim" style={{ "--d": "760ms" }}>
           A quick refresher: GTA VI launched on 19 November 2026 for PS5 and
           Xbox Series X|S. It&apos;s set in Leonida — Vice City included —
           and follows Jason Duval and Lucia Caminos. A PC release date still
@@ -173,28 +173,28 @@ export default function HomePage() {
       </section>
 
       <section className="stats-strip" aria-label="What is on this site">
-        <div className="stat">
+        <div className="stat reveal">
           <strong>{guides.length}</strong>
           <span>Original guides</span>
         </div>
-        <div className="stat">
+        <div className="stat reveal">
           <strong>{tools.length}</strong>
           <span>Free browser tools</span>
         </div>
-        <div className="stat">
+        <div className="stat reveal">
           <strong>{realCategories.length}</strong>
           <span>Guide categories</span>
         </div>
       </section>
 
       <section className="section" aria-labelledby="paths-heading">
-        <h2 id="paths-heading">Choose Your Path</h2>
-        <p className="sub">
+        <h2 className="reveal" id="paths-heading">Choose Your Path</h2>
+        <p className="sub reveal">
           Not sure where to begin? Pick the route that sounds like you.
         </p>
         <div className="grid">
           {PATHS.map((path, i) => (
-            <article key={path.title} className="card path-card">
+            <article key={path.title} className="card path-card reveal">
               <span className="path-number" aria-hidden="true">{i + 1}</span>
               <h3>{path.title}</h3>
               <p>{path.text}</p>
@@ -211,10 +211,10 @@ export default function HomePage() {
       </section>
 
       <section className="section" aria-labelledby="picks-heading">
-        <h2 id="picks-heading">Editor&apos;s Picks</h2>
-        <p className="sub">The guides we&apos;d hand a friend first.</p>
+        <h2 className="reveal" id="picks-heading">Editor&apos;s Picks</h2>
+        <p className="sub reveal">The guides we&apos;d hand a friend first.</p>
         <div className="picks-magazine">
-          <article className="picks-feature">
+          <article className="picks-feature reveal">
             <Link className="picks-feature-art" href={`/guides/${editorsPicks[0].slug}`} tabIndex={-1} aria-hidden="true">
               <CategoryArt category={editorsPicks[0].category} title="" />
             </Link>
@@ -227,7 +227,7 @@ export default function HomePage() {
           </article>
           <ol className="picks-list">
             {editorsPicks.slice(1).map((guide, index) => (
-              <li key={guide.slug} className="picks-item">
+              <li key={guide.slug} className="picks-item reveal">
                 <span className="picks-rank" aria-hidden="true">{index + 2}</span>
                 <div>
                   <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>
@@ -240,8 +240,8 @@ export default function HomePage() {
       </section>
 
       <section className="section tools-band" aria-labelledby="tools-heading">
-        <h2 id="tools-heading">Free Browser Tools</h2>
-        <p className="sub">
+        <h2 className="reveal" id="tools-heading">Free Browser Tools</h2>
+        <p className="sub reveal">
           Small planners and trackers that do one job each, right in your
           browser. Every tool page explains itself as you go, and nothing you
           type in is sent to us.
@@ -257,15 +257,15 @@ export default function HomePage() {
       </section>
 
       <section className="section categories-band" aria-labelledby="categories-heading">
-        <h2 id="categories-heading">Browse by Category</h2>
-        <p className="sub">Know what you&apos;re looking for? Jump straight to it.</p>
+        <h2 className="reveal" id="categories-heading">Browse by Category</h2>
+        <p className="sub reveal">Know what you&apos;re looking for? Jump straight to it.</p>
         <div className="grid category-grid">
           {realCategories.map((cat) => {
             const count = guides.filter((g) => g.category === cat).length;
             return (
               <Link
                 key={cat}
-                className="card category-card"
+                className="card category-card reveal"
                 href={`/guides?category=${encodeURIComponent(cat)}`}
               >
                 <span className="category-thumb" aria-hidden="true">
@@ -283,8 +283,8 @@ export default function HomePage() {
       </section>
 
       <section className="section" aria-labelledby="guides-heading">
-        <h2 id="guides-heading">Recommended Guides</h2>
-        <p className="sub">
+        <h2 className="reveal" id="guides-heading">Recommended Guides</h2>
+        <p className="sub reveal">
           A short list for newer players. Each guide shows when it was last
           updated, so you can judge how fresh the advice is.
         </p>
@@ -299,8 +299,8 @@ export default function HomePage() {
       </section>
 
       <section className="section" aria-labelledby="latest-heading">
-        <h2 id="latest-heading">Latest Guides</h2>
-        <p className="sub">
+        <h2 className="reveal" id="latest-heading">Latest Guides</h2>
+        <p className="sub reveal">
           Fresh off the desk, newest first. The site was last updated{" "}
           {site.lastUpdated}.
         </p>
@@ -312,19 +312,19 @@ export default function HomePage() {
       </section>
 
       <section className="section" aria-labelledby="checklist-heading">
-        <h2 id="checklist-heading">Before Your Next Session</h2>
-        <p className="sub">
+        <h2 className="reveal" id="checklist-heading">Before Your Next Session</h2>
+        <p className="sub reveal">
           Thirty seconds before you press play. Copy it, reuse it, thank
           yourself later.
         </p>
-        <CopyChecklist />
+        <div className="reveal"><CopyChecklist /></div>
       </section>
 
       <section className="section" aria-labelledby="faq-heading">
-        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <h2 className="reveal" id="faq-heading">Frequently Asked Questions</h2>
         <div className="faq-accordion">
           {FAQS.map((faq) => (
-            <details key={faq.q} className="faq-item">
+            <details key={faq.q} className="faq-item reveal">
               <summary>{faq.q}</summary>
               <p>
                 {faq.a} <Link href={faq.href}>{faq.linkText}</Link>
@@ -332,7 +332,7 @@ export default function HomePage() {
             </details>
           ))}
         </div>
-        <div className="notice editorial-note" style={{ marginTop: 24 }}>
+        <div className="notice editorial-note reveal" style={{ marginTop: 24 }}>
           <p>
             <strong>One word of caution:</strong> this site was last updated
             on {site.lastUpdated}. After the reported 8 December 2026 patch,

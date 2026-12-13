@@ -75,6 +75,15 @@ export default function PageTransitions() {
       return;
     }
     finish();
+    // Gentle fade/rise for the incoming page (skipped for reduced motion).
+    if (!reducedMotion()) {
+      const main = document.querySelector("main");
+      if (main) {
+        main.classList.remove("page-enter");
+        void main.offsetWidth; // restart the animation
+        main.classList.add("page-enter");
+      }
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 

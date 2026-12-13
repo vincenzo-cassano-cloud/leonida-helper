@@ -17,10 +17,10 @@ export default function ToolsPage() {
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
           <span aria-current="page">Tools</span>
         </nav>
-        <h1 style={{ fontSize: "clamp(1.9rem,5vw,2.8rem)", margin: "10px 0" }}>
+        <h1 className="hero-anim" style={{ fontSize: "clamp(1.9rem,5vw,2.8rem)", margin: "10px 0" }}>
           Free <span className="gradient-text">Tools</span>
         </h1>
-        <p className="sub">
+        <p className="sub hero-anim" style={{ "--d": "100ms" }}>
           All {tools.length} tools make planning easier. None of them connects to the game
           and none sends your data anywhere. The Progress Tracker saves your
           checklist in your own browser. Every tool page explains why and how
@@ -31,7 +31,7 @@ export default function ToolsPage() {
             <ToolCard key={tool.slug} tool={tool} />
           ))}
         </div>
-        <div className="notice" style={{ marginTop: 28 }}>
+        <div className="notice reveal" style={{ marginTop: 28 }}>
           <p>
             <strong>Note:</strong> These are general planning tools. They
             contain no invented cheat codes, locations or mission details.
