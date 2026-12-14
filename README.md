@@ -1,10 +1,10 @@
 # Leonida HQ — Unofficial GTA 6 Guides & Tools
 
-Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **50 English
-guides + 12 working tools** (100% Progress Tracker, Missable Save
+Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **55 English
+guides + 13 working tools** (100% Progress Tracker, Missable Save
 Checker, Money Planner, Cheat Practice Tool, Settings Wizard, Session
 Planner, Save Slot Planner, Budget Splitter, Completion Pace Calculator,
-Download Time Estimator, Storage Space Planner, Electricity Cost Calculator), search, categories, Editor's Picks / recommended sections,
+Download Time Estimator, Storage Space Planner, Electricity Cost Calculator, Cost Per Hour Calculator), search, categories, Editor's Picks / recommended sections,
 About / Contact / Privacy / Terms / Disclaimer / Editorial Policy pages,
 sitemap, robots, RSS feed (`/feed.xml`) aur social share image
 (OG/Twitter) ke sath. Site ki tamam images original SVG illustrations
@@ -29,6 +29,18 @@ nazar ate hain, aur page badalne par soft fade hota hai. Koi splash
 screen, 3D tilt ya heavy animation nahi hai. Jin visitors ne apne
 device par "reduce motion" on kiya ho, un ke liye animations khud band
 ho jati hain, aur JavaScript band ho to bhi sara content nazar ata hai.
+
+**Ultimate upgrade note (version 2.0.0):** Poori site ka audit karke
+top-level polish ki gayi hai — har category ka apna hub page
+(`/categories/...`), guides mein sticky table of contents, reading
+progress bar, Save/Share/Print buttons, Saved Guides page
+(`/saved`, sirf visitor ke browser mein), recently-read section,
+Ctrl+K se foran search, instant search results, guides sort karne ka
+option, article ke andar contextual links, kamzor guides ko gehra
+kiya gaya, saaray tools mein validation/copy-result/reset, har tool
+page ka apna social share preview, print-friendly guide view aur
+back-to-top button. Design professional aur original hi rakha hai,
+animations halki hain — koi splash ya heavy 3D nahi.
 
 ---
 

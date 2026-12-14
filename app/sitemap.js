@@ -1,6 +1,7 @@
 import { site } from "@/lib/site";
 import { guides } from "@/lib/guides";
 import { tools } from "@/lib/tools";
+import { categoryInfo } from "@/lib/categories";
 
 export default function sitemap() {
   const base = site.url.replace(/\/$/, "");
@@ -8,7 +9,6 @@ export default function sitemap() {
     "",
     "/guides",
     "/tools",
-    "/search",
     "/about",
     "/contact",
     "/privacy-policy",
@@ -36,5 +36,12 @@ export default function sitemap() {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...guidePages, ...toolPages];
+  const categoryPages = categoryInfo.map((cat) => ({
+    url: `${base}/categories/${cat.slug}`,
+    lastModified: new Date(site.lastUpdated),
+    changeFrequency: "weekly",
+    priority: 0.75,
+  }));
+
+  return [...staticPages, ...categoryPages, ...guidePages, ...toolPages];
 }

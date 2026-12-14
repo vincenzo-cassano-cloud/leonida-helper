@@ -73,6 +73,44 @@ export default function MissableChecker() {
     }
   }
 
+
+  const [copyMessage, setCopyMessage] = useState("");
+
+  async function copyResult(text) {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+      await navigator.clipboard.writeText(text);
+      setCopyMessage("Result copied.");
+    } catch {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(area);
+        setCopyMessage(
+          copied
+            ? "Result copied."
+            : "Copy did not work here — select the result text and copy it manually."
+        );
+      } catch {
+        setCopyMessage(
+          "Copy did not work here — select the result text and copy it manually."
+        );
+      }
+    }
+  }
+
+  function reset() {
+    setAnswers({});
+    setResult(null);
+    setCopyMessage("");
+  }
+
   const allAnswered = QUESTIONS.every((question) => answers[question.id]);
 
   return (
@@ -82,13 +120,18 @@ export default function MissableChecker() {
           <label htmlFor={`q-${question.id}`}>{question.label}</label>
           <select
             id={`q-${question.id}`}
+            required
+            aria-describedby={!allAnswered ? "missable-hint" : undefined}
             value={answers[question.id] || ""}
-            onChange={(event) =>
+            onChange={(event) => {
               setAnswers((prev) => ({
                 ...prev,
                 [question.id]: event.target.value,
-              }))
-            }
+              }));
+              // Advice no longer matches the answers once one changes.
+              setResult(null);
+              setCopyMessage("");
+            }}
           >
             <option value="">Choose an answer</option>
             {question.options.map((option) => (
@@ -109,17 +152,44 @@ export default function MissableChecker() {
         Get Save Advice
       </button>
       {!allAnswered && (
-        <p className="muted">Please answer every question first.</p>
+        <p className="muted" id="missable-hint">
+          Please answer every question first — your save advice will appear
+          below.
+        </p>
       )}
-      {result && (
-        <div className="result-box" aria-live="polite">
-          <strong>{result.title}</strong>
-          <p>{result.text}</p>
-          <p className="muted">
-            This is general advice, not information about any specific mission.
+      <div className="result-box" aria-live="polite">
+        {result ? (
+          <>
+            <strong>{result.title}</strong>
+            <p>{result.text}</p>
+            <p className="muted">
+              This is general advice, not information about any specific
+              mission.
+            </p>
+          </>
+        ) : (
+          <p>
+            {allAnswered
+              ? "Press “Get Save Advice” and your recommendation will appear here."
+              : "Your save advice will appear here once every question is answered."}
           </p>
-        </div>
-      )}
+        )}
+      </div>
+      <div className="tool-actions">
+        <button
+          type="button"
+          className="copy-btn"
+          disabled={!result}
+          aria-label="Copy save advice result"
+          onClick={() => copyResult(`${result.title}: ${result.text}`)}
+        >
+          Copy result
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={reset}>
+          Reset
+        </button>
+        <span aria-live="polite">{copyMessage}</span>
+      </div>
     </div>
   );
 }

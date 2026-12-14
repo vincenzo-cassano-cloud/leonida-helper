@@ -7,6 +7,14 @@ export const metadata = {
   description:
     "Answer a few questions and learn how important a manual save is before a big choice or new chapter. General advice only.",
   alternates: { canonical: "/tools/missable-checker" },
+    openGraph: {
+      title: "Missable Save Checker - When Should You Save?",
+      description: "Answer a few questions and learn how important a manual save is before a big choice or new chapter. General advice only.",
+      type: "website",
+      siteName: "Leonida HQ",
+      url: "/tools/missable-checker",
+    },
+    twitter: { card: "summary_large_image", title: "Missable Save Checker - When Should You Save?", description: "Answer a few questions and learn how important a manual save is before a big choice or new chapter. General advice only." },
 };
 
 export default function Page() {

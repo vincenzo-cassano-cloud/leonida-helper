@@ -16,6 +16,7 @@ export default function CostPerHour() {
   const [played, setPlayed] = useState("20");
   const [expected, setExpected] = useState("80");
   const [resale, setResale] = useState("0");
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     try {
@@ -29,9 +30,12 @@ export default function CostPerHour() {
     } catch {
       // Saved values are optional; ignore unreadable storage.
     }
+    setLoaded(true);
   }, []);
 
   useEffect(() => {
+    // Do not overwrite saved values with defaults before restore has run.
+    if (!loaded) return;
     try {
       window.localStorage.setItem(
         STORAGE_KEY,
@@ -40,7 +44,52 @@ export default function CostPerHour() {
     } catch {
       // Storage may be unavailable; the calculator still works.
     }
-  }, [price, played, expected, resale]);
+  }, [loaded, price, played, expected, resale]);
+
+
+  const [copyMessage, setCopyMessage] = useState("");
+
+  async function copyResult(text) {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+      await navigator.clipboard.writeText(text);
+      setCopyMessage("Result copied.");
+    } catch {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(area);
+        setCopyMessage(
+          copied
+            ? "Result copied."
+            : "Copy did not work here — select the result text and copy it manually."
+        );
+      } catch {
+        setCopyMessage(
+          "Copy did not work here — select the result text and copy it manually."
+        );
+      }
+    }
+  }
+
+  function reset() {
+    setPrice("79.99");
+    setPlayed("20");
+    setExpected("80");
+    setResale("0");
+    setCopyMessage("");
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Resetting the visible values still works without storage.
+    }
+  }
 
   const result = useMemo(() => {
     const fields = [price, played, expected, resale];
@@ -48,7 +97,7 @@ export default function CostPerHour() {
       return { empty: true };
     }
     const [p, h, e, r] = fields.map(Number);
-    if ([p, h, e, r].some(Number.isNaN)) {
+    if ([p, h, e, r].some((n) => !Number.isFinite(n))) {
       return { error: "Please enter numbers only." };
     }
     if (p <= 0 || p > 100000) {
@@ -92,25 +141,25 @@ export default function CostPerHour() {
       <div className="field-row">
         <div className="field">
           <label htmlFor="cph-price">Price you paid (your currency)</label>
-          <input id="cph-price" type="number" min="0" step="0.01" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} />
+          <input id="cph-price" type="number" min="0" max="100000" step="0.01" inputMode="decimal" placeholder="e.g. 79.99" aria-invalid={Boolean(result.error)} aria-describedby={result.error ? "cph-result" : undefined} value={price} onChange={(e) => setPrice(e.target.value)} />
         </div>
         <div className="field">
           <label htmlFor="cph-played">Hours played so far</label>
-          <input id="cph-played" type="number" min="0" step="1" inputMode="decimal" value={played} onChange={(e) => setPlayed(e.target.value)} />
+          <input id="cph-played" type="number" min="0" max="10000" step="1" inputMode="decimal" placeholder="e.g. 20" aria-invalid={Boolean(result.error)} aria-describedby={result.error ? "cph-result" : undefined} value={played} onChange={(e) => setPlayed(e.target.value)} />
         </div>
       </div>
       <div className="field-row">
         <div className="field">
           <label htmlFor="cph-expected">Expected total hours</label>
-          <input id="cph-expected" type="number" min="0" step="1" inputMode="decimal" value={expected} onChange={(e) => setExpected(e.target.value)} />
+          <input id="cph-expected" type="number" min="0" max="10000" step="1" inputMode="decimal" placeholder="e.g. 80" aria-invalid={Boolean(result.error)} aria-describedby={result.error ? "cph-result" : undefined} value={expected} onChange={(e) => setExpected(e.target.value)} />
         </div>
         <div className="field">
           <label htmlFor="cph-resale">Resale / trade-in value (0 if keeping)</label>
-          <input id="cph-resale" type="number" min="0" step="0.01" inputMode="decimal" value={resale} onChange={(e) => setResale(e.target.value)} />
+          <input id="cph-resale" type="number" min="0" max="100000" step="0.01" inputMode="decimal" placeholder="0 if keeping" aria-invalid={Boolean(result.error)} aria-describedby={result.error ? "cph-result" : undefined} value={resale} onChange={(e) => setResale(e.target.value)} />
         </div>
       </div>
 
-      <div className="result-box" aria-live="polite">
+      <div className="result-box" id="cph-result" aria-live="polite">
         {result.empty && (
           <p>
             Enter what you paid, how many hours you have played, how many
@@ -119,7 +168,11 @@ export default function CostPerHour() {
             own browser only.
           </p>
         )}
-        {result.error && <p>{result.error}</p>}
+        {result.error && (
+          <p className="field-error" role="alert">
+            {result.error}
+          </p>
+        )}
         {result.soFar !== undefined && !result.error && (
           <>
             <p>
@@ -141,6 +194,26 @@ export default function CostPerHour() {
             </p>
           </>
         )}
+      </div>
+
+      <div className="tool-actions">
+        <button
+          type="button"
+          className="copy-btn"
+          disabled={result.soFar === undefined || Boolean(result.error)}
+          aria-label="Copy cost per hour result"
+          onClick={() =>
+            copyResult(
+              `Cost per hour: ${fmt(result.soFar)} per hour so far, ${fmt(result.projected)} per hour at the expected total. Net cost ${fmt(result.netCost)} after resale, ${fmt(result.hoursLeft, 0)} hours still to go. (Your own currency units.)`
+            )
+          }
+        >
+          Copy result
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={reset}>
+          Reset
+        </button>
+        <span aria-live="polite">{copyMessage}</span>
       </div>
     </div>
   );

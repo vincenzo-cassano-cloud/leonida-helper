@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 const STORAGE_KEY = "leonida-save-slots";
 const MAX_LABEL_LENGTH = 60;
 const MAX_NOTE_LENGTH = 200;
+const MAX_SLOTS = 50;
 
 function todayValue() {
   const now = new Date();
@@ -56,13 +57,31 @@ export default function SaveRotation() {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
+          // Normalise restored slots: older or hand-edited entries may be
+          // missing an id or note, which would break keys and deletion.
           setSlots(
-            parsed.filter(
-              (slot) =>
-                slot &&
-                typeof slot.label === "string" &&
-                typeof slot.date === "string"
-            )
+            parsed
+              .filter(
+                (slot) =>
+                  slot &&
+                  typeof slot.label === "string" &&
+                  slot.label.trim() !== "" &&
+                  typeof slot.date === "string" &&
+                  !Number.isNaN(new Date(`${slot.date}T00:00:00`).getTime())
+              )
+              .slice(0, MAX_SLOTS)
+              .map((slot, index) => ({
+                id:
+                  typeof slot.id === "string" && slot.id !== ""
+                    ? slot.id
+                    : `restored-${index}-${slot.date}`,
+                label: slot.label.trim().slice(0, MAX_LABEL_LENGTH),
+                note:
+                  typeof slot.note === "string"
+                    ? slot.note.trim().slice(0, MAX_NOTE_LENGTH)
+                    : "",
+                date: slot.date,
+              }))
           );
         }
       }
@@ -71,6 +90,38 @@ export default function SaveRotation() {
     }
     setLoaded(true);
   }, []);
+
+
+  const [copyMessage, setCopyMessage] = useState("");
+
+  async function copyResult(text) {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+      await navigator.clipboard.writeText(text);
+      setCopyMessage("Result copied.");
+    } catch {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(area);
+        setCopyMessage(
+          copied
+            ? "Result copied."
+            : "Copy did not work here — select the result text and copy it manually."
+        );
+      } catch {
+        setCopyMessage(
+          "Copy did not work here — select the result text and copy it manually."
+        );
+      }
+    }
+  }
 
   function persist(next) {
     setSlots(next);
@@ -104,6 +155,12 @@ export default function SaveRotation() {
     }
     if (!date || Number.isNaN(new Date(`${date}T00:00:00`).getTime())) {
       setError("Please choose the date this save was made.");
+      return;
+    }
+    if (slots.length >= MAX_SLOTS) {
+      setError(
+        `You already have ${MAX_SLOTS} slots recorded, which is the limit here. Delete an old slot before adding another.`
+      );
       return;
     }
 
@@ -143,8 +200,11 @@ export default function SaveRotation() {
             <input
               id="save-slot-label"
               type="text"
-              maxLength={MAX_LABEL_LENGTH + 20}
+              maxLength={MAX_LABEL_LENGTH}
+              autoComplete="off"
               placeholder="e.g. Before the big choice"
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? "save-slot-error" : undefined}
               value={label}
               onChange={(e) => setLabel(e.target.value)}
             />
@@ -154,6 +214,8 @@ export default function SaveRotation() {
             <input
               id="save-slot-date"
               type="date"
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? "save-slot-error" : undefined}
               value={date}
               onChange={(e) => setDate(e.target.value)}
             />
@@ -166,8 +228,11 @@ export default function SaveRotation() {
           <input
             id="save-slot-note"
             type="text"
-            maxLength={MAX_NOTE_LENGTH + 20}
+            maxLength={MAX_NOTE_LENGTH}
+            autoComplete="off"
             placeholder="e.g. Money and vehicles untouched; story choice not made yet"
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? "save-slot-error" : undefined}
             value={note}
             onChange={(e) => setNote(e.target.value)}
           />
@@ -180,7 +245,9 @@ export default function SaveRotation() {
       <div aria-live="polite">
         {error && (
           <div className="result-box">
-            <p>{error}</p>
+            <p className="field-error" role="alert" id="save-slot-error">
+              {error}
+            </p>
           </div>
         )}
 
@@ -254,13 +321,33 @@ export default function SaveRotation() {
                 </div>
               </div>
             ) : (
-              <button
-                type="button"
-                className="btn btn-ghost"
-                onClick={() => setConfirmingClear(true)}
-              >
-                Clear All Slots
-              </button>
+              <div className="tool-actions">
+                <button
+                  type="button"
+                  className="copy-btn"
+                  aria-label="Copy recorded save slots"
+                  onClick={() =>
+                    copyResult(
+                      slots
+                        .map(
+                          (slot) =>
+                            `${slot.label} — ${formatDate(slot.date)} (${describeAge(slot.date)})${slot.note ? ` — ${slot.note}` : ""}`
+                        )
+                        .join("\n")
+                    )
+                  }
+                >
+                  Copy result
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={() => setConfirmingClear(true)}
+                >
+                  Clear All Slots
+                </button>
+                <span aria-live="polite">{copyMessage}</span>
+              </div>
             )}
           </>
         )}

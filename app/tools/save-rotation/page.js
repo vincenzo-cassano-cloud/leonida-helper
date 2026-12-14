@@ -7,6 +7,14 @@ export const metadata = {
   description:
     "Record each manual save slot with a label, note and date. The planner remembers your list in this browser and shows how old each save is.",
   alternates: { canonical: "/tools/save-rotation" },
+    openGraph: {
+      title: "Save Slot Planner - Track Your Manual Saves",
+      description: "Record each manual save slot with a label, note and date. The planner remembers your list in this browser and shows how old each save is.",
+      type: "website",
+      siteName: "Leonida HQ",
+      url: "/tools/save-rotation",
+    },
+    twitter: { card: "summary_large_image", title: "Save Slot Planner - Track Your Manual Saves", description: "Record each manual save slot with a label, note and date. The planner remembers your list in this browser and shows how old each save is." },
 };
 
 export default function Page() {

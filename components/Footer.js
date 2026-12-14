@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site, disclaimerShort } from "@/lib/site";
 import { tools } from "@/lib/tools";
+import { categoryInfo } from "@/lib/categories";
 import Logo from "@/components/Logo";
 
 export default function Footer() {
@@ -20,9 +21,18 @@ export default function Footer() {
           <Link href="/guides">Guides</Link>
           <Link href="/tools">Tools</Link>
           <Link href="/search">Search</Link>
+          <Link href="/saved">Saved Guides</Link>
           <a href="/feed.xml">RSS Feed</a>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
+        </nav>
+        <nav aria-label="Categories">
+          <h3>Categories</h3>
+          {categoryInfo.map((cat) => (
+            <Link key={cat.slug} href={`/categories/${cat.slug}`}>
+              {cat.name}
+            </Link>
+          ))}
         </nav>
         <nav aria-label="Tools">
           <h3>Tools</h3>

@@ -7,6 +7,14 @@ export const metadata = {
   description:
     "Enter your total goal in hours, how long one session lasts and how often you play each week. The planner estimates your sessions, weeks and finish date.",
   alternates: { canonical: "/tools/session-planner" },
+    openGraph: {
+      title: "Session Planner - Plan Your GTA 6 Play Time",
+      description: "Enter your total goal in hours, how long one session lasts and how often you play each week. The planner estimates your sessions, weeks and finish date.",
+      type: "website",
+      siteName: "Leonida HQ",
+      url: "/tools/session-planner",
+    },
+    twitter: { card: "summary_large_image", title: "Session Planner - Plan Your GTA 6 Play Time", description: "Enter your total goal in hours, how long one session lasts and how often you play each week. The planner estimates your sessions, weeks and finish date." },
 };
 
 export default function Page() {

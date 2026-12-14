@@ -15,6 +15,12 @@ function formatNumber(value) {
   }).format(Math.round(value));
 }
 
+function formatPercent(value) {
+  return new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: 2,
+  }).format(value);
+}
+
 export default function BudgetSplitter() {
   const [total, setTotal] = useState("100000");
   const [percents, setPercents] = useState({
@@ -24,6 +30,44 @@ export default function BudgetSplitter() {
     reserve: "20",
   });
 
+
+  const [copyMessage, setCopyMessage] = useState("");
+
+  async function copyResult(text) {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+      await navigator.clipboard.writeText(text);
+      setCopyMessage("Result copied.");
+    } catch {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(area);
+        setCopyMessage(
+          copied
+            ? "Result copied."
+            : "Copy did not work here — select the result text and copy it manually."
+        );
+      } catch {
+        setCopyMessage(
+          "Copy did not work here — select the result text and copy it manually."
+        );
+      }
+    }
+  }
+
+  function reset() {
+    setTotal("100000");
+    setPercents({ needs: "40", upgrades: "30", style: "10", reserve: "20" });
+    setCopyMessage("");
+  }
+
   const result = useMemo(() => {
     const percentValues = CATEGORIES.map((category) =>
       percents[category.key].trim() === ""
@@ -31,7 +75,7 @@ export default function BudgetSplitter() {
         : Number(percents[category.key])
     );
     const percentTotal = percentValues.reduce(
-      (sum, value) => sum + (Number.isNaN(value) ? 0 : value),
+      (sum, value) => sum + (Number.isFinite(value) ? value : 0),
       0
     );
 
@@ -39,7 +83,7 @@ export default function BudgetSplitter() {
       return { empty: true, percentTotal };
     }
     const totalAmount = Number(total);
-    if (Number.isNaN(totalAmount) || percentValues.some((n) => Number.isNaN(n))) {
+    if (!Number.isFinite(totalAmount) || percentValues.some((n) => !Number.isFinite(n))) {
       return {
         percentTotal,
         error: "Please enter numbers only in every box.",
@@ -70,8 +114,8 @@ export default function BudgetSplitter() {
         percentTotal,
         error:
           percentTotal < 100
-            ? `Your percentages add up to ${percentTotal}%, so ${difference}% is still unassigned. Add it to one of the categories.`
-            : `Your percentages add up to ${percentTotal}%, which is ${difference}% too much. Reduce one of the categories.`,
+            ? `Your percentages add up to ${formatPercent(percentTotal)}%, so ${formatPercent(difference)}% is still unassigned. Add it to one of the categories.`
+            : `Your percentages add up to ${formatPercent(percentTotal)}%, which is ${formatPercent(difference)}% too much. Reduce one of the categories.`,
       };
     }
 
@@ -93,7 +137,12 @@ export default function BudgetSplitter() {
           id="budget-total"
           type="number"
           min="0"
+          max="1000000000000"
+          step="1"
           inputMode="numeric"
+          placeholder="e.g. 100000"
+          aria-invalid={Boolean(result.error)}
+          aria-describedby={result.error ? "budget-result" : undefined}
           value={total}
           onChange={(e) => setTotal(e.target.value)}
         />
@@ -112,6 +161,9 @@ export default function BudgetSplitter() {
               max="100"
               step="1"
               inputMode="decimal"
+              placeholder="0–100"
+              aria-invalid={Boolean(result.error)}
+              aria-describedby={result.error ? "budget-result" : undefined}
               value={percents[category.key]}
               onChange={(e) =>
                 setPercents((prev) => ({
@@ -127,11 +179,11 @@ export default function BudgetSplitter() {
 
       <div className="chip-row" aria-live="polite">
         <span className="chip">
-          Percentages total: {result.percentTotal}% of 100%
+          Percentages total: {formatPercent(result.percentTotal)}% of 100%
         </span>
       </div>
 
-      <div className="result-box" aria-live="polite">
+      <div className="result-box" id="budget-result" aria-live="polite">
         {result.empty && (
           <p>
             Enter the amount you want to split above. The starting split —
@@ -139,13 +191,17 @@ export default function BudgetSplitter() {
             suggestion; change it to match your own priorities.
           </p>
         )}
-        {result.error && <p>{result.error}</p>}
+        {result.error && (
+          <p className="field-error" role="alert">
+            {result.error}
+          </p>
+        )}
         {result.amounts && (
           <>
             {result.amounts.map((item) => (
               <div key={item.key} style={{ marginBottom: "14px" }}>
                 <p style={{ margin: "0 0 6px" }}>
-                  {item.label} ({item.percent}%):{" "}
+                  {item.label} ({formatPercent(item.percent)}%):{" "}
                   <strong>{formatNumber(item.amount)}</strong>
                 </p>
                 <div
@@ -169,6 +225,31 @@ export default function BudgetSplitter() {
             </p>
           </>
         )}
+      </div>
+
+      <div className="tool-actions">
+        <button
+          type="button"
+          className="copy-btn"
+          disabled={!result.amounts}
+          aria-label="Copy budget split result"
+          onClick={() =>
+            copyResult(
+              result.amounts
+                .map(
+                  (item) =>
+                    `${item.label} (${formatPercent(item.percent)}%): ${formatNumber(item.amount)}`
+                )
+                .join("\n")
+            )
+          }
+        >
+          Copy result
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={reset}>
+          Reset
+        </button>
+        <span aria-live="polite">{copyMessage}</span>
       </div>
     </div>
   );

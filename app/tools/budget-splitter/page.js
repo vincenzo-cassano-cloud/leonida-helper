@@ -7,6 +7,14 @@ export const metadata = {
   description:
     "Enter your total in-game money and split it by percentage across needs, upgrades, style and reserve. The tool checks your percentages add up to 100.",
   alternates: { canonical: "/tools/budget-splitter" },
+    openGraph: {
+      title: "Budget Splitter - Divide Your In-Game Money",
+      description: "Enter your total in-game money and split it by percentage across needs, upgrades, style and reserve. The tool checks your percentages add up to 100.",
+      type: "website",
+      siteName: "Leonida HQ",
+      url: "/tools/budget-splitter",
+    },
+    twitter: { card: "summary_large_image", title: "Budget Splitter - Divide Your In-Game Money", description: "Enter your total in-game money and split it by percentage across needs, upgrades, style and reserve. The tool checks your percentages add up to 100." },
 };
 
 export default function Page() {

@@ -28,7 +28,48 @@ export default function DownloadEstimator() {
 
   useEffect(() => {
     setNow(new Date());
+    // Keep the "starting now" finish time honest while the page stays open.
+    const timer = window.setInterval(() => setNow(new Date()), 30000);
+    return () => window.clearInterval(timer);
   }, []);
+
+
+  const [copyMessage, setCopyMessage] = useState("");
+
+  async function copyResult(text) {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+      await navigator.clipboard.writeText(text);
+      setCopyMessage("Result copied.");
+    } catch {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(area);
+        setCopyMessage(
+          copied
+            ? "Result copied."
+            : "Copy did not work here — select the result text and copy it manually."
+        );
+      } catch {
+        setCopyMessage(
+          "Copy did not work here — select the result text and copy it manually."
+        );
+      }
+    }
+  }
+
+  function reset() {
+    setSizeGb("50");
+    setSpeedMbps("100");
+    setCopyMessage("");
+  }
 
   const result = useMemo(() => {
     if (sizeGb.trim() === "" || speedMbps.trim() === "") {
@@ -38,7 +79,7 @@ export default function DownloadEstimator() {
     const size = Number(sizeGb);
     const speed = Number(speedMbps);
 
-    if (Number.isNaN(size) || Number.isNaN(speed)) {
+    if (!Number.isFinite(size) || !Number.isFinite(speed)) {
       return { error: "Please enter numbers only in both boxes." };
     }
     if (size <= 0) {
@@ -81,8 +122,12 @@ export default function DownloadEstimator() {
             id="download-size"
             type="number"
             min="0"
+            max="10000"
             step="0.1"
             inputMode="decimal"
+            placeholder="e.g. 50"
+            aria-invalid={Boolean(result.error)}
+            aria-describedby={result.error ? "download-result" : undefined}
             value={sizeGb}
             onChange={(e) => setSizeGb(e.target.value)}
           />
@@ -93,15 +138,19 @@ export default function DownloadEstimator() {
             id="download-speed"
             type="number"
             min="0"
+            max="100000"
             step="1"
             inputMode="decimal"
+            placeholder="e.g. 100"
+            aria-invalid={Boolean(result.error)}
+            aria-describedby={result.error ? "download-result" : undefined}
             value={speedMbps}
             onChange={(e) => setSpeedMbps(e.target.value)}
           />
         </div>
       </div>
 
-      <div className="result-box" aria-live="polite">
+      <div className="result-box" id="download-result" aria-live="polite">
         {result.empty && (
           <p>
             Enter the download size shown on your console or store page, and
@@ -110,7 +159,11 @@ export default function DownloadEstimator() {
             multiply it by 8 first.
           </p>
         )}
-        {result.error && <p>{result.error}</p>}
+        {result.error && (
+          <p className="field-error" role="alert">
+            {result.error}
+          </p>
+        )}
         {result.totalSeconds && (
           <>
             <p>
@@ -142,6 +195,26 @@ export default function DownloadEstimator() {
             </p>
           </>
         )}
+      </div>
+
+      <div className="tool-actions">
+        <button
+          type="button"
+          className="copy-btn"
+          disabled={!result.totalSeconds}
+          aria-label="Copy download time result"
+          onClick={() =>
+            copyResult(
+              `Download estimate: ${sizeGb} GB at ${speedMbps} Mbps takes about ${describeDuration(result.totalSeconds)}${result.finishTime ? `, finishing at about ${new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "2-digit", weekday: "long", day: "numeric", month: "long" }).format(result.finishTime)}` : ""}.`
+            )
+          }
+        >
+          Copy result
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={reset}>
+          Reset
+        </button>
+        <span aria-live="polite">{copyMessage}</span>
       </div>
     </div>
   );

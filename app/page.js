@@ -5,6 +5,8 @@ import { site, disclaimerShort } from "@/lib/site";
 import { ToolCard, GuideCard } from "@/components/Cards";
 import CopyChecklist from "@/components/CopyChecklist";
 import { HeroArt, CategoryArt } from "@/components/Illustrations";
+import SavedAndRecent from "@/components/SavedAndRecent";
+import { categorySlug } from "@/lib/categories";
 
 const FAQS = [
   {
@@ -77,12 +79,23 @@ const PATHS = [
 
 export default function HomePage() {
   const recommendedGuides = guides.filter((guide) => guide.featured).slice(0, 6);
-  const latestGuides = guides.slice(-6).reverse();
+  const latestGuides = [...guides].sort((a, b) => new Date(b.updated) - new Date(a.updated)).slice(0, 6);
   const editorsPicks = guides.filter((guide) => guide.featured).slice(0, 5);
   const realCategories = categories.filter((cat) => cat !== "All");
 
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+
   return (
     <div className="container">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <section className="hero hero-with-art">
         <div className="hero-copy">
         <span className="hero-badge hero-anim">
@@ -172,20 +185,14 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section className="stats-strip" aria-label="What is on this site">
-        <div className="stat reveal">
-          <strong>{guides.length}</strong>
-          <span>Original guides</span>
-        </div>
-        <div className="stat reveal">
-          <strong>{tools.length}</strong>
-          <span>Free browser tools</span>
-        </div>
-        <div className="stat reveal">
-          <strong>{realCategories.length}</strong>
-          <span>Guide categories</span>
-        </div>
+      <section className="trust-strip reveal" aria-label="How this site works">
+        <div><strong>Original writing</strong><span>Every guide written for this site, human-edited before publishing.</span></div>
+        <div><strong>Honest labels</strong><span>Verified facts and reported information are never blurred together.</span></div>
+        <div><strong>No downloads</strong><span>No fake codes, no APKs, no copied artwork or screenshots.</span></div>
+        <div><strong>Private tools</strong><span>Calculators run in your browser. Nothing you type is sent to us.</span></div>
       </section>
+
+      <SavedAndRecent />
 
       <section className="section" aria-labelledby="paths-heading">
         <h2 className="reveal" id="paths-heading">Choose Your Path</h2>
@@ -247,7 +254,7 @@ export default function HomePage() {
           type in is sent to us.
         </p>
         <div className="grid">
-          {tools.map((tool) => (
+          {tools.slice(0, 6).map((tool) => (
             <ToolCard key={tool.slug} tool={tool} />
           ))}
         </div>
@@ -266,7 +273,7 @@ export default function HomePage() {
               <Link
                 key={cat}
                 className="card category-card reveal"
-                href={`/guides?category=${encodeURIComponent(cat)}`}
+                href={`/categories/${categorySlug(cat)}`}
               >
                 <span className="category-thumb" aria-hidden="true">
                   <CategoryArt category={cat} title="" />

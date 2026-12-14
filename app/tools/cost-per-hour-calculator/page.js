@@ -7,6 +7,14 @@ export const metadata = {
   description:
     "Enter the price you paid, hours played, expected total hours and any resale value to see your cost per hour so far — and where it lands if you finish.",
   alternates: { canonical: "/tools/cost-per-hour-calculator" },
+    openGraph: {
+      title: "Cost Per Hour Calculator: Was the Game Worth It?",
+      description: "Enter the price you paid, hours played, expected total hours and any resale value to see your cost per hour so far — and where it lands if you finish.",
+      type: "website",
+      siteName: "Leonida HQ",
+      url: "/tools/cost-per-hour-calculator",
+    },
+    twitter: { card: "summary_large_image", title: "Cost Per Hour Calculator: Was the Game Worth It?", description: "Enter the price you paid, hours played, expected total hours and any resale value to see your cost per hour so far — and where it lands if you finish." },
 };
 
 export default function Page() {

@@ -7,6 +7,14 @@ export const metadata = {
   description:
     "Build your own button sequence and practise it against the timer. No cheat codes are listed here, only practice.",
   alternates: { canonical: "/tools/cheat-practice" },
+    openGraph: {
+      title: "Cheat Practice Tool - Button Sequence Practice",
+      description: "Build your own button sequence and practise it against the timer. No cheat codes are listed here, only practice.",
+      type: "website",
+      siteName: "Leonida HQ",
+      url: "/tools/cheat-practice",
+    },
+    twitter: { card: "summary_large_image", title: "Cheat Practice Tool - Button Sequence Practice", description: "Build your own button sequence and practise it against the timer. No cheat codes are listed here, only practice." },
 };
 
 export default function Page() {

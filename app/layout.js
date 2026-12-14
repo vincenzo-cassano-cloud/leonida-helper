@@ -3,7 +3,13 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageTransitions from "@/components/PageTransitions";
 import Reveal from "@/components/Reveal";
+import PageExtras from "@/components/PageExtras";
 import { site } from "@/lib/site";
+
+export const viewport = {
+  themeColor: "#0b0f17",
+  colorScheme: "dark",
+};
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -64,8 +70,9 @@ export default function RootLayout({ children }) {
         />
         <PageTransitions />
         <Reveal />
+        <PageExtras />
         <Header />
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
       </body>
     </html>

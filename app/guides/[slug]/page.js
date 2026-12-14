@@ -6,6 +6,33 @@ import { CategoryArt } from "@/components/Illustrations";
 import { tools } from "@/lib/tools";
 import { toolsForCategory } from "@/lib/related";
 import { site, author, disclaimerShort } from "@/lib/site";
+import { categorySlug } from "@/lib/categories";
+import GuideActions from "@/components/GuideActions";
+
+// Inline links in guide copy use [label](/guides/slug) syntax.
+function renderInline(text) {
+  const parts = text.split(/(\[[^\]]+\]\(\/[a-z0-9\/-]+\))/gi);
+  return parts.map((part, index) => {
+    const match = part.match(/^\[([^\]]+)\]\((\/[a-z0-9\/-]+)\)$/i);
+    if (match) {
+      return (
+        <Link key={index} href={match[2]}>
+          {match[1]}
+        </Link>
+      );
+    }
+    return part;
+  });
+}
+
+function computedReadingTime(guide) {
+  const words = guide.sections
+    .flatMap((section) => section.body)
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(2, Math.round(words / 190));
+}
 
 function headingId(text) {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -31,6 +58,9 @@ export async function generateMetadata({ params }) {
       type: "article",
       siteName: site.name,
       url: `${site.url.replace(/\/$/, "")}/guides/${guide.slug}`,
+      modifiedTime: new Date(guide.updated).toISOString(),
+      section: guide.category,
+      authors: [author],
     },
     twitter: {
       card: "summary_large_image",
@@ -51,9 +81,12 @@ export default async function GuidePage({ params }) {
     );
     related = [...related, ...fillers].slice(0, 3);
   }
-  const index = guides.findIndex((g) => g.slug === guide.slug);
-  const prevGuide = index > 0 ? guides[index - 1] : null;
-  const nextGuide = index < guides.length - 1 ? guides[index + 1] : null;
+  const sameCategory = guides.filter((g) => g.category === guide.category);
+  const catIndex = sameCategory.findIndex((g) => g.slug === guide.slug);
+  const prevGuide = catIndex > 0 ? sameCategory[catIndex - 1] : null;
+  const nextGuide =
+    catIndex < sameCategory.length - 1 ? sameCategory[catIndex + 1] : null;
+  const readingTime = computedReadingTime(guide);
   const base = site.url.replace(/\/$/, "");
 
   const articleLd = {
@@ -61,10 +94,15 @@ export default async function GuidePage({ params }) {
     "@type": "Article",
     headline: guide.title,
     description: guide.description,
+    datePublished: new Date(guide.updated).toISOString().slice(0, 10),
     dateModified: new Date(guide.updated).toISOString().slice(0, 10),
     image: `${base}/opengraph-image`,
-    author: { "@type": "Organization", name: author },
-    publisher: { "@type": "Organization", name: site.name },
+    author: { "@type": "Organization", name: author, url: `${base}/about` },
+    publisher: {
+      "@type": "Organization",
+      name: site.name,
+      logo: { "@type": "ImageObject", url: `${base}/favicon.svg` },
+    },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `${base}/guides/${guide.slug}`,
@@ -93,7 +131,7 @@ export default async function GuidePage({ params }) {
     mainEntity: guide.faqs.map((faq) => ({
       "@type": "Question",
       name: faq.q,
-      acceptedAnswer: { "@type": "Answer", text: faq.a },
+      acceptedAnswer: { "@type": "Answer", text: faq.a.replace(/\[([^\]]+)\]\(\/[a-z0-9\/-]+\)/gi, "$1") },
     })),
   };
 
@@ -115,15 +153,15 @@ export default async function GuidePage({ params }) {
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
           <Link href="/guides">Guides</Link> <span aria-hidden="true">/</span>{" "}
-          <span aria-current="page">{guide.category}</span>
+          <Link href={`/categories/${categorySlug(guide.category)}`}>{guide.category}</Link>
         </nav>
         <p className="card-kicker hero-anim">{guide.category}</p>
         <h1 className="hero-anim" style={{ "--d": "70ms" }}>{guide.title}</h1>
         <p className="byline hero-anim" style={{ "--d": "140ms" }}>
-          By {author} · Updated {guide.updated} · {guide.readingTime} min
-          read
+          By {author} · Updated {guide.updated} · {readingTime} min read
         </p>
         <p className="lead-summary hero-anim" style={{ "--d": "210ms" }}>{guide.description}</p>
+        <GuideActions slug={guide.slug} title={guide.title} />
         <figure className="guide-figure hero-anim" style={{ "--d": "290ms" }}>
           <CategoryArt
             category={guide.category}
@@ -135,6 +173,7 @@ export default async function GuidePage({ params }) {
           </figcaption>
         </figure>
 
+        <div className="article-layout">
         <nav className="toc-box" aria-label="In this guide">
           <h2>In This Guide</h2>
           <ol>
@@ -147,12 +186,12 @@ export default async function GuidePage({ params }) {
             <li><a href="#guide-faqs">Frequently Asked Questions</a></li>
           </ol>
         </nav>
-
+        <div className="article-body">
         {guide.sections.map((section) => (
           <section key={section.heading}>
             <h2 id={headingId(section.heading)}>{section.heading}</h2>
             {section.body.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
+              <p key={index}>{renderInline(paragraph)}</p>
             ))}
           </section>
         ))}
@@ -161,7 +200,7 @@ export default async function GuidePage({ params }) {
           <h2 id="quick-checklist">Quick Checklist</h2>
           <ul>
             {guide.tips.map((tip) => (
-              <li key={tip}>{tip}</li>
+              <li key={tip}>{renderInline(tip)}</li>
             ))}
           </ul>
         </div>
@@ -171,11 +210,13 @@ export default async function GuidePage({ params }) {
           {guide.faqs.map((faq) => (
             <div key={faq.q}>
               <h3>{faq.q}</h3>
-              <p>{faq.a}</p>
+              <p>{renderInline(faq.a)}</p>
             </div>
           ))}
         </div>
 
+        </div>
+        </div>
         <div className="editorial-note">
           <p>
             <strong>How this guide was made:</strong> written and checked
@@ -194,13 +235,13 @@ export default async function GuidePage({ params }) {
         <nav className="prev-next" aria-label="More guides">
           {prevGuide ? (
             <Link className="prev-next-link" href={`/guides/${prevGuide.slug}`}>
-              <span className="muted">Previous guide</span>
+              <span className="muted">Previous in {guide.category}</span>
               <strong>{prevGuide.title}</strong>
             </Link>
           ) : <span />}
           {nextGuide ? (
             <Link className="prev-next-link next" href={`/guides/${nextGuide.slug}`}>
-              <span className="muted">Next guide</span>
+              <span className="muted">Next in {guide.category}</span>
               <strong>{nextGuide.title}</strong>
             </Link>
           ) : <span />}

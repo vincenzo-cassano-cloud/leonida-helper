@@ -7,6 +7,14 @@ export const metadata = {
   description:
     "Enter your current and target completion, the percentage you gain per session and your sessions per week to estimate sessions, weeks and finish date.",
   alternates: { canonical: "/tools/completion-pace" },
+    openGraph: {
+      title: "Completion Pace Calculator - Estimate Your 100% Date",
+      description: "Enter your current and target completion, the percentage you gain per session and your sessions per week to estimate sessions, weeks and finish date.",
+      type: "website",
+      siteName: "Leonida HQ",
+      url: "/tools/completion-pace",
+    },
+    twitter: { card: "summary_large_image", title: "Completion Pace Calculator - Estimate Your 100% Date", description: "Enter your current and target completion, the percentage you gain per session and your sessions per week to estimate sessions, weeks and finish date." },
 };
 
 export default function Page() {

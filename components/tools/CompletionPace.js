@@ -11,6 +11,12 @@ function formatDate(date) {
   }).format(date);
 }
 
+function formatPercent(value) {
+  return new Intl.NumberFormat("en-GB", {
+    maximumFractionDigits: 2,
+  }).format(value);
+}
+
 export default function CompletionPace() {
   const [current, setCurrent] = useState("25");
   const [target, setTarget] = useState("100");
@@ -21,6 +27,46 @@ export default function CompletionPace() {
   useEffect(() => {
     setToday(new Date());
   }, []);
+
+
+  const [copyMessage, setCopyMessage] = useState("");
+
+  async function copyResult(text) {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+      await navigator.clipboard.writeText(text);
+      setCopyMessage("Result copied.");
+    } catch {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(area);
+        setCopyMessage(
+          copied
+            ? "Result copied."
+            : "Copy did not work here — select the result text and copy it manually."
+        );
+      } catch {
+        setCopyMessage(
+          "Copy did not work here — select the result text and copy it manually."
+        );
+      }
+    }
+  }
+
+  function reset() {
+    setCurrent("25");
+    setTarget("100");
+    setPerSession("2");
+    setSessionsPerWeek("3");
+    setCopyMessage("");
+  }
 
   const result = useMemo(() => {
     if (
@@ -37,7 +83,7 @@ export default function CompletionPace() {
     const pace = Number(perSession);
     const perWeek = Number(sessionsPerWeek);
 
-    if ([cur, tar, pace, perWeek].some((n) => Number.isNaN(n))) {
+    if ([cur, tar, pace, perWeek].some((n) => !Number.isFinite(n))) {
       return { error: "Please enter numbers only in all four boxes." };
     }
     if (cur < 0 || cur > 100) {
@@ -110,6 +156,9 @@ export default function CompletionPace() {
             max="100"
             step="0.5"
             inputMode="decimal"
+            placeholder="0–100"
+            aria-invalid={Boolean(result.error)}
+            aria-describedby={result.error ? "pace-result" : undefined}
             value={current}
             onChange={(e) => setCurrent(e.target.value)}
           />
@@ -123,6 +172,9 @@ export default function CompletionPace() {
             max="100"
             step="0.5"
             inputMode="decimal"
+            placeholder="0–100"
+            aria-invalid={Boolean(result.error)}
+            aria-describedby={result.error ? "pace-result" : undefined}
             value={target}
             onChange={(e) => setTarget(e.target.value)}
           />
@@ -138,6 +190,9 @@ export default function CompletionPace() {
             max="100"
             step="0.5"
             inputMode="decimal"
+            placeholder="e.g. 2"
+            aria-invalid={Boolean(result.error)}
+            aria-describedby={result.error ? "pace-result" : undefined}
             value={perSession}
             onChange={(e) => setPerSession(e.target.value)}
           />
@@ -148,8 +203,12 @@ export default function CompletionPace() {
             id="pace-per-week"
             type="number"
             min="0"
+            max="50"
             step="1"
             inputMode="decimal"
+            placeholder="e.g. 3"
+            aria-invalid={Boolean(result.error)}
+            aria-describedby={result.error ? "pace-result" : undefined}
             value={sessionsPerWeek}
             onChange={(e) => setSessionsPerWeek(e.target.value)}
           />
@@ -161,11 +220,11 @@ export default function CompletionPace() {
           <>
             <div className="stat-row">
               <div className="stat">
-                <strong>{result.current}%</strong>
+                <strong>{formatPercent(result.current)}%</strong>
                 <span>Where you are now</span>
               </div>
               <div className="stat">
-                <strong>{result.target}%</strong>
+                <strong>{formatPercent(result.target)}%</strong>
                 <span>Your target</span>
               </div>
               <div className="stat">
@@ -195,7 +254,7 @@ export default function CompletionPace() {
           </>
         )}
 
-        <div className="result-box">
+        <div className="result-box" id="pace-result">
           {result.empty && (
             <p>
               Fill in all four boxes above. Check your current percentage in
@@ -203,11 +262,15 @@ export default function CompletionPace() {
               much you usually gain in one sitting.
             </p>
           )}
-          {result.error && <p>{result.error}</p>}
+          {result.error && (
+            <p className="field-error" role="alert">
+              {result.error}
+            </p>
+          )}
           {result.sessionsRemaining && (
             <>
               <p>
-                You have <strong>{result.remaining}%</strong> still to gain.
+                You have <strong>{formatPercent(result.remaining)}%</strong> still to gain.
                 At your current pace that is about{" "}
                 <strong>{result.sessionsRemaining} sessions</strong> over
                 roughly{" "}
@@ -232,6 +295,26 @@ export default function CompletionPace() {
             </>
           )}
         </div>
+      </div>
+
+      <div className="tool-actions">
+        <button
+          type="button"
+          className="copy-btn"
+          disabled={!result.sessionsRemaining}
+          aria-label="Copy completion pace result"
+          onClick={() =>
+            copyResult(
+              `Completion pace: ${formatPercent(result.current)}% now, ${formatPercent(result.target)}% target, ${formatPercent(result.remaining)}% to gain. About ${result.sessionsRemaining} sessions over roughly ${result.weeksRemaining} ${result.weeksRemaining === 1 ? "week" : "weeks"}${result.finishDate ? `, finishing around ${formatDate(result.finishDate)}` : ""}.`
+            )
+          }
+        >
+          Copy result
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={reset}>
+          Reset
+        </button>
+        <span aria-live="polite">{copyMessage}</span>
       </div>
     </div>
   );

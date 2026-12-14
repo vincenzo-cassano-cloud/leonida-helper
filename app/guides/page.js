@@ -1,7 +1,6 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import GuidesClient from "@/components/GuidesClient";
-import { guides } from "@/lib/guides";
+import { guides, categories } from "@/lib/guides";
 
 export const metadata = {
   title: "GTA 6 Guides",
@@ -10,7 +9,9 @@ export const metadata = {
   alternates: { canonical: "/guides" },
 };
 
-export default function GuidesPage() {
+export default async function GuidesPage({ searchParams }) {
+  const params = await searchParams;
+  const initialCategory = (params?.category || "").toString() || null;
   return (
     <div className="container">
       <section className="section">
@@ -26,9 +27,11 @@ export default function GuidesPage() {
           Search by keyword or filter by category. Every guide shows its
           updated date so you know when the information was last checked.
         </p>
-        <Suspense fallback={<p className="muted">Loading guides...</p>}>
-          <GuidesClient />
-        </Suspense>
+<GuidesClient
+          guides={guides.map(({ slug, title, description, category, readingTime, updated, featured }) => ({ slug, title, description, category, readingTime, updated, featured }))}
+          categories={categories}
+          initialCategory={initialCategory}
+        />
       </section>
     </div>
   );

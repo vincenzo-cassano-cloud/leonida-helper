@@ -16,6 +16,7 @@ export default function ElectricityCost() {
   const [hours, setHours] = useState("2");
   const [sessions, setSessions] = useState("5");
   const [price, setPrice] = useState("0.30");
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     try {
@@ -29,9 +30,12 @@ export default function ElectricityCost() {
     } catch {
       // Saved values are optional; ignore unreadable storage.
     }
+    setLoaded(true);
   }, []);
 
   useEffect(() => {
+    // Do not overwrite saved values with defaults before restore has run.
+    if (!loaded) return;
     try {
       window.localStorage.setItem(
         STORAGE_KEY,
@@ -40,7 +44,52 @@ export default function ElectricityCost() {
     } catch {
       // Storage may be unavailable; the calculator still works.
     }
-  }, [watts, hours, sessions, price]);
+  }, [loaded, watts, hours, sessions, price]);
+
+
+  const [copyMessage, setCopyMessage] = useState("");
+
+  async function copyResult(text) {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+      await navigator.clipboard.writeText(text);
+      setCopyMessage("Result copied.");
+    } catch {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(area);
+        setCopyMessage(
+          copied
+            ? "Result copied."
+            : "Copy did not work here — select the result text and copy it manually."
+        );
+      } catch {
+        setCopyMessage(
+          "Copy did not work here — select the result text and copy it manually."
+        );
+      }
+    }
+  }
+
+  function reset() {
+    setWatts("200");
+    setHours("2");
+    setSessions("5");
+    setPrice("0.30");
+    setCopyMessage("");
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Resetting the visible values still works without storage.
+    }
+  }
 
   const result = useMemo(() => {
     const fields = [watts, hours, sessions, price];
@@ -48,7 +97,7 @@ export default function ElectricityCost() {
       return { empty: true };
     }
     const [w, h, s, p] = fields.map(Number);
-    if ([w, h, s, p].some(Number.isNaN)) {
+    if ([w, h, s, p].some((n) => !Number.isFinite(n))) {
       return { error: "Please enter numbers only." };
     }
     if (w <= 0 || w > 2000) {
@@ -96,25 +145,25 @@ export default function ElectricityCost() {
       <div className="field-row">
         <div className="field">
           <label htmlFor="elec-watts">Power draw while playing (watts)</label>
-          <input id="elec-watts" type="number" min="0" step="1" inputMode="decimal" value={watts} onChange={(e) => setWatts(e.target.value)} />
+          <input id="elec-watts" type="number" min="0" max="2000" step="1" inputMode="decimal" placeholder="e.g. 200" aria-invalid={Boolean(result.error)} aria-describedby={result.error ? "elec-result" : undefined} value={watts} onChange={(e) => setWatts(e.target.value)} />
         </div>
         <div className="field">
           <label htmlFor="elec-hours">Hours per session</label>
-          <input id="elec-hours" type="number" min="0" step="0.5" inputMode="decimal" value={hours} onChange={(e) => setHours(e.target.value)} />
+          <input id="elec-hours" type="number" min="0" max="24" step="0.5" inputMode="decimal" placeholder="e.g. 2" aria-invalid={Boolean(result.error)} aria-describedby={result.error ? "elec-result" : undefined} value={hours} onChange={(e) => setHours(e.target.value)} />
         </div>
       </div>
       <div className="field-row">
         <div className="field">
           <label htmlFor="elec-sessions">Sessions per week</label>
-          <input id="elec-sessions" type="number" min="0" step="1" inputMode="decimal" value={sessions} onChange={(e) => setSessions(e.target.value)} />
+          <input id="elec-sessions" type="number" min="0" max="7" step="1" inputMode="decimal" placeholder="e.g. 5" aria-invalid={Boolean(result.error)} aria-describedby={result.error ? "elec-result" : undefined} value={sessions} onChange={(e) => setSessions(e.target.value)} />
         </div>
         <div className="field">
           <label htmlFor="elec-price">Price per kWh (your currency)</label>
-          <input id="elec-price" type="number" min="0" step="0.01" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} />
+          <input id="elec-price" type="number" min="0" max="10" step="0.01" inputMode="decimal" placeholder="e.g. 0.30" aria-invalid={Boolean(result.error)} aria-describedby={result.error ? "elec-result" : undefined} value={price} onChange={(e) => setPrice(e.target.value)} />
         </div>
       </div>
 
-      <div className="result-box" aria-live="polite">
+      <div className="result-box" id="elec-result" aria-live="polite">
         {result.empty && (
           <p>
             Enter your setup&apos;s power draw in watts (console plus TV is a
@@ -124,7 +173,11 @@ export default function ElectricityCost() {
             only.
           </p>
         )}
-        {result.error && <p>{result.error}</p>}
+        {result.error && (
+          <p className="field-error" role="alert">
+            {result.error}
+          </p>
+        )}
         {result.kwhPerSession !== undefined && !result.error && (
           <>
             <p>
@@ -145,6 +198,26 @@ export default function ElectricityCost() {
             </p>
           </>
         )}
+      </div>
+
+      <div className="tool-actions">
+        <button
+          type="button"
+          className="copy-btn"
+          disabled={result.kwhPerSession === undefined || Boolean(result.error)}
+          aria-label="Copy electricity cost result"
+          onClick={() =>
+            copyResult(
+              `Electricity cost: ${fmt(result.kwhPerSession)} kWh per session costing ${fmt(result.costPerSession)}; ${fmt(result.costPerWeek)} a week, ${fmt(result.costPerMonth)} a month, ${fmt(result.costPerYear)} a year (${fmt(result.kwhPerYear, 1)} kWh). (Your own currency units.)`
+            )
+          }
+        >
+          Copy result
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={reset}>
+          Reset
+        </button>
+        <span aria-live="polite">{copyMessage}</span>
       </div>
     </div>
   );

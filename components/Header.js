@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { site } from "@/lib/site";
 import Logo from "@/components/Logo";
 
@@ -9,13 +10,39 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/guides", label: "Guides" },
   { href: "/tools", label: "Tools" },
-  { href: "/search", label: "Search" },
+  { href: "/saved", label: "Saved" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+  const menuButtonRef = useRef(null);
+
+  // Ctrl/Cmd+K jumps to search from anywhere.
+  useEffect(() => {
+    function onKey(event) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        router.push("/search");
+      }
+      if (event.key === "Escape") { setOpen(false); menuButtonRef.current?.focus(); }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [router]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  function isActive(href) {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname?.startsWith(`${href}/`);
+  }
+
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -27,6 +54,7 @@ export default function Header() {
           </span>
         </Link>
         <button
+          ref={menuButtonRef}
           type="button"
           className="menu-button"
           aria-expanded={open}
@@ -42,10 +70,20 @@ export default function Header() {
           aria-label="Main navigation"
         >
           {links.map((link) => (
-            <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
+            <Link
+              key={link.href}
+              href={link.href}
+              className={isActive(link.href) ? "nav-active" : undefined}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
               {link.label}
             </Link>
           ))}
+          <Link href="/search" className="nav-search" aria-label="Search guides and tools">
+            <span aria-hidden="true">⌕</span> Search
+            <kbd className="nav-kbd" aria-hidden="true">Ctrl K</kbd>
+          </Link>
         </nav>
       </div>
     </header>

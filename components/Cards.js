@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CategoryArt, ToolIcon } from "@/components/Illustrations";
+import { categorySlug } from "@/lib/categories";
 
 export function ToolCard({ tool }) {
   return (
@@ -7,13 +8,13 @@ export function ToolCard({ tool }) {
       <span className="tool-icon-wrap">
         <ToolIcon slug={tool.slug} />
       </span>
-      <p className="card-kicker">Browser Tool</p>
+      <p className="card-kicker">Browser Tool{tool.isNew ? <span className="new-badge">New</span> : null}</p>
       <h3>
         <Link href={tool.href}>{tool.name}</Link>
       </h3>
       <p className="card-tagline">{tool.tagline}</p>
       <p>{tool.description}</p>
-      <Link className="card-link" href={tool.href}>
+      <Link className="card-link" href={tool.href} aria-label={`Open ${tool.name}`}>
         Open tool <span aria-hidden="true">→</span>
       </Link>
     </article>
@@ -23,15 +24,10 @@ export function ToolCard({ tool }) {
 export function GuideCard({ guide }) {
   return (
     <article className="card guide-card reveal">
-      <Link
-        className="card-thumb"
-        href={`/guides/${guide.slug}`}
-        tabIndex={-1}
-        aria-hidden="true"
-      >
+      <span className="card-thumb" aria-hidden="true">
         <CategoryArt category={guide.category} title="" />
-      </Link>
-      <p className="card-kicker">{guide.category}</p>
+      </span>
+      <p className="card-kicker"><Link href={`/categories/${categorySlug(guide.category)}`}>{guide.category}</Link></p>
       <h3>
         <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>
       </h3>

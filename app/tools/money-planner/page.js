@@ -7,6 +7,14 @@ export const metadata = {
   description:
     "Enter your current money, target and earnings per session. The calculator estimates the sessions and hours you need.",
   alternates: { canonical: "/tools/money-planner" },
+    openGraph: {
+      title: "Money Planner Calculator - GTA 6 Money Plan",
+      description: "Enter your current money, target and earnings per session. The calculator estimates the sessions and hours you need.",
+      type: "website",
+      siteName: "Leonida HQ",
+      url: "/tools/money-planner",
+    },
+    twitter: { card: "summary_large_image", title: "Money Planner Calculator - GTA 6 Money Plan", description: "Enter your current money, target and earnings per session. The calculator estimates the sessions and hours you need." },
 };
 
 export default function Page() {

@@ -1,21 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import { guides, categories } from "@/lib/guides";
+
 import { GuideCard } from "@/components/Cards";
 
-export default function GuidesClient() {
-  const searchParams = useSearchParams();
-  const initialCategory = searchParams.get("category");
+export default function GuidesClient({ guides, categories, initialCategory = null }) {
   const [query, setQuery] = useState("");
+  const [sort, setSort] = useState("recommended");
   const [category, setCategory] = useState(
     categories.includes(initialCategory) ? initialCategory : "All"
   );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return guides.filter((guide) => {
+    const list = guides.filter((guide) => {
       const inCategory = category === "All" || guide.category === category;
       const inSearch =
         !q ||
@@ -24,7 +22,19 @@ export default function GuidesClient() {
         guide.category.toLowerCase().includes(q);
       return inCategory && inSearch;
     });
-  }, [query, category]);
+    if (sort === "newest") {
+      return [...list].sort((a, b) => new Date(b.updated) - new Date(a.updated));
+    }
+    if (sort === "az") {
+      return [...list].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    if (sort === "quick") {
+      return [...list].sort((a, b) => a.readingTime - b.readingTime);
+    }
+    return [...list].sort(
+      (a, b) => Number(b.featured || false) - Number(a.featured || false)
+    );
+  }, [query, category, sort]);
 
   return (
     <>
@@ -54,6 +64,19 @@ export default function GuidesClient() {
             {cat}
           </button>
         ))}
+      </div>
+      <div className="guides-controls">
+        <label htmlFor="guide-sort">Sort guides</label>
+        <select
+          id="guide-sort"
+          value={sort}
+          onChange={(event) => setSort(event.target.value)}
+        >
+          <option value="recommended">Recommended</option>
+          <option value="newest">Newest first</option>
+          <option value="az">A to Z</option>
+          <option value="quick">Quickest read</option>
+        </select>
       </div>
       <p className="muted" aria-live="polite">
         {filtered.length} guide{filtered.length === 1 ? "" : "s"} found

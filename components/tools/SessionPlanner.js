@@ -21,6 +21,45 @@ export default function SessionPlanner() {
     setToday(new Date());
   }, []);
 
+
+  const [copyMessage, setCopyMessage] = useState("");
+
+  async function copyResult(text) {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+      await navigator.clipboard.writeText(text);
+      setCopyMessage("Result copied.");
+    } catch {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(area);
+        setCopyMessage(
+          copied
+            ? "Result copied."
+            : "Copy did not work here — select the result text and copy it manually."
+        );
+      } catch {
+        setCopyMessage(
+          "Copy did not work here — select the result text and copy it manually."
+        );
+      }
+    }
+  }
+
+  function reset() {
+    setGoalHours("40");
+    setHoursPerSession("2");
+    setSessionsPerWeek("3");
+    setCopyMessage("");
+  }
+
   const result = useMemo(() => {
     if (
       goalHours.trim() === "" ||
@@ -34,7 +73,7 @@ export default function SessionPlanner() {
     const perSession = Number(hoursPerSession);
     const perWeek = Number(sessionsPerWeek);
 
-    if ([goal, perSession, perWeek].some((n) => Number.isNaN(n))) {
+    if ([goal, perSession, perWeek].some((n) => !Number.isFinite(n))) {
       return { error: "Please enter numbers only in all three boxes." };
     }
     if (goal <= 0 || perSession <= 0 || perWeek <= 0) {
@@ -84,8 +123,12 @@ export default function SessionPlanner() {
             id="session-goal-hours"
             type="number"
             min="0"
+            max="10000"
             step="1"
             inputMode="decimal"
+            placeholder="e.g. 40"
+            aria-invalid={Boolean(result.error)}
+            aria-describedby={result.error ? "session-result" : undefined}
             value={goalHours}
             onChange={(e) => setGoalHours(e.target.value)}
           />
@@ -96,8 +139,12 @@ export default function SessionPlanner() {
             id="session-hours-each"
             type="number"
             min="0"
+            max="24"
             step="0.5"
             inputMode="decimal"
+            placeholder="e.g. 2"
+            aria-invalid={Boolean(result.error)}
+            aria-describedby={result.error ? "session-result" : undefined}
             value={hoursPerSession}
             onChange={(e) => setHoursPerSession(e.target.value)}
           />
@@ -108,15 +155,19 @@ export default function SessionPlanner() {
             id="session-per-week"
             type="number"
             min="0"
+            max="50"
             step="1"
             inputMode="decimal"
+            placeholder="e.g. 3"
+            aria-invalid={Boolean(result.error)}
+            aria-describedby={result.error ? "session-result" : undefined}
             value={sessionsPerWeek}
             onChange={(e) => setSessionsPerWeek(e.target.value)}
           />
         </div>
       </div>
 
-      <div className="result-box" aria-live="polite">
+      <div className="result-box" id="session-result" aria-live="polite">
         {result.empty && (
           <p>
             Fill in all three boxes above and your plan will appear here. For
@@ -124,14 +175,18 @@ export default function SessionPlanner() {
             week.
           </p>
         )}
-        {result.error && <p>{result.error}</p>}
+        {result.error && (
+          <p className="field-error" role="alert">
+            {result.error}
+          </p>
+        )}
         {result.sessionsNeeded && (
           <>
             <p>
               You will need about{" "}
-              <strong>{result.sessionsNeeded} sessions</strong> over roughly{" "}
+              <strong>{result.sessionsNeeded.toLocaleString("en-GB")} sessions</strong> over roughly{" "}
               <strong>
-                {result.weeksNeeded}{" "}
+                {result.weeksNeeded.toLocaleString("en-GB")}{" "}
                 {result.weeksNeeded === 1 ? "week" : "weeks"}
               </strong>
               .
@@ -139,9 +194,9 @@ export default function SessionPlanner() {
             <p>
               That is about{" "}
               <strong>
-                {Number.isInteger(result.hoursPerWeek)
-                  ? result.hoursPerWeek
-                  : result.hoursPerWeek.toFixed(1)}{" "}
+                {result.hoursPerWeek.toLocaleString("en-GB", {
+                  maximumFractionDigits: 2,
+                })}{" "}
                 hours of play per week
               </strong>
               .
@@ -158,6 +213,26 @@ export default function SessionPlanner() {
             )}
           </>
         )}
+      </div>
+
+      <div className="tool-actions">
+        <button
+          type="button"
+          className="copy-btn"
+          disabled={!result.sessionsNeeded}
+          aria-label="Copy session plan result"
+          onClick={() =>
+            copyResult(
+              `Session plan: about ${result.sessionsNeeded.toLocaleString("en-GB")} sessions over roughly ${result.weeksNeeded.toLocaleString("en-GB")} ${result.weeksNeeded === 1 ? "week" : "weeks"} (${result.hoursPerWeek.toLocaleString("en-GB", { maximumFractionDigits: 2 })} hours per week)${result.finishDate ? `, finishing around ${formatDate(result.finishDate)}` : ""}.`
+            )
+          }
+        >
+          Copy result
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={reset}>
+          Reset
+        </button>
+        <span aria-live="polite">{copyMessage}</span>
       </div>
     </div>
   );

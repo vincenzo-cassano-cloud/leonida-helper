@@ -16,8 +16,8 @@ function escapeXml(text) {
 export function GET() {
   const base = site.url.replace(/\/$/, "");
   const items = [...guides]
-    .slice(-20)
-    .reverse()
+    .sort((a, b) => new Date(b.updated) - new Date(a.updated))
+    .slice(0, 20)
     .map((guide) => {
       const link = `${base}/guides/${guide.slug}`;
       const pubDate = new Date(guide.updated).toUTCString();

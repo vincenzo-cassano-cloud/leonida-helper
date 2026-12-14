@@ -9,6 +9,56 @@ export default function SettingsWizard() {
   const [room, setRoom] = useState("normal");
   const [result, setResult] = useState(null);
 
+
+  const [copyMessage, setCopyMessage] = useState("");
+
+  async function copyResult(text) {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+      await navigator.clipboard.writeText(text);
+      setCopyMessage("Result copied.");
+    } catch {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(area);
+        setCopyMessage(
+          copied
+            ? "Result copied."
+            : "Copy did not work here — select the result text and copy it manually."
+        );
+      } catch {
+        setCopyMessage(
+          "Copy did not work here — select the result text and copy it manually."
+        );
+      }
+    }
+  }
+
+  function change(setter) {
+    return (event) => {
+      setter(event.target.value);
+      // Advice no longer matches the choices once one changes.
+      setResult(null);
+      setCopyMessage("");
+    };
+  }
+
+  function reset() {
+    setPlatform("ps5");
+    setScreen("tv");
+    setPriority("smooth");
+    setRoom("normal");
+    setResult(null);
+    setCopyMessage("");
+  }
+
   function advise() {
     const lines = [];
     lines.push(
@@ -46,21 +96,21 @@ export default function SettingsWizard() {
       <div className="field-row">
         <div className="field">
           <label htmlFor="wiz-platform">Platform</label>
-          <select id="wiz-platform" value={platform} onChange={(e) => setPlatform(e.target.value)}>
+          <select id="wiz-platform" value={platform} onChange={change(setPlatform)}>
             <option value="ps5">PlayStation 5</option>
             <option value="xbox">Xbox Series X|S</option>
           </select>
         </div>
         <div className="field">
           <label htmlFor="wiz-screen">Screen</label>
-          <select id="wiz-screen" value={screen} onChange={(e) => setScreen(e.target.value)}>
+          <select id="wiz-screen" value={screen} onChange={change(setScreen)}>
             <option value="tv">TV</option>
             <option value="monitor">Monitor</option>
           </select>
         </div>
         <div className="field">
           <label htmlFor="wiz-priority">Preference</label>
-          <select id="wiz-priority" value={priority} onChange={(e) => setPriority(e.target.value)}>
+          <select id="wiz-priority" value={priority} onChange={change(setPriority)}>
             <option value="smooth">Smooth gameplay</option>
             <option value="picture">Clean picture</option>
             <option value="balance">Balance</option>
@@ -68,7 +118,7 @@ export default function SettingsWizard() {
         </div>
         <div className="field">
           <label htmlFor="wiz-room">Room lighting</label>
-          <select id="wiz-room" value={room} onChange={(e) => setRoom(e.target.value)}>
+          <select id="wiz-room" value={room} onChange={change(setRoom)}>
             <option value="dark">Dark</option>
             <option value="normal">Normal</option>
             <option value="bright">Bright</option>
@@ -78,20 +128,46 @@ export default function SettingsWizard() {
       <button type="button" className="btn btn-primary" onClick={advise}>
         Get Settings Advice
       </button>
-      {result && (
-        <div className="result-box" aria-live="polite">
-          <strong>Your general settings advice</strong>
-          <ul>
-            {result.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-          <p className="muted">
-            This is general advice, not an official recommendation or an exact
-            performance claim.
+      <div className="result-box" aria-live="polite">
+        {result ? (
+          <>
+            <strong>Your general settings advice</strong>
+            <ul>
+              {result.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+            <p className="muted">
+              This is general advice, not an official recommendation or an
+              exact performance claim.
+            </p>
+          </>
+        ) : (
+          <p>
+            Choose your platform, screen, preference and room lighting above,
+            then press “Get Settings Advice” — your advice will appear here.
           </p>
-        </div>
-      )}
+        )}
+      </div>
+      <div className="tool-actions">
+        <button
+          type="button"
+          className="copy-btn"
+          disabled={!result}
+          aria-label="Copy settings advice result"
+          onClick={() =>
+            copyResult(
+              ["Your general settings advice:", ...result.map((line) => `- ${line}`)].join("\n")
+            )
+          }
+        >
+          Copy result
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={reset}>
+          Reset
+        </button>
+        <span aria-live="polite">{copyMessage}</span>
+      </div>
     </div>
   );
 }

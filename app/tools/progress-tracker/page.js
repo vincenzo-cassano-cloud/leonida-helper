@@ -7,6 +7,14 @@ export const metadata = {
   description:
     "Tick off story, side activities, collectibles and trophies and watch your percentage grow. Progress is saved in your browser.",
   alternates: { canonical: "/tools/progress-tracker" },
+    openGraph: {
+      title: "100% Progress Tracker - GTA 6 Checklist",
+      description: "Tick off story, side activities, collectibles and trophies and watch your percentage grow. Progress is saved in your browser.",
+      type: "website",
+      siteName: "Leonida HQ",
+      url: "/tools/progress-tracker",
+    },
+    twitter: { card: "summary_large_image", title: "100% Progress Tracker - GTA 6 Checklist", description: "Tick off story, side activities, collectibles and trophies and watch your percentage grow. Progress is saved in your browser." },
 };
 
 export default function Page() {

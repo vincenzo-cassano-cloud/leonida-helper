@@ -7,6 +7,14 @@ export const metadata = {
   description:
     "Choose your platform, screen, preference and room lighting for general settings guidance. No invented performance claims.",
   alternates: { canonical: "/tools/settings-wizard" },
+    openGraph: {
+      title: "Settings Wizard - TV and Console Settings Advice",
+      description: "Choose your platform, screen, preference and room lighting for general settings guidance. No invented performance claims.",
+      type: "website",
+      siteName: "Leonida HQ",
+      url: "/tools/settings-wizard",
+    },
+    twitter: { card: "summary_large_image", title: "Settings Wizard - TV and Console Settings Advice", description: "Choose your platform, screen, preference and room lighting for general settings guidance. No invented performance claims." },
 };
 
 export default function Page() {

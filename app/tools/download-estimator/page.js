@@ -7,6 +7,14 @@ export const metadata = {
   description:
     "Enter a download size in GB and your connection speed in Mbps to estimate how long the download will take and what time it will finish.",
   alternates: { canonical: "/tools/download-estimator" },
+    openGraph: {
+      title: "Download Time Estimator - How Long Will It Take?",
+      description: "Enter a download size in GB and your connection speed in Mbps to estimate how long the download will take and what time it will finish.",
+      type: "website",
+      siteName: "Leonida HQ",
+      url: "/tools/download-estimator",
+    },
+    twitter: { card: "summary_large_image", title: "Download Time Estimator - How Long Will It Take?", description: "Enter a download size in GB and your connection speed in Mbps to estimate how long the download will take and what time it will finish." },
 };
 
 export default function Page() {

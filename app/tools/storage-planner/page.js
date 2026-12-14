@@ -7,6 +7,14 @@ export const metadata = {
   description:
     "Enter your console drive size, used space and the install size to check whether a big game fits, how much room remains, and whether your reserve for updates stays safe.",
   alternates: { canonical: "/tools/storage-planner" },
+    openGraph: {
+      title: "Storage Space Planner - Will This Install Fit?",
+      description: "Enter your console drive size, used space and the install size to check whether a big game fits, how much room remains, and whether your reserve for updates stays safe.",
+      type: "website",
+      siteName: "Leonida HQ",
+      url: "/tools/storage-planner",
+    },
+    twitter: { card: "summary_large_image", title: "Storage Space Planner - Will This Install Fit?", description: "Enter your console drive size, used space and the install size to check whether a big game fits, how much room remains, and whether your reserve for updates stays safe." },
 };
 
 export default function Page() {
