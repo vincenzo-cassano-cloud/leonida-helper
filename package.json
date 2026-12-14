@@ -8,6 +8,8 @@
   "name": "leonida-helper",
   "private": true,
   "scripts": {
+    "prebuild": "node scripts/generate-guide-meta.mjs",
+    "predev": "node scripts/generate-guide-meta.mjs",
     "build": "next build",
     "dev": "next dev",
     "start": "next start"
