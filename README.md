@@ -1,10 +1,10 @@
 # Leonida HQ — Unofficial GTA 6 Guides & Tools
 
-Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **45 English
-guides + 11 working tools** (100% Progress Tracker, Missable Save
+Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **50 English
+guides + 12 working tools** (100% Progress Tracker, Missable Save
 Checker, Money Planner, Cheat Practice Tool, Settings Wizard, Session
 Planner, Save Slot Planner, Budget Splitter, Completion Pace Calculator,
-Download Time Estimator, Storage Space Planner), search, categories, Editor's Picks / recommended sections,
+Download Time Estimator, Storage Space Planner, Electricity Cost Calculator), search, categories, Editor's Picks / recommended sections,
 About / Contact / Privacy / Terms / Disclaimer / Editorial Policy pages,
 sitemap, robots, RSS feed (`/feed.xml`) aur social share image
 (OG/Twitter) ke sath. Site ki tamam images original SVG illustrations
@@ -133,12 +133,13 @@ Aakhir mein pages ki list ani chahiye aur koi red error nahi hona chahiye.
   `app/globals.css` poori site ka design (rang, cards, mobile menu).
   `app/sitemap.js` aur `app/robots.js` Google ke liye hain.
 - `components/` — Dobara istemal honay walay hisay: Header, Footer,
-  cards, aur `components/tools/` mein 11 tools ka asal code.
+  cards, aur `components/tools/` mein 13 tools ka asal code.
 - `lib/` — Data aur settings. **`lib/site.js` sab se ahem file hai**
   (email aur site settings). Guides ka content `lib/guides.js`,
   `lib/guides-extra-a.js`, `lib/guides-extra-b.js` aur
   `lib/guides-extra-c.js` aur
-  `lib/guides-extra-d.js` mein hai (kul 45 guides). `lib/tools.js` mein 11
+  `lib/guides-extra-d.js`, `lib/guides-extra-e.js` aur
+  `lib/guides-extra-f.js` mein hai (kul 55 guides). `lib/tools.js` mein 13
   tools ki list hai.
 - `public/` — Favicon aur `ads.txt.example` (asal ads.txt approval ke
   baad bane gi, neeche dekho).
@@ -256,3 +257,23 @@ Phir:
 | Site chalana (test) | `npm run dev` | Phir browser mein `localhost:3000` |
 | Production check | `npm run build` | Live se pehle |
 | Production chalana | `npm run start` | Build ke baad |
+
+> **QA note (13 December 2026, v1.8.1):** Boss demo se pehle full check hua —
+> sitemap ke saaray routes, internal links, search, tools aur trust pages
+> theek hain. Contact page par ab koi placeholder email nazar nahi ata;
+> asal email custom domain ke sath `lib/site.js` mein `contactEmail`
+> mein likhna hai, phir woh khud Contact page par nazar ayega.
+
+> **Batch note (13 December 2026, v1.9.0):** Aaj ke batch mein 5 naye
+> original English guides (`lib/guides-extra-e.js`: photo mode composition,
+> subtitles/language, controller grip comfort, gaming budget journal,
+> couch play etiquette) aur 1 naya tool (Electricity Cost Calculator)
+> add hua hai — kul **50 guides + 12 tools**. Sitemap aur RSS feed naye
+> pages ko khud shamil kar lete hain.
+
+> **Batch note (13 December 2026, v1.10.0):** Scheduled daily batch mein
+> 5 naye original English guides (`lib/guides-extra-f.js`: game night
+> hosting, console ventilation/dust, lending/borrowing games, travelling
+> with your console, voice chat privacy) aur 1 naya tool (Cost Per Hour
+> Calculator) add hua hai — kul **55 guides + 13 tools**. Sitemap aur RSS
+> feed naye pages ko khud shamil kar lete hain.

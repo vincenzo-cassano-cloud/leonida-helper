@@ -19,22 +19,34 @@ export default function ContactPage() {
         <h1>Contact Us</h1>
         <p className="lead-summary">
           Found an error in a guide, have a question about a tool, or want
-          to suggest a topic we should cover? Email the {site.name}{" "}
-          editorial team. We read every message, and corrections are used
-          to keep the guides accurate and dated.
+          to suggest a topic we should cover? This page explains exactly
+          what to send the {site.name} editorial team, so corrections can
+          be checked quickly and the guides stay accurate and dated.
         </p>
-        <div className="notice">
-          <p>
-            <strong>Email:</strong>{" "}
-            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
-          </p>
-          <p className="muted">
-            We aim to reply to corrections and rights concerns as promptly
-            as we can. General questions are answered when time allows, and
-            common questions may be added to the relevant guide instead of
-            answered individually.
-          </p>
-        </div>
+        {site.contactEmail ? (
+          <div className="notice">
+            <p>
+              <strong>Email:</strong>{" "}
+              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            </p>
+            <p className="muted">
+              We aim to reply to corrections and rights concerns as
+              promptly as we can. General questions are answered when time
+              allows, and common questions may be added to the relevant
+              guide instead of answered individually.
+            </p>
+          </div>
+        ) : (
+          <div className="notice">
+            <p>
+              <strong>Corrections and rights concerns come first.</strong>{" "}
+              Our editorial inbox opens alongside the site&apos;s custom
+              domain launch. Until then, this page sets out what a useful
+              correction, tool report or rights concern includes, so
+              nothing gets lost when messages open.
+            </p>
+          </div>
+        )}
 
         <h2>What to include in your message</h2>
         <ul>
@@ -69,7 +81,7 @@ export default function ContactPage() {
           tools here are original, and we do not use Rockstar Games
           artwork, logos or screenshots. If you are a rights holder, or
           you believe a page on this site infringes your copyright or
-          trademark, please email us with the page address, a description
+          trademark, please contact us with the page address, a description
           of the material concerned, and how to contact you. We will
           review the concern promptly and, where a problem is confirmed,
           correct or remove the material. Our{" "}

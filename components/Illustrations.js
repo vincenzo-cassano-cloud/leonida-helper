@@ -317,6 +317,11 @@ export function ToolIcon({ slug }) {
         <path d="M10 34 v6 h28 v-6" />
       </g>
     ),
+    "electricity-cost-calculator": (
+      <g {...common}>
+        <path d="M27 6 L14 27 h9 L20 42 L35 20 h-9 Z" />
+      </g>
+    ),
     "storage-planner": (
       <g {...common}>
         <rect x="8" y="14" width="32" height="20" rx="4" />
