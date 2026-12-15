@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
+import ToolActions from "@/components/ToolActions";
 import ViewingDistance from "@/components/tools/ViewingDistance";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,6 +24,7 @@ export default function Page() {
         </nav>
         <p className="card-kicker">Free Tool</p>
         <h1>Viewing Distance Calculator</h1>
+        <ToolActions slug="viewing-distance-calculator" name="Viewing Distance Calculator" />
         <p>
           Screen size arguments usually start at the shop and end at the sofa,
           where a 65-inch TV turns out to be either glorious or faintly

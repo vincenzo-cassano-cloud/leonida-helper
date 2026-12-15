@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
+import ToolActions from "@/components/ToolActions";
 import DownloadEstimator from "@/components/tools/DownloadEstimator";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,6 +24,7 @@ export default function Page() {
         </nav>
         <p className="card-kicker">Free Tool</p>
         <h1>Download Time Estimator</h1>
+        <ToolActions slug="download-estimator" name="Download Time Estimator" />
         <p>
           Nothing spoils a planned gaming evening like discovering that a
           download or update needs three more hours. Knowing the wait in

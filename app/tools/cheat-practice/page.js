@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
+import ToolActions from "@/components/ToolActions";
 import CheatPractice from "@/components/tools/CheatPractice";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,6 +24,7 @@ export default function Page() {
         </nav>
         <p className="card-kicker">Free Tool</p>
         <h1>Cheat Practice Tool</h1>
+        <ToolActions slug="cheat-practice" name="Cheat Practice Tool" />
         <p>
           <strong>Important: no cheat codes are listed on this page.</strong>{" "}
           We do not publish invented codes, because a wrong code only wastes

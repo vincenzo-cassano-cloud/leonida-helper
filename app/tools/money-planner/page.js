@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
+import ToolActions from "@/components/ToolActions";
 import MoneyPlanner from "@/components/tools/MoneyPlanner";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,6 +24,7 @@ export default function Page() {
         </nav>
         <p className="card-kicker">Free Tool</p>
         <h1>Money Planner Calculator</h1>
+        <ToolActions slug="money-planner" name="Money Planner Calculator" />
         <p>
           The best start to making money is a clear target. Are you saving for
           a car, a property, or simply a safe balance? Enter your current

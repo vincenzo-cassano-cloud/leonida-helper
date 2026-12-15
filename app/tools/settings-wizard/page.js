@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
+import ToolActions from "@/components/ToolActions";
 import SettingsWizard from "@/components/tools/SettingsWizard";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,6 +24,7 @@ export default function Page() {
         </nav>
         <p className="card-kicker">Free Tool</p>
         <h1>Settings Wizard</h1>
+        <ToolActions slug="settings-wizard" name="Settings Wizard" />
         <p>
           The best settings differ for every player, because TVs, rooms and
           eyes all differ. This wizard asks four things: your platform, your

@@ -1,59 +1,51 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-const SAVED_KEY = "leonida-hq-saved-guides";
-const RECENT_KEY = "leonida-hq-recent-guides";
-
-function readList(key) {
-  try {
-    const raw = window.localStorage.getItem(key);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.filter((x) => typeof x === "string") : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeList(key, list) {
-  try {
-    window.localStorage.setItem(key, JSON.stringify(list));
-  } catch {
-    // Private mode / storage full: saving is a nicety, never an error.
-  }
-}
+import { KEYS, readList, toggleInList, touchList, copyText } from "@/lib/personal";
 
 export function getSavedGuides() {
-  return readList(SAVED_KEY);
+  return readList(KEYS.savedGuides);
 }
 
 export function getRecentGuides() {
-  return readList(RECENT_KEY);
+  return readList(KEYS.recentGuides);
 }
 
-// Bookmark + share + print actions for a guide, and records the
-// visit in "recently viewed" (localStorage only, nothing sent).
+export function getReadGuides() {
+  return readList(KEYS.readGuides);
+}
+
+// Save + mark-as-read + share + copy-link + print actions for a
+// guide, and records the visit in "recently viewed"
+// (localStorage only, nothing sent).
 export default function GuideActions({ slug, title }) {
   const [saved, setSaved] = useState(false);
+  const [read, setRead] = useState(false);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    setSaved(readList(SAVED_KEY).includes(slug));
-    const recent = readList(RECENT_KEY).filter((item) => item !== slug);
-    writeList(RECENT_KEY, [slug, ...recent].slice(0, 8));
+    setSaved(readList(KEYS.savedGuides).includes(slug));
+    setRead(readList(KEYS.readGuides).includes(slug));
+    touchList(KEYS.recentGuides, slug, 8);
   }, [slug]);
 
   function toggleSaved() {
-    const list = readList(SAVED_KEY);
-    const next = list.includes(slug)
-      ? list.filter((item) => item !== slug)
-      : [slug, ...list].slice(0, 50);
-    writeList(SAVED_KEY, next);
+    const next = toggleInList(KEYS.savedGuides, slug, 50);
     setSaved(next.includes(slug));
     setMessage(
       next.includes(slug)
         ? "Saved. Find it any time on the Saved Guides page."
         : "Removed from your saved guides."
+    );
+  }
+
+  function toggleRead() {
+    const next = toggleInList(KEYS.readGuides, slug, 200);
+    setRead(next.includes(slug));
+    setMessage(
+      next.includes(slug)
+        ? "Marked as read. Your progress shows on the Saved page."
+        : "Marked as unread."
     );
   }
 
@@ -64,11 +56,24 @@ export default function GuideActions({ slug, title }) {
         await navigator.share({ title, url });
         return;
       }
-      await navigator.clipboard.writeText(url);
-      setMessage("Link copied — paste it anywhere to share this guide.");
+      const ok = await copyText(url);
+      setMessage(
+        ok
+          ? "Link copied — paste it anywhere to share this guide."
+          : "Copy the address from your browser bar to share this guide."
+      );
     } catch {
       setMessage("Copy the address from your browser bar to share this guide.");
     }
+  }
+
+  async function copyLink() {
+    const ok = await copyText(window.location.href);
+    setMessage(
+      ok
+        ? "Link copied — paste it anywhere to share this guide."
+        : "Copy the address from your browser bar to share this guide."
+    );
   }
 
   return (
@@ -82,8 +87,20 @@ export default function GuideActions({ slug, title }) {
         <span aria-hidden="true">{saved ? "★" : "☆"}</span>{" "}
         {saved ? "Saved" : "Save guide"}
       </button>
+      <button
+        type="button"
+        className={`btn btn-small${read ? " btn-saved" : " btn-ghost"}`}
+        onClick={toggleRead}
+        aria-pressed={read}
+      >
+        <span aria-hidden="true">{read ? "✓" : "○"}</span>{" "}
+        {read ? "Read" : "Mark as read"}
+      </button>
       <button type="button" className="btn btn-small btn-ghost" onClick={share}>
         Share
+      </button>
+      <button type="button" className="btn btn-small btn-ghost" onClick={copyLink}>
+        Copy link
       </button>
       <button
         type="button"

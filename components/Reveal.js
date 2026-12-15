@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { prefersReducedMotion } from "@/lib/personal";
 
 // Gentle scroll-reveal manager. Elements with the `reveal` class fade
 // and rise into place the first time they enter the viewport, staggered
@@ -20,9 +21,7 @@ export default function Reveal() {
       window.__revealFallback = null;
     }
 
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const reduced = prefersReducedMotion();
 
     function showAll() {
       document
@@ -98,17 +97,6 @@ export default function Reveal() {
       requestAnimationFrame(() => {
         queued = false;
         scan();
-
-    // Keyboard users must never tab into invisible content:
-    // reveal immediately (no stagger) when focus lands inside.
-    function onFocusIn(event) {
-      const el = event.target.closest?.(".reveal:not(.is-visible)");
-      if (!el) return;
-      el.style.transitionDelay = "0ms";
-      el.classList.add("is-visible", "reveal-done");
-      observer.unobserve(el);
-    }
-    document.addEventListener("focusin", onFocusIn);
       });
     });
     mo.observe(document.body, { childList: true, subtree: true });

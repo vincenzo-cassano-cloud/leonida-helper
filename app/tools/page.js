@@ -4,6 +4,7 @@ import { ToolCard } from "@/components/Cards";
 import { pageMetadata, absoluteUrl } from "@/lib/seo";
 import { site } from "@/lib/site";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import PersonalTools from "@/components/PersonalTools";
 
 export const metadata = pageMetadata({
   title: "Free GTA 6 Tools & Calculators",
@@ -53,6 +54,7 @@ export default function ToolsPage() {
           checklist in your own browser. Every tool page explains why and how
           to use it, so no page is just a bare tool.
         </p>
+        <PersonalTools heading="Your Tools" idPrefix="tools-yours" />
         <h2 className="visually-hidden">All tools</h2>
         <div className="grid">
           {tools.map((tool) => (

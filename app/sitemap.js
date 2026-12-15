@@ -22,6 +22,7 @@ export default function sitemap() {
     { path: "/", lastModified: contentLatest, changeFrequency: "weekly", priority: 1 },
     { path: "/guides", lastModified: contentLatest, changeFrequency: "weekly", priority: 0.9 },
     { path: "/tools", lastModified: latestDate(tools.map((tool) => tool.updated)), changeFrequency: "weekly", priority: 0.9 },
+    { path: "/guide-finder", lastModified: siteDate, changeFrequency: "monthly", priority: 0.8 },
     { path: "/about", lastModified: siteDate, changeFrequency: "monthly", priority: 0.6 },
     { path: "/contact", lastModified: siteDate, changeFrequency: "monthly", priority: 0.5 },
     { path: "/privacy-policy", lastModified: siteDate, changeFrequency: "yearly", priority: 0.4 },

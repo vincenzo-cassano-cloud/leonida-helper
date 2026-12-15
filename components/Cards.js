@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CategoryArt, ToolIcon } from "@/components/Illustrations";
 import { categorySlug } from "@/lib/categories";
 import { isoDate } from "@/lib/seo";
+import { ReadBadge, FavouriteToolButton } from "@/components/PersonalBadges";
 
 export function ToolCard({ tool }) {
   return (
@@ -10,6 +11,7 @@ export function ToolCard({ tool }) {
         <ToolIcon slug={tool.slug} />
       </span>
       <p className="card-kicker">Browser Tool{tool.isNew ? <span className="new-badge">New</span> : null}</p>
+      <FavouriteToolButton slug={tool.slug} name={tool.name} compact />
       <h3>
         <Link href={tool.href} prefetch={false}>{tool.name}</Link>
       </h3>
@@ -28,7 +30,7 @@ export function GuideCard({ guide }) {
       <span className="card-thumb" aria-hidden="true">
         <CategoryArt category={guide.category} title="" />
       </span>
-      <p className="card-kicker"><Link href={`/categories/${categorySlug(guide.category)}`}>{guide.category}</Link></p>
+      <p className="card-kicker"><Link href={`/categories/${categorySlug(guide.category)}`}>{guide.category}</Link><ReadBadge slug={guide.slug} /></p>
       <h3>
         <Link href={`/guides/${guide.slug}`} prefetch={false}>{guide.title}</Link>
       </h3>

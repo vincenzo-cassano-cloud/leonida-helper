@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
+import ToolActions from "@/components/ToolActions";
 import ProgressTracker from "@/components/tools/ProgressTracker";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,6 +24,7 @@ export default function Page() {
         </nav>
         <p className="card-kicker">Free Tool</p>
         <h1>100% Progress Tracker</h1>
+        <ToolActions slug="progress-tracker" name="100% Progress Tracker" />
         <p>
           Completing everything is a long road, and the hardest part is
           remembering what is done and what remains. This tracker lets you

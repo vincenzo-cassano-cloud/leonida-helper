@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { prefersReducedMotion } from "@/lib/personal";
 
 // Slim navigation feedback: a thin 3px progress bar at the very top of
 // the viewport while an internal link navigation is in flight. Nothing
@@ -14,10 +15,7 @@ const SAFETY_MS = 6000; // force-complete if navigation never lands
 const FINISH_MS = 300; // time at 100% before fading out
 
 function reducedMotion() {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  return prefersReducedMotion();
 }
 
 export default function PageTransitions() {

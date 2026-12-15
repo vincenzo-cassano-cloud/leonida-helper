@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
+import ToolActions from "@/components/ToolActions";
 import CompletionPace from "@/components/tools/CompletionPace";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,6 +24,7 @@ export default function Page() {
         </nav>
         <p className="card-kicker">Free Tool</p>
         <h1>Completion Pace Calculator</h1>
+        <ToolActions slug="completion-pace" name="Completion Pace Calculator" />
         <p>
           Chasing full completion is a marathon, and the hardest part is
           often not knowing whether you are weeks or months from the finish.

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { prefersReducedMotion } from "@/lib/personal";
 
 // Reading progress bar on guide pages + a back-to-top button.
 // Both are progressive enhancements: nothing depends on them,
@@ -38,7 +39,7 @@ export default function PageExtras() {
   }, [pathname]);
 
   function toTop() {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = prefersReducedMotion();
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
     // The button unmounts once at the top; move focus somewhere
     // sensible instead of dropping it on <body>.

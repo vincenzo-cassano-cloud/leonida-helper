@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
+import ToolActions from "@/components/ToolActions";
 import SessionPlanner from "@/components/tools/SessionPlanner";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,6 +24,7 @@ export default function Page() {
         </nav>
         <p className="card-kicker">Free Tool</p>
         <h1>Session Planner</h1>
+        <ToolActions slug="session-planner" name="Session Planner" />
         <p>
           A big open-world game can swallow whole evenings without you
           noticing, so it helps to decide in advance how much time you want

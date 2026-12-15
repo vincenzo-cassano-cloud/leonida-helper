@@ -227,6 +227,21 @@ export default function HomePage() {
 
       <SavedAndRecent />
 
+      <section className="section finder-cta reveal" aria-labelledby="finder-heading">
+        <div>
+          <h2 id="finder-heading">Not sure where to start?</h2>
+          <p className="sub">
+            Answer five quick questions in the Guide Finder and get three
+            guides plus one free tool picked for your experience, goal and
+            platform. Takes under a minute, nothing is sent to us.
+          </p>
+        </div>
+        <Link className="btn btn-primary" href="/guide-finder">
+          Try the Guide Finder
+        </Link>
+      </section>
+
+
       <section className="section" aria-labelledby="paths-heading">
         <h2 className="reveal" id="paths-heading">Choose Your Path</h2>
         <p className="sub reveal">

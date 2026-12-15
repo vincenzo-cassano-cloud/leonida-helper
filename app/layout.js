@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import PageTransitions from "@/components/PageTransitions";
 import Reveal from "@/components/Reveal";
 import PageExtras from "@/components/PageExtras";
+import SiteSettings from "@/components/SiteSettings";
 import { site, author } from "@/lib/site";
 
 export const viewport = {
@@ -67,10 +68,20 @@ export default function RootLayout({ children }) {
       <body>
         <script
           dangerouslySetInnerHTML={{
+            // Also apply stored reading settings (text size,
+            // reduce motion) before first paint so there is no
+            // flash of the wrong size. Mirrors lib/personal.js;
+            // corrupt storage simply falls back to defaults.
             __html:
               "document.documentElement.classList.add('js');" +
               "window.__revealFallback=setTimeout(function(){" +
-              "document.documentElement.classList.add('reveal-fallback')},2500);",
+              "document.documentElement.classList.add('reveal-fallback')},2500);" +
+              "try{var s=JSON.parse(localStorage.getItem('leonida-hq-settings')||'{}');" +
+              "var sizes=['small','medium','large'];" +
+              "document.documentElement.dataset.textSize=sizes.indexOf(s.textSize)>-1?s.textSize:'medium';" +
+              "var dev=window.matchMedia('(prefers-reduced-motion: reduce)').matches;" +
+              "document.documentElement.dataset.reduceMotion=(typeof s.reduceMotion==='boolean'?s.reduceMotion:dev)?'true':'false';" +
+              "}catch(e){}",
           }}
         />
         <a className="skip-link" href="#main">
@@ -79,6 +90,7 @@ export default function RootLayout({ children }) {
         <PageTransitions />
         <Reveal />
         <PageExtras />
+        <SiteSettings />
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />

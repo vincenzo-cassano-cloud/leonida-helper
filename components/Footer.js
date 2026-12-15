@@ -21,6 +21,7 @@ export default function Footer() {
           <h2 className="footer-heading">Explore</h2>
           <Link prefetch={false} href="/guides">Guides</Link>
           <Link prefetch={false} href="/tools">Tools</Link>
+          <Link prefetch={false} href="/guide-finder">Guide Finder</Link>
           <Link prefetch={false} href="/search">Search</Link>
           <Link prefetch={false} href="/saved">Saved Guides</Link>
           <a href="/feed.xml">RSS Feed</a>

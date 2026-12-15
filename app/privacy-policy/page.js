@@ -48,15 +48,21 @@ export default function PrivacyPage() {
           &ldquo;Email contact&rdquo; below).
         </p>
 
-        <h2>Browser storage used by the tools (localStorage)</h2>
+        <h2>Browser storage used by the tools and personal features (localStorage)</h2>
         <p>
           Some of our browser tools save your entries in your own
           browser&apos;s local storage so your progress is still there when
           you come back. For example, the 100% Progress Tracker saves which
           checklist items you have ticked, and the Save Slot Planner saves
-          the save-slot list you enter. This data is stored only on your
-          device, in your browser. It is never sent to us, we cannot see
-          it, and it is not shared with any third party.
+          the save-slot list you enter. The site&apos;s personal features
+          use the same storage: guides you save, guides you mark as read,
+          recently viewed guides, favourite and recently used tools, and
+          your reading settings (text size and reduce-motion preference).
+          The Guide Finder quiz does not store your answers at all — a
+          shared result link simply carries the answer choices in the web
+          address itself. All of this data is stored only on your device,
+          in your browser. It is never sent to us, we cannot see it, and
+          it is not shared with any third party.
         </p>
         <p>
           You can remove this data at any time by clearing your

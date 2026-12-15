@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
+import ToolActions from "@/components/ToolActions";
 import SaveRotation from "@/components/tools/SaveRotation";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,6 +24,7 @@ export default function Page() {
         </nav>
         <p className="card-kicker">Free Tool</p>
         <h1>Save Slot Planner</h1>
+        <ToolActions slug="save-rotation" name="Save Slot Planner" />
         <p>
           Manual saves are your safety net before a big story choice, a risky
           purchase or a long stretch of progress you would hate to repeat.

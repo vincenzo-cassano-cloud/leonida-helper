@@ -70,6 +70,33 @@ links do. Metadata hamesha `lib/seo.js` ke `pageMetadata()` se banao
 — haath se openGraph object mat likho, warna share image gayab ho
 jati hai.
 
+
+**Features note (version 2.3.0, 15 December 2026):** Site mein naye
+features add hue hain, sab browser-only (koi account nahi, koi data
+server par nahi jata): **Guide Finder quiz** (`/guide-finder`, 5
+sawal, jawab ke hisaab se 3 asal guides + 1 tool recommend karta hai,
+result link share bhi ho sakta hai), guides par **Mark as read**
+(cards par "Read" badge, Saved page aur homepage par reading
+progress), tools par **Favourite star** + recently used tools
+(homepage, Tools page aur Saved page par "Your Tools" section),
+**Reading Settings** (header ka "Aa Settings" button ya `?` key:
+text size Small/Medium/Large, reduce-motion toggle jo device setting
+ko override kar sakta hai), **keyboard shortcuts** (Ctrl/Cmd+K
+search, `?` settings, `g` ke baad h/g/t/f/s navigation — typing ke
+dauran kabhi nahi chalte), aur guides/tools par **Copy link** button.
+
+Ye sab visitor ke browser ke localStorage mein save hota hai, in
+keys ke sath: `leonida-hq-saved-guides`, `leonida-hq-recent-guides`,
+`leonida-hq-read-guides`, `leonida-hq-favourite-tools`,
+`leonida-hq-recent-tools`, `leonida-hq-settings` (text size +
+reduce motion). Shared helper `lib/personal.js` hai — naya personal
+feature add karo to yehi istemal karo, keys ka naam `leonida-hq-`
+se shuru rakho, aur Privacy Policy ka storage wala hissa update
+karna mat bhoolo. Guide Finder ki scoring `lib/guide-finder.js`
+mein hai: naya guide/tool add ho to wahan ke points mein us ka slug
+shamil kar sakte ho, warna quiz purane guides hi recommend karega
+(koi galti nahi hogi, bas naya guide quiz mein nahi ayega).
+
 ---
 
 ## SAB SE PEHLE: Sirf EK file badalni hai

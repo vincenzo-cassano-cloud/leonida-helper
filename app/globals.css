@@ -2035,3 +2035,203 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   .card, .tips-box, .faq-box { break-inside: avoid; }
   details.faq-item > p { display: block !important; }
 }
+
+/* ============================================================
+   New features layer (v2.3.0): Guide Finder, mark-as-read,
+   favourite/recent tools, reading settings + shortcuts.
+   Appended as the final layer, like the SEO pass before it.
+   ============================================================ */
+
+/* --- Reading settings: text size ---
+   html font-size scales every rem; body px base is adjusted to
+   match so inherited text scales too. Container is rem-based,
+   so large text also gets a slightly wider measure. */
+html[data-text-size="small"] { font-size: 15px; }
+html[data-text-size="small"] body { font-size: 15.5px; }
+html[data-text-size="large"] { font-size: 17.5px; }
+html[data-text-size="large"] body { font-size: 19px; }
+
+/* --- Reading settings: reduce motion (manual override) ---
+   Mirrors the prefers-reduced-motion blocks; the explicit site
+   setting wins in both directions. */
+html[data-reduce-motion="true"] { scroll-behavior: auto; }
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-reduce-motion="true"] .js .reveal,
+html[data-reduce-motion="true"] .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html[data-reduce-motion="true"] .card:hover,
+html[data-reduce-motion="true"] .card:focus-within,
+html[data-reduce-motion="true"] .hero-float-card:hover {
+  transform: none !important;
+}
+
+/* --- Header settings button --- */
+.nav-settings {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font: inherit; font-size: 0.97rem; font-weight: 600;
+  color: var(--text-soft); background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-strong); border-radius: 999px;
+  padding: 0.42rem 0.85rem; min-height: 2.75rem; cursor: pointer;
+}
+.nav-settings:hover { color: var(--accent); background: rgba(255, 92, 138, 0.16); }
+@media (max-width: 860px) {
+  .nav-settings { justify-content: flex-start; padding: 0.75rem 0.9rem; font-size: 1.02rem; }
+}
+
+/* --- Read badge + favourite button on cards ---
+   position/z-index lift them above the stretched card link. */
+.read-badge {
+  display: inline-block; vertical-align: middle;
+  background: rgba(83, 199, 232, 0.16); color: var(--link);
+  border: 1px solid rgba(83, 199, 232, 0.5);
+  font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em;
+  padding: 0.12rem 0.48rem; border-radius: 999px; margin-left: 0.55rem;
+  text-transform: uppercase;
+}
+.fav-button {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font: inherit; font-size: 0.92rem; font-weight: 600;
+  color: var(--text-soft); background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-strong); border-radius: 999px;
+  padding: 0.45rem 1rem; min-height: 2.75rem; cursor: pointer;
+  position: relative; z-index: 1;
+}
+.fav-button:hover { color: var(--gold); border-color: var(--gold); }
+.fav-button.is-favourite {
+  background: rgba(232, 179, 75, 0.16); color: var(--gold);
+  border-color: rgba(232, 179, 75, 0.55);
+}
+.fav-button-compact {
+  position: absolute; top: 1rem; right: 1rem; z-index: 1;
+  width: 2.75rem; height: 2.75rem; padding: 0;
+  justify-content: center; font-size: 1.15rem; line-height: 1;
+}
+.tool-card { padding-right: 4.2rem; }
+.tool-card .card-link, .tool-card p { padding-right: 0; }
+@media (max-width: 560px) {
+  .tool-card { padding-right: 1.55rem; }
+  .fav-button-compact { top: 0.75rem; right: 0.75rem; }
+}
+
+/* --- Reading progress summary --- */
+.read-progress-summary {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.1rem 1.3rem; margin: 0 0 1.6rem;
+}
+.read-progress-text { margin: 0 0 0.7rem; }
+.read-progress-bar {
+  height: 0.65rem; border-radius: 999px; overflow: hidden;
+  background: var(--inset); border: 1px solid var(--border);
+}
+.read-progress-bar span {
+  display: block; height: 100%; border-radius: inherit;
+  background: var(--grad-sunset, linear-gradient(92deg, #ffc53d, #ff2e7e));
+  transition: width 0.4s ease;
+}
+
+/* --- Personal tools strip (nested sections stay compact) --- */
+.personal-tools { padding-block: 1.2rem 0.4rem; }
+.section .personal-tools { padding-block: 1rem 0; }
+
+/* --- Guide Finder --- */
+.finder-cta {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 1.2rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.6rem 1.8rem;
+  margin-block: 1rem;
+}
+.finder-cta h2 { margin-bottom: 0.35rem; }
+.finder-cta .sub { margin: 0; }
+.guide-finder { margin-block: 1.6rem 2.2rem; }
+.guide-finder-progress {
+  color: var(--muted); font-weight: 700; font-size: 0.9rem;
+  letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 0.5rem;
+}
+.guide-finder-bar { max-width: 26rem; margin-bottom: 1.2rem; }
+.guide-finder-heading { outline: none; }
+.guide-finder-options {
+  display: grid; gap: 0.7rem; max-width: 42rem;
+}
+.guide-finder-option {
+  font: inherit; font-size: 1.02rem; font-weight: 600; text-align: left;
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  padding: 0.9rem 1.1rem; min-height: 3.2rem; cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.guide-finder-option:hover {
+  border-color: var(--accent); background: rgba(255, 92, 138, 0.1);
+}
+.guide-finder-option.is-chosen {
+  border-color: var(--gold); background: rgba(232, 179, 75, 0.14);
+}
+
+/* --- Settings dialog --- */
+.settings-overlay {
+  position: fixed; inset: 0; z-index: 400;
+  background: rgba(3, 5, 16, 0.72);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 4vh 1rem 1rem; overflow-y: auto;
+}
+.settings-dialog {
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
+  width: min(34rem, 100%); padding: 1.5rem 1.6rem;
+}
+.settings-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; margin-bottom: 0.6rem;
+}
+.settings-header h2 { margin: 0; }
+.settings-group {
+  border: 0; border-top: 1px solid var(--border);
+  margin: 0; padding: 1rem 0;
+}
+.settings-group legend {
+  font-weight: 700; padding: 1rem 0 0; float: left; width: 100%;
+}
+.settings-size-row { display: flex; flex-wrap: wrap; gap: 0.6rem; clear: both; }
+.settings-toggle {
+  display: flex; gap: 0.7rem; align-items: flex-start;
+  font-weight: 600; cursor: pointer;
+}
+.settings-toggle input {
+  width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; flex: none;
+  accent-color: var(--accent-strong);
+}
+.settings-toggle small {
+  display: block; font-weight: 400; color: var(--muted); margin-top: 0.2rem;
+}
+.settings-note { font-size: 0.92rem; }
+.shortcuts-table { border-collapse: collapse; width: 100%; }
+.shortcuts-table th, .shortcuts-table td {
+  text-align: left; padding: 0.45rem 0.6rem 0.45rem 0;
+  border-bottom: 1px solid var(--border); font-weight: 400;
+}
+.shortcuts-table th { white-space: nowrap; width: 1%; }
+.shortcuts-table kbd {
+  font-family: var(--mono); font-size: 0.85rem;
+  background: var(--inset); border: 1px solid var(--border-strong);
+  border-bottom-width: 2px; border-radius: 6px; padding: 0.1rem 0.45rem;
+}
+
+@media (forced-colors: active) {
+  .fav-button, .guide-finder-option, .nav-settings, .settings-dialog {
+    border: 1px solid ButtonText;
+  }
+  .read-progress-bar span { forced-color-adjust: none; }
+}
+
+@media print {
+  .settings-overlay, .nav-settings, .fav-button, .finder-cta,
+  .personal-tools, .read-badge { display: none !important; }
+}

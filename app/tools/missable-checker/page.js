@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
+import ToolActions from "@/components/ToolActions";
 import MissableChecker from "@/components/tools/MissableChecker";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,6 +24,7 @@ export default function Page() {
         </nav>
         <p className="card-kicker">Free Tool</p>
         <h1>Missable Save Checker</h1>
+        <ToolActions slug="missable-checker" name="Missable Save Checker" />
         <p>
           Missable content is anything that can become unavailable as the
           story moves forward. This tool does not list specific missions or

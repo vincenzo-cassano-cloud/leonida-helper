@@ -5,11 +5,13 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { site } from "@/lib/site";
 import Logo from "@/components/Logo";
+import { OPEN_SETTINGS_EVENT } from "@/lib/personal";
 
 const links = [
   { href: "/", label: "Home" },
   { href: "/guides", label: "Guides" },
   { href: "/tools", label: "Tools" },
+  { href: "/guide-finder", label: "Guide Finder" },
   { href: "/saved", label: "Saved" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -92,6 +94,14 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+          <button
+            type="button"
+            className="nav-settings"
+            aria-label="Reading settings and keyboard shortcuts"
+            onClick={() => window.dispatchEvent(new CustomEvent(OPEN_SETTINGS_EVENT))}
+          >
+            <span aria-hidden="true">Aa</span> Settings
+          </button>
           <Link href="/search" className="nav-search" aria-label="Search guides and tools">
             <span aria-hidden="true">⌕</span> Search
             <kbd className="nav-kbd" aria-hidden="true">Ctrl K</kbd>

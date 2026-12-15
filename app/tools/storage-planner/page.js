@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
+import ToolActions from "@/components/ToolActions";
 import StoragePlanner from "@/components/tools/StoragePlanner";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,6 +24,7 @@ export default function Page() {
         </nav>
         <p className="card-kicker">Free Tool</p>
         <h1>Storage Space Planner</h1>
+        <ToolActions slug="storage-planner" name="Storage Space Planner" />
         <p>
           Few things are more annoying than starting a huge install and
           discovering, an hour later, that the drive never had room for it.

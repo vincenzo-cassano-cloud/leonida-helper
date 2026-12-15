@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
+import ToolActions from "@/components/ToolActions";
 import BudgetSplitter from "@/components/tools/BudgetSplitter";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,6 +24,7 @@ export default function Page() {
         </nav>
         <p className="card-kicker">Free Tool</p>
         <h1>Budget Splitter</h1>
+        <ToolActions slug="budget-splitter" name="Budget Splitter" />
         <p>
           Money in a game disappears fastest when every purchase feels like a
           one-off decision. A simple percentage split fixes that: before you

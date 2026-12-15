@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
+import ToolActions from "@/components/ToolActions";
 import CostPerHour from "@/components/tools/CostPerHour";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,6 +24,7 @@ export default function Page() {
         </nav>
         <p className="card-kicker">Free Tool</p>
         <h1>Cost Per Hour Calculator</h1>
+        <ToolActions slug="cost-per-hour-calculator" name="Cost Per Hour Calculator" />
         <p>
           A game reported at $79.99 sounds expensive — until you divide it by
           the hours. Eighty hours in Leonida works out at about a dollar an

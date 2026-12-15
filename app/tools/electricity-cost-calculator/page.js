@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
+import ToolActions from "@/components/ToolActions";
 import ElectricityCost from "@/components/tools/ElectricityCost";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,6 +24,7 @@ export default function Page() {
         </nav>
         <p className="card-kicker">Free Tool</p>
         <h1>Electricity Cost Calculator</h1>
+        <ToolActions slug="electricity-cost-calculator" name="Electricity Cost Calculator" />
         <p>
           Games, subscriptions and controllers get all the attention, but the
           console and TV quietly sip electricity every session — and over a

@@ -20,9 +20,11 @@ export default function SavedPage() {
         </nav>
         <h1>Your Saved Guides</h1>
         <p className="lead-summary">
-          Bookmarks live in your browser, on this device. No account, no
-          tracking, nothing sent to us — clear your browser storage and they
-          are gone, which is exactly how it should be.
+          Saved guides, guides you&apos;ve marked as read, your reading
+          progress and your favourite tools — all live in your browser, on
+          this device. No account, no tracking, nothing sent to us. Clear
+          your browser storage and they are gone, which is exactly how it
+          should be.
         </p>
         <h2 className="visually-hidden">Saved guides list</h2>
         <SavedGuidesClient />
