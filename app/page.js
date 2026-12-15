@@ -2,12 +2,13 @@ import Link from "next/link";
 import { guides, categories } from "@/lib/guides";
 import { tools } from "@/lib/tools";
 import { site, disclaimerShort } from "@/lib/site";
-import { ToolCard, GuideCard } from "@/components/Cards";
+import { ToolCard } from "@/components/Cards";
 import CopyChecklist from "@/components/CopyChecklist";
 import { HeroArt, CategoryArt } from "@/components/Illustrations";
 import SavedAndRecent from "@/components/SavedAndRecent";
-import { categorySlug } from "@/lib/categories";
-import { pageMetadata, absoluteUrl, organizationLd } from "@/lib/seo";
+import { categoryInfo, categorySlug } from "@/lib/categories";
+import { pageMetadata, absoluteUrl, organizationLd, isoDate } from "@/lib/seo";
+import { ReadBadge } from "@/components/PersonalBadges";
 
 const FAQS = [
   {
@@ -48,32 +49,43 @@ const FAQS = [
   },
 ];
 
+const QUICK_LINKS = [
+  { href: "/guides/money-planning-guide", label: "GTA 6 money planning" },
+  { href: "/guides/manual-save-missables-guide", label: "Manual saves & missables" },
+  { href: "/guides/pc-release-fake-download-warning", label: "PC release status" },
+  { href: "/guides/best-settings-general-guide", label: "Best GTA 6 settings" },
+  { href: "/tools/progress-tracker", label: "100% progress tracker" },
+];
+
 const PATHS = [
   {
-    title: "New Player Path",
-    text: "New to Leonida? Start here. You'll get your bearings, learn the controls without rushing, and pick up the manual-save habit before you need it — not after.",
+    title: "New to Leonida",
+    accent: "gold",
+    text: "First evenings, sorted. Get your bearings, learn the controls without rushing, and pick up the manual-save habit before you need it — not after.",
     links: [
-      { href: "/guides/gta-6-start-here-roadmap", label: "Start Here Roadmap" },
-      { href: "/guides/first-week-play-plan", label: "First Week Play Plan" },
-      { href: "/guides/beginner-mistakes", label: "Beginner Mistakes" },
+      { href: "/guides/gta-6-start-here-roadmap", label: "Start with the beginner roadmap" },
+      { href: "/guides/first-week-play-plan", label: "Follow the first-week play plan" },
+      { href: "/guides/beginner-mistakes", label: "Skip the common beginner mistakes" },
     ],
   },
   {
-    title: "Completionist Path",
-    text: "Going for 100%? Then a bit of planning saves a lot of backtracking. Work category by category, pace yourself against real numbers, and keep notes so nothing slips through.",
+    title: "Going for 100%",
+    accent: "coral",
+    text: "Completion rewards a system, not stamina. Work category by category, pace yourself against real numbers, and keep notes so nothing slips through.",
     links: [
-      { href: "/guides/hundred-percent-planning", label: "100% Planning" },
-      { href: "/tools/progress-tracker", label: "Progress Tracker" },
-      { href: "/tools/completion-pace", label: "Completion Pace Calculator" },
+      { href: "/guides/hundred-percent-planning", label: "Plan your 100% completion route" },
+      { href: "/tools/progress-tracker", label: "Track progress in your browser" },
+      { href: "/tools/completion-pace", label: "Check your completion pace" },
     ],
   },
   {
-    title: "Smart Buyer Path",
-    text: "About to spend money — a console, an edition, maybe accessories? Compare the total cost first, steer clear of fakes, and don't hand your account details to anyone promising a shortcut.",
+    title: "Spending smart",
+    accent: "cyan",
+    text: "Console, edition, accessories — compare the total cost first, steer clear of fakes, and never hand account details to anyone promising a shortcut.",
     links: [
-      { href: "/guides/standard-vs-ultimate-edition", label: "Edition Guide" },
-      { href: "/guides/budget-gaming-setup", label: "Budget Gaming Setup" },
-      { href: "/guides/pc-release-fake-download-warning", label: "Fake Download Warning" },
+      { href: "/guides/standard-vs-ultimate-edition", label: "Compare Standard and Ultimate editions" },
+      { href: "/guides/budget-gaming-setup", label: "Build a budget GTA 6 setup" },
+      { href: "/guides/pc-release-fake-download-warning", label: "Spot fake downloads and APKs" },
     ],
   },
 ];
@@ -85,10 +97,30 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
+function SectionHead({ eyebrow, title, sub, href, linkText, id, tone }) {
+  return (
+    <div className={`hp-head reveal hp-tone-${tone}`}>
+      <div>
+        <p className="hp-eyebrow">{eyebrow}</p>
+        <h2 id={id}>{title}</h2>
+        {sub ? <p className="hp-sub">{sub}</p> : null}
+      </div>
+      {href ? (
+        <Link className="hp-view-all" href={href}>
+          {linkText} <span aria-hidden="true">→</span>
+        </Link>
+      ) : null}
+    </div>
+  );
+}
+
 export default function HomePage() {
-  const recommendedGuides = guides.filter((guide) => guide.featured).slice(0, 6);
-  const latestGuides = [...guides].sort((a, b) => new Date(b.updated) - new Date(a.updated)).slice(0, 6);
   const editorsPicks = guides.filter((guide) => guide.featured).slice(0, 5);
+  const pickSlugs = new Set(editorsPicks.map((guide) => guide.slug));
+  const latestGuides = [...guides]
+    .sort((a, b) => new Date(b.updated) - new Date(a.updated))
+    .filter((guide) => !pickSlugs.has(guide.slug))
+    .slice(0, 6);
   const realCategories = categories.filter((cat) => cat !== "All");
 
   const siteLd = {
@@ -126,99 +158,258 @@ export default function HomePage() {
   };
 
   return (
-    <div className="container">
+    <div className="container hp">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <section className="hero hero-with-art">
-        <div className="hero-copy">
-        <span className="hero-badge hero-anim">
-          Unofficial fan guide · Original content · Updated {site.lastUpdated}
-        </span>
-        <h1 className="hero-anim">GTA 6 guides &amp; tools, <span className="hero-accent">written clearly.</span></h1>
-        <p className="lead lead-summary hero-anim" style={{ "--d": "160ms" }}>
-          Welcome to Leonida HQ. We write original, dated GTA 6 guides and
-          build free tools that run in your browser. If something&apos;s
-          confirmed, we say so. If it&apos;s only reported, we label it that
-          way. And no, we don&apos;t offer downloads or made-up cheat codes.
-        </p>
-        <p className="byline hero-anim" style={{ "--d": "220ms" }}>
-          By the {site.name} editors · Last updated {site.lastUpdated}
-        </p>
-        <form action="/search" method="get" role="search" className="hero-search hero-anim" style={{ "--d": "280ms" }}>
-          <label htmlFor="hero-search" className="visually-hidden">
-            Search guides and tools
-          </label>
-          <input
-            id="hero-search"
-            name="q"
-            type="search"
-            className="search-input"
-            placeholder="Search guides and tools: money, save, PC, settings..."
-          />
-          <button type="submit" className="btn btn-primary">
-            Search
-          </button>
-        </form>
-        <p className="muted hero-anim" style={{ "--d": "340ms" }}>Suggested searches</p>
-        <div className="chip-row hero-chips hero-anim" style={{ "--d": "380ms" }} role="group" aria-label="Suggested searches">
-          {["money", "save", "PC", "settings", "tracker", "download"].map(
-            (word) => (
-              <Link
-                key={word}
-                className="chip chip-link"
-                href={`/search?q=${encodeURIComponent(word)}`}
-              >
-                {word}
+
+      {/* ---------- Cover hero ---------- */}
+      <section className="hp-hero" aria-labelledby="hp-title">
+        <div className="hp-hero-copy">
+          <p className="hp-badge">
+            <span className="hp-badge-dot" aria-hidden="true" />
+            Unofficial fan guide · Original content · Updated {site.lastUpdated}
+          </p>
+          <h1 id="hp-title">
+            GTA 6 guides &amp; tools, <span className="hero-accent">written clearly.</span>
+          </h1>
+          <p className="hp-lead">
+            Welcome to Leonida HQ — your calm corner of Leonida and Vice City.
+            Original, dated guides for beginners, money, saves, settings and
+            the long road to 100%, plus free tools that run in your browser.
+            Confirmed facts are labelled confirmed. Reported stuff is labelled
+            reported. No downloads, no made-up cheat codes.
+          </p>
+          <form action="/search" method="get" role="search" className="hero-search hp-search">
+            <label htmlFor="hero-search" className="visually-hidden">
+              Search guides and tools
+            </label>
+            <input
+              id="hero-search"
+              name="q"
+              type="search"
+              className="search-input"
+              placeholder="Search guides and tools: money, save, PC, settings..."
+            />
+            <button type="submit" className="btn btn-primary">
+              Search
+            </button>
+          </form>
+          <nav className="hp-quick" aria-label="Popular starting points">
+            {QUICK_LINKS.map((link) => (
+              <Link key={link.href} className="hp-quick-link" href={link.href}>
+                {link.label}
               </Link>
-            )
-          )}
+            ))}
+          </nav>
+          <div className="hp-hero-actions">
+            <Link className="btn btn-primary hp-cta" href="/guide-finder">
+              Find my guides <span aria-hidden="true">→</span>
+            </Link>
+            <Link className="btn btn-ghost hp-cta" href="/guides/gta-6-start-here-roadmap">
+              Start with the beginner roadmap
+            </Link>
+          </div>
+          <ul className="hp-stats" aria-label="Site highlights">
+            <li><strong>{guides.length}</strong> original guides</li>
+            <li><strong>{tools.length}</strong> free tools</li>
+            <li><strong>{realCategories.length}</strong> categories</li>
+            <li><strong>0</strong> downloads or fake codes</li>
+          </ul>
         </div>
-        <div className="hero-actions hero-anim" style={{ "--d": "440ms" }}>
-          <Link className="btn btn-primary" href="/guides/gta-6-start-here-roadmap">
-            Start Here Guide
-          </Link>
-          <Link className="btn btn-ghost" href="/tools">
-            Explore the Tools
-          </Link>
-          <Link className="btn btn-ghost" href="/guides">
-            Browse All Guides
-          </Link>
+        <div className="hp-hero-visual">
+          <figure className="hp-hero-figure">
+            <HeroArt />
+          </figure>
+          <div className="hp-float">
+            <span className="float-label">Free tool</span>
+            <Link href={tools[0].href}>{tools[0].name}</Link>
+            <span className="float-meta">Tick things off, watch the percentage climb</span>
+          </div>
+          <p className="hp-hero-facts">
+            GTA VI launched 19 November 2026 for PS5 and Xbox Series X|S, set
+            in Leonida — Vice City included — following Jason Duval and Lucia
+            Caminos. No PC release date has been announced.
+          </p>
         </div>
-        <ul className="hero-stats" aria-label="Site highlights">
-          <li className="hero-anim" style={{ "--d": "520ms" }}><strong>{guides.length}</strong> original guides</li>
-          <li className="hero-anim" style={{ "--d": "580ms" }}><strong>{tools.length}</strong> free tools</li>
-          <li className="hero-anim" style={{ "--d": "640ms" }}><strong>{realCategories.length}</strong> categories</li>
-          <li className="hero-anim" style={{ "--d": "700ms" }}><strong>0</strong> downloads or fake codes</li>
-        </ul>
-        </div>
-        <div className="hero-visual hero-anim" style={{ "--d": "200ms" }}>
-        <figure className="hero-figure">
-          <HeroArt />
-          <figcaption>
-            Our own illustration, drawn for Leonida HQ. You won&apos;t find
-            game artwork or screenshots anywhere on this site.
-          </figcaption>
-        </figure>
-        <div className="hero-float-card hero-float-guide hero-anim" style={{ "--d": "560ms" }}>
-          <span className="float-label">Editor&apos;s Pick</span>
-          <Link href={`/guides/${editorsPicks[0].slug}`}>{editorsPicks[0].title}</Link>
-          <span className="float-meta">{editorsPicks[0].readingTime} min read</span>
-        </div>
-        <div className="hero-float-card hero-float-tool hero-anim" style={{ "--d": "660ms" }}>
-          <span className="float-label">Free Tool</span>
-          <Link href={tools[0].href}>{tools[0].name}</Link>
-          <span className="float-meta">Runs in your browser</span>
-        </div>
-        </div>
-        <p className="muted hero-facts hero-anim" style={{ "--d": "760ms" }}>
-          A quick refresher: GTA VI launched on 19 November 2026 for PS5 and
-          Xbox Series X|S. It&apos;s set in Leonida — Vice City included —
-          and follows Jason Duval and Lucia Caminos. A PC release date still
-          hasn&apos;t been announced.
-        </p>
       </section>
 
-      <section className="trust-strip reveal" aria-label="How this site works">
+      {/* ---------- Category ticker ---------- */}
+      <nav className="hp-ticker reveal" aria-label="Browse guide categories">
+        <span className="hp-ticker-label">Jump to</span>
+        {realCategories.map((cat) => (
+          <Link key={cat} href={`/categories/${categorySlug(cat)}`}>
+            {cat}
+          </Link>
+        ))}
+        <Link href="/guides">All {guides.length} guides</Link>
+      </nav>
+
+      {/* ---------- Editor's picks magazine ---------- */}
+      <section className="hp-section" aria-labelledby="picks-heading">
+        <SectionHead
+          eyebrow="Editor's Picks"
+          title="Essential GTA 6 guides to read first"
+          sub="The five we'd hand a friend before their first session — no spoilers, no filler."
+          href="/guides"
+          linkText={`Browse all ${guides.length} GTA 6 guides`}
+          id="picks-heading"
+          tone="coral"
+        />
+        <div className="hp-picks">
+          <article className="hp-pick-feature reveal">
+            <span className="hp-pick-art" aria-hidden="true">
+              <CategoryArt category={editorsPicks[0].category} title="" />
+            </span>
+            <div className="hp-pick-body">
+              <p className="card-kicker">Top pick · {editorsPicks[0].category}<ReadBadge slug={editorsPicks[0].slug} /></p>
+              <h3><Link href={`/guides/${editorsPicks[0].slug}`}>{editorsPicks[0].title}</Link></h3>
+              <p>{editorsPicks[0].description}</p>
+              <p className="muted">
+                {editorsPicks[0].readingTime} min read · Updated{" "}
+                <time dateTime={isoDate(editorsPicks[0].updated)}>{editorsPicks[0].updated}</time>
+              </p>
+            </div>
+          </article>
+          <ol className="hp-pick-list">
+            {editorsPicks.slice(1).map((guide, index) => (
+              <li key={guide.slug} className="hp-pick-item reveal">
+                <span className="hp-rank" aria-hidden="true">{index + 2}</span>
+                <div>
+                  <h3><Link href={`/guides/${guide.slug}`}>{guide.title}</Link><ReadBadge slug={guide.slug} /></h3>
+                  <p className="muted">
+                    {guide.category} · {guide.readingTime} min read · Updated{" "}
+                    <time dateTime={isoDate(guide.updated)}>{guide.updated}</time>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ---------- Paths ---------- */}
+      <section className="hp-section" aria-labelledby="paths-heading">
+        <SectionHead
+          eyebrow="Choose your path"
+          title="Start with what you need"
+          sub="Three routes through the library, depending on where you are right now."
+          id="paths-heading"
+          tone="gold"
+        />
+        <div className="hp-paths">
+          {PATHS.map((path, i) => (
+            <article key={path.title} className={`hp-path hp-path-${path.accent} reveal`}>
+              <span className="hp-path-num" aria-hidden="true">{i + 1}</span>
+              <h3>{path.title}</h3>
+              <p>{path.text}</p>
+              <ul>
+                {path.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href}>{link.label} <span aria-hidden="true">→</span></Link>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <div className="hp-finder reveal">
+          <div>
+            <h3>Still not sure which guide you need?</h3>
+            <p>
+              Answer five quick questions and the Guide Finder picks three
+              guides plus one free tool for your experience, goal and platform.
+              Under a minute, nothing sent to us.
+            </p>
+          </div>
+          <Link className="btn btn-primary" href="/guide-finder">
+            Find guides for your goal and platform
+          </Link>
+        </div>
+      </section>
+
+      {/* ---------- Tools band ---------- */}
+      <section className="hp-section hp-tools" aria-labelledby="tools-heading">
+        <SectionHead
+          eyebrow="Free browser tools"
+          title="Planners & trackers that do one job well"
+          sub="Each tool explains itself as you go, and nothing you type is sent to us — it all stays in your browser."
+          href="/tools"
+          linkText={`See all ${tools.length} free GTA 6 tools`}
+          id="tools-heading"
+          tone="cyan"
+        />
+        <div className="hp-tool-rail">
+          {tools.slice(0, 6).map((tool) => (
+            <ToolCard key={tool.slug} tool={tool} />
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- Categories ---------- */}
+      <section className="hp-section" aria-labelledby="categories-heading">
+        <SectionHead
+          eyebrow="Browse by category"
+          title="Every corner of Leonida, organised"
+          sub="Know what you're looking for? Jump straight to the shelf it lives on."
+          id="categories-heading"
+          tone="gold"
+        />
+        <div className="hp-cats">
+          {categoryInfo.map((cat, i) => {
+            const count = guides.filter((g) => g.category === cat.name).length;
+            return (
+              <article key={cat.slug} className={`hp-cat hp-cat-${(i % 4) + 1} reveal`}>
+                <p className="hp-cat-count" aria-hidden="true">{count}</p>
+                <h3>
+                  <Link href={`/categories/${cat.slug}`}>
+                    {cat.name === "Buying Guide" ? "GTA 6 buying guides" : `${cat.name} guides`}
+                  </Link>
+                </h3>
+                <p className="hp-cat-tag">{cat.tagline}</p>
+                <p className="hp-cat-meta">
+                  {count} {count === 1 ? "guide" : "guides"} <span aria-hidden="true">→</span>
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ---------- Latest + checklist ---------- */}
+      <section className="hp-section" aria-labelledby="latest-heading">
+        <SectionHead
+          eyebrow="Fresh off the desk"
+          title="Recently updated guides"
+          sub={`Newest first, with honest dates. The site was last updated ${site.lastUpdated}.`}
+          href="/guides"
+          linkText="Browse the full guide library"
+          id="latest-heading"
+          tone="violet"
+        />
+        <div className="hp-latest-wrap">
+          <ol className="hp-latest">
+            {latestGuides.map((guide) => (
+              <li key={guide.slug} className="hp-latest-item reveal">
+                <time dateTime={isoDate(guide.updated)}>{guide.updated}</time>
+                <div>
+                  <h3><Link href={`/guides/${guide.slug}`}>{guide.title}</Link><ReadBadge slug={guide.slug} /></h3>
+                  <p className="muted">{guide.category} · {guide.readingTime} min read</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <aside className="hp-checklist reveal" aria-labelledby="checklist-heading">
+            <p className="hp-eyebrow hp-tone-coral">Thirty seconds</p>
+            <h3 id="checklist-heading">Before your next GTA 6 session</h3>
+            <p className="hp-sub">Copy it, reuse it, thank yourself later.</p>
+            <CopyChecklist />
+          </aside>
+        </div>
+      </section>
+
+      {/* ---------- Trust + personal ---------- */}
+      <section className="hp-trust reveal" aria-labelledby="trust-heading">
+        <h2 id="trust-heading" className="visually-hidden">How Leonida HQ works</h2>
         <div><strong>Original writing</strong><span>Every guide written for this site, human-edited before publishing.</span></div>
         <div><strong>Honest labels</strong><span>Verified facts and reported information are never blurred together.</span></div>
         <div><strong>No downloads</strong><span>No fake codes, no APKs, no copied artwork or screenshots.</span></div>
@@ -227,155 +418,15 @@ export default function HomePage() {
 
       <SavedAndRecent />
 
-      <section className="section finder-cta reveal" aria-labelledby="finder-heading">
-        <div>
-          <h2 id="finder-heading">Not sure where to start?</h2>
-          <p className="sub">
-            Answer five quick questions in the Guide Finder and get three
-            guides plus one free tool picked for your experience, goal and
-            platform. Takes under a minute, nothing is sent to us.
-          </p>
-        </div>
-        <Link className="btn btn-primary" href="/guide-finder">
-          Try the Guide Finder
-        </Link>
-      </section>
-
-
-      <section className="section" aria-labelledby="paths-heading">
-        <h2 className="reveal" id="paths-heading">Choose Your Path</h2>
-        <p className="sub reveal">
-          Not sure where to begin? Pick the route that sounds like you.
-        </p>
-        <div className="grid">
-          {PATHS.map((path, i) => (
-            <article key={path.title} className="card path-card reveal">
-              <span className="path-number" aria-hidden="true">{i + 1}</span>
-              <h3>{path.title}</h3>
-              <p>{path.text}</p>
-              <ul className="path-links">
-                {path.links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href}>{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="picks-heading">
-        <h2 className="reveal" id="picks-heading">Editor&apos;s Picks</h2>
-        <p className="sub reveal">The guides we&apos;d hand a friend first.</p>
-        <div className="picks-magazine">
-          <article className="picks-feature reveal">
-            <span className="picks-feature-art" aria-hidden="true">
-              <CategoryArt category={editorsPicks[0].category} title="" />
-            </span>
-            <div className="picks-feature-body">
-              <p className="card-kicker">Top pick · {editorsPicks[0].category}</p>
-              <h3><Link href={`/guides/${editorsPicks[0].slug}`}>{editorsPicks[0].title}</Link></h3>
-              <p>{editorsPicks[0].description}</p>
-              <p className="muted">{editorsPicks[0].readingTime} min read · Updated {editorsPicks[0].updated}</p>
-            </div>
-          </article>
-          <ol className="picks-list">
-            {editorsPicks.slice(1).map((guide, index) => (
-              <li key={guide.slug} className="picks-item reveal">
-                <span className="picks-rank" aria-hidden="true">{index + 2}</span>
-                <div>
-                  <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>
-                  <p className="muted">{guide.category} · {guide.readingTime} min read · Updated {guide.updated}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section tools-band" aria-labelledby="tools-heading">
-        <h2 className="reveal" id="tools-heading">Free Browser Tools</h2>
-        <p className="sub reveal">
-          Small planners and trackers that do one job each, right in your
-          browser. Every tool page explains itself as you go, and nothing you
-          type in is sent to us.
-        </p>
-        <div className="grid">
-          {tools.slice(0, 6).map((tool) => (
-            <ToolCard key={tool.slug} tool={tool} />
-          ))}
-        </div>
-        <p style={{ marginTop: 18 }}>
-          <Link href="/tools">See all {tools.length} tools</Link>
-        </p>
-      </section>
-
-      <section className="section categories-band" aria-labelledby="categories-heading">
-        <h2 className="reveal" id="categories-heading">Browse by Category</h2>
-        <p className="sub reveal">Know what you&apos;re looking for? Jump straight to it.</p>
-        <div className="grid category-grid">
-          {realCategories.map((cat) => {
-            const count = guides.filter((g) => g.category === cat).length;
-            return (
-              <article key={cat} className="card category-card reveal">
-                <span className="category-thumb" aria-hidden="true">
-                  <CategoryArt category={cat} title="" />
-                </span>
-                <h3>
-                  <Link href={`/categories/${categorySlug(cat)}`}>{cat} guides</Link>
-                </h3>
-                <p>
-                  {count} {count === 1 ? "guide" : "guides"}
-                </p>
-                <span className="card-link" aria-hidden="true">Browse category</span>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="guides-heading">
-        <h2 className="reveal" id="guides-heading">Recommended Guides</h2>
-        <p className="sub reveal">
-          A short list for newer players. Each guide shows when it was last
-          updated, so you can judge how fresh the advice is.
-        </p>
-        <div className="grid">
-          {recommendedGuides.map((guide) => (
-            <GuideCard key={guide.slug} guide={guide} />
-          ))}
-        </div>
-        <p style={{ marginTop: 18 }}>
-          <Link href="/guides">Browse all {guides.length} guides</Link>
-        </p>
-      </section>
-
-      <section className="section" aria-labelledby="latest-heading">
-        <h2 className="reveal" id="latest-heading">Latest Guides</h2>
-        <p className="sub reveal">
-          Fresh off the desk, newest first. The site was last updated{" "}
-          {site.lastUpdated}.
-        </p>
-        <div className="grid">
-          {latestGuides.map((guide) => (
-            <GuideCard key={guide.slug} guide={guide} />
-          ))}
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="checklist-heading">
-        <h2 className="reveal" id="checklist-heading">Before Your Next Session</h2>
-        <p className="sub reveal">
-          Thirty seconds before you press play. Copy it, reuse it, thank
-          yourself later.
-        </p>
-        <div className="reveal"><CopyChecklist /></div>
-      </section>
-
-      <section className="section" aria-labelledby="faq-heading">
-        <h2 className="reveal" id="faq-heading">Frequently Asked Questions</h2>
-        <div className="faq-accordion">
+      {/* ---------- FAQ ---------- */}
+      <section className="hp-section" aria-labelledby="faq-heading">
+        <SectionHead
+          eyebrow="Questions"
+          title="GTA 6 questions, answered honestly"
+          id="faq-heading"
+          tone="cyan"
+        />
+        <div className="hp-faq">
           {FAQS.map((faq) => (
             <details key={faq.q} className="faq-item reveal">
               <summary>{faq.q}</summary>

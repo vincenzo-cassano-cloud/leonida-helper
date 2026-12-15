@@ -97,6 +97,21 @@ mein hai: naya guide/tool add ho to wahan ke points mein us ka slug
 shamil kar sakte ho, warna quiz purane guides hi recommend karega
 (koi galti nahi hogi, bas naya guide quiz mein nahi ayega).
 
+**Homepage redesign note (version 2.4.0, 15 December 2026):** Homepage
+ko magazine-cover style mein dobara design kiya gaya hai — bara hero
+(search + Guide Finder CTA + stats), category ticker, Editor's Picks
+magazine layout, teen rang-birange Path cards, tools band, compact
+category tiles, Recently Updated timeline + checklist, aur do-column
+FAQ. Duplicate "Recommended Guides" section hata diya gaya hai (wo
+Editor's Picks hi dohra raha tha). Saari nayi CSS `app/globals.css`
+ke aakhir mein `.hp` scope ke andar hai, taake baqi pages par koi
+asar na pare. SEO wala standard barqarar hai: ek hi H1, metadata
+`lib/seo.js` ke `pageMetadata()` se, WebSite/Organization/FAQ
+JSON-LD, aur har section se guides/tools/categories ke descriptive
+links. Naya section add karo to `.hp-head` wala pattern (eyebrow +
+H2 + view-all link) istemal karo aur fake "trending/popular" daaway
+kabhi mat likho.
+
 ---
 
 ## SAB SE PEHLE: Sirf EK file badalni hai
