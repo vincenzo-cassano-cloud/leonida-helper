@@ -1,21 +1,16 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
 import MoneyPlanner from "@/components/tools/MoneyPlanner";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Money Planner Calculator - GTA 6 Money Plan",
+export const metadata = pageMetadata({
+  title: "GTA 6 Money Planner Calculator",
   description:
-    "Enter your current money, target and earnings per session. The calculator estimates the sessions and hours you need.",
-  alternates: { canonical: "/tools/money-planner" },
-    openGraph: {
-      title: "Money Planner Calculator - GTA 6 Money Plan",
-      description: "Enter your current money, target and earnings per session. The calculator estimates the sessions and hours you need.",
-      type: "website",
-      siteName: "Leonida HQ",
-      url: "/tools/money-planner",
-    },
-    twitter: { card: "summary_large_image", title: "Money Planner Calculator - GTA 6 Money Plan", description: "Enter your current money, target and earnings per session. The calculator estimates the sessions and hours you need." },
-};
+    "Enter your current money, target and earnings per session to estimate the sessions and hours you need to reach your GTA 6 money goal.",
+  path: "/tools/money-planner",
+  image: "/tools/money-planner/opengraph-image",
+  imageAlt: "GTA 6 Money Planner Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+});
 
 export default function Page() {
   return (

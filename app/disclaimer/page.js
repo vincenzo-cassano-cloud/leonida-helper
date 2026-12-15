@@ -1,16 +1,19 @@
 import Link from "next/link";
 import { site, disclaimerShort } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Disclaimer",
   description:
-    "Leonida HQ is an unofficial fan guide, not affiliated with Rockstar Games or Take-Two Interactive. Trademarks belong to their owners; no downloads, cheats or account services are offered.",
-  alternates: { canonical: "/disclaimer" },
-};
+    "Leonida HQ is an unofficial fan guide, not affiliated with Rockstar Games or Take-Two Interactive. Trademarks belong to their owners; no downloads offered.",
+  path: "/disclaimer",
+});
 
 export default function DisclaimerPage() {
   return (
     <div className="container">
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Disclaimer", path: "/disclaimer" }]} />
       <article className="article">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}

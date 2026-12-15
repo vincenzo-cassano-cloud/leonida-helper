@@ -1,16 +1,19 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
   description:
-    "Contact the Leonida HQ editorial team with corrections, questions, suggestions, or copyright and trademark concerns about our unofficial GTA 6 guides and tools.",
-  alternates: { canonical: "/contact" },
-};
+    "Contact the Leonida HQ editorial team with corrections, questions, suggestions, or copyright and trademark concerns about our unofficial GTA 6 guides.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <div className="container">
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]} />
       <article className="article">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}

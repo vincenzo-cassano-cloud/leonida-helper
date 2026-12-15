@@ -16,12 +16,20 @@ function score(text, terms) {
 // Instant search across guides and tools. Works with multi-word
 // queries, ranks title matches first, and keeps the URL in sync
 // so results can be shared.
-export default function SearchClient({ initialQuery = "" }) {
-  const [query, setQuery] = useState(initialQuery);
+export default function SearchClient() {
+  const [query, setQuery] = useState("");
   const inputRef = useRef(null);
 
+  // Static page: pick up ?q= from the URL in the browser. Only
+  // autofocus when the visitor arrived with a query (hero search
+  // or Ctrl+K), so mobile keyboards and screen readers are not
+  // hijacked on a plain visit.
   useEffect(() => {
-    inputRef.current?.focus();
+    const param = new URLSearchParams(window.location.search).get("q") || "";
+    if (param) {
+      setQuery(param);
+      inputRef.current?.focus();
+    }
   }, []);
 
   useEffect(() => {

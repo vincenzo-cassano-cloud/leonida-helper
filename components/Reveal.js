@@ -79,6 +79,17 @@ export default function Reveal() {
 
     scan();
 
+    // Keyboard users must never tab into invisible content:
+    // reveal immediately (no stagger) when focus lands inside.
+    function onFocusIn(event) {
+      const el = event.target.closest?.(".reveal:not(.is-visible)");
+      if (!el) return;
+      el.style.transitionDelay = "0ms";
+      el.classList.add("is-visible", "reveal-done");
+      observer.unobserve(el);
+    }
+    document.addEventListener("focusin", onFocusIn);
+
     // New content (route changes, guide filtering) gets picked up too.
     let queued = false;
     const mo = new MutationObserver(() => {
@@ -87,6 +98,17 @@ export default function Reveal() {
       requestAnimationFrame(() => {
         queued = false;
         scan();
+
+    // Keyboard users must never tab into invisible content:
+    // reveal immediately (no stagger) when focus lands inside.
+    function onFocusIn(event) {
+      const el = event.target.closest?.(".reveal:not(.is-visible)");
+      if (!el) return;
+      el.style.transitionDelay = "0ms";
+      el.classList.add("is-visible", "reveal-done");
+      observer.unobserve(el);
+    }
+    document.addEventListener("focusin", onFocusIn);
       });
     });
     mo.observe(document.body, { childList: true, subtree: true });
@@ -94,6 +116,7 @@ export default function Reveal() {
     return () => {
       observer.disconnect();
       mo.disconnect();
+      document.removeEventListener("focusin", onFocusIn);
     };
   }, []);
 

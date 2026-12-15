@@ -1,16 +1,19 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "How Leonida HQ handles data: no accounts, no analytics and no ads at present, browser-only tool storage, cookies, and how future Google AdSense advertising cookies would work.",
-  alternates: { canonical: "/privacy-policy" },
-};
+    "How Leonida HQ handles data: no accounts, no analytics and no ads at present, browser-only tool storage, cookies, and future advertising cookies.",
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPage() {
   return (
     <div className="container">
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Privacy Policy", path: "/privacy-policy" }]} />
       <article className="article">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}

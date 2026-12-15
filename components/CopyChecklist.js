@@ -4,7 +4,7 @@ import { useState } from "react";
 
 const CHECKLIST = `Leonida HQ - Beginner Checklist
 [ ] Make a manual save before every major mission
-[ ] Keep three save slots: current, backup, old safe point
+[ ] Rotate save slots: current, backup, old safe point
 [ ] Spend in order: needs, improvements, style
 [ ] Keep an emergency money balance
 [ ] Check the date on every guide you follow
@@ -37,8 +37,11 @@ export default function CopyChecklist() {
       <button type="button" className="btn btn-primary" onClick={copy}>
         {copied ? "Copied" : "Copy Checklist"}
       </button>
+      <p className="visually-hidden" role="status" aria-live="polite">
+        {copied ? "Checklist copied to your clipboard." : ""}
+      </p>
       {failed && (
-        <p className="muted">
+        <p className="muted" role="alert">
           Copying was blocked by your browser. Select the text above and copy
           it manually instead.
         </p>

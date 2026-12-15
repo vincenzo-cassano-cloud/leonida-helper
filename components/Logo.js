@@ -1,35 +1,37 @@
+import { useId } from "react";
+
 // Leonida HQ original logo: neon sunset disc with stripe cuts, a palm
 // silhouette and horizon lines inside a rounded midnight tile.
 // Pure inline SVG, no external assets.
 export default function Logo({ size = 44, className = "" }) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   return (
     <svg
       className={`brand-logo ${className}`.trim()}
       width={size}
       height={size}
       viewBox="0 0 64 64"
-      role="img"
-      aria-label="Leonida HQ logo"
+      aria-hidden="true"
       focusable="false"
     >
       <defs>
-        <linearGradient id="hq-sun" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`hq-sun-${uid}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffc53d" />
           <stop offset="0.55" stopColor="#ff7a3d" />
           <stop offset="1" stopColor="#ff2e7e" />
         </linearGradient>
-        <linearGradient id="hq-ring" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`hq-ring-${uid}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#ff2e7e" />
           <stop offset="0.55" stopColor="#7c3aed" />
           <stop offset="1" stopColor="#19e3ff" />
         </linearGradient>
-        <clipPath id="hq-clip">
+        <clipPath id={`hq-clip-${uid}`}>
           <rect x="2" y="2" width="60" height="60" rx="15" />
         </clipPath>
       </defs>
       <rect x="2" y="2" width="60" height="60" rx="15" fill="#0a0620" />
-      <g clipPath="url(#hq-clip)">
-        <circle cx="32" cy="34" r="17" fill="url(#hq-sun)" />
+      <g clipPath={`url(#hq-clip-${uid})`}>
+        <circle cx="32" cy="34" r="17" fill={`url(#hq-sun-${uid})`} />
         {/* retro stripe cuts across the lower sun */}
         <rect x="12" y="38" width="40" height="2.4" fill="#0a0620" />
         <rect x="12" y="43" width="40" height="3.2" fill="#0a0620" />
@@ -65,7 +67,7 @@ export default function Logo({ size = 44, className = "" }) {
         height="60"
         rx="15"
         fill="none"
-        stroke="url(#hq-ring)"
+        stroke={`url(#hq-ring-${uid})`}
         strokeWidth="2.6"
       />
     </svg>

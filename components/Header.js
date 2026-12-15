@@ -21,18 +21,30 @@ export default function Header() {
   const router = useRouter();
   const menuButtonRef = useRef(null);
 
-  // Ctrl/Cmd+K jumps to search from anywhere.
+  // Ctrl/Cmd+K jumps to search. Escape closes the mobile menu —
+  // but only when it is actually open, so it never steals focus
+  // from search/tool inputs elsewhere on the page.
   useEffect(() => {
     function onKey(event) {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      const target = event.target;
+      const typing =
+        target instanceof HTMLElement &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+      if (!typing && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         router.push("/search");
       }
-      if (event.key === "Escape") { setOpen(false); menuButtonRef.current?.focus(); }
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [router]);
+  }, [router, open]);
 
   useEffect(() => {
     setOpen(false);
@@ -74,7 +86,7 @@ export default function Header() {
               key={link.href}
               href={link.href}
               className={isActive(link.href) ? "nav-active" : undefined}
-              aria-current={isActive(link.href) ? "page" : undefined}
+              aria-current={pathname === link.href ? "page" : isActive(link.href) ? "true" : undefined}
               onClick={() => setOpen(false)}
             >
               {link.label}

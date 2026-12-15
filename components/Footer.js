@@ -3,6 +3,7 @@ import { site, disclaimerShort } from "@/lib/site";
 import { tools } from "@/lib/tools";
 import { categoryInfo } from "@/lib/categories";
 import Logo from "@/components/Logo";
+import { isoDate } from "@/lib/seo";
 
 export default function Footer() {
   return (
@@ -14,20 +15,20 @@ export default function Footer() {
             <strong>{site.name}</strong>
           </span>
           <p>{site.tagline}</p>
-          <p className="muted">Last updated: {site.lastUpdated}</p>
+          <p className="muted">Last updated: <time dateTime={isoDate(site.lastUpdated)}>{site.lastUpdated}</time></p>
         </div>
         <nav aria-label="Explore">
-          <h3>Explore</h3>
-          <Link href="/guides">Guides</Link>
-          <Link href="/tools">Tools</Link>
-          <Link href="/search">Search</Link>
-          <Link href="/saved">Saved Guides</Link>
+          <h2 className="footer-heading">Explore</h2>
+          <Link prefetch={false} href="/guides">Guides</Link>
+          <Link prefetch={false} href="/tools">Tools</Link>
+          <Link prefetch={false} href="/search">Search</Link>
+          <Link prefetch={false} href="/saved">Saved Guides</Link>
           <a href="/feed.xml">RSS Feed</a>
-          <Link href="/about">About</Link>
-          <Link href="/contact">Contact</Link>
+          <Link prefetch={false} href="/about">About</Link>
+          <Link prefetch={false} href="/contact">Contact</Link>
         </nav>
         <nav aria-label="Categories">
-          <h3>Categories</h3>
+          <h2 className="footer-heading">Categories</h2>
           {categoryInfo.map((cat) => (
             <Link key={cat.slug} href={`/categories/${cat.slug}`}>
               {cat.name}
@@ -35,20 +36,20 @@ export default function Footer() {
           ))}
         </nav>
         <nav aria-label="Tools">
-          <h3>Tools</h3>
+          <h2 className="footer-heading">Tools</h2>
           {tools.slice(0, 5).map((tool) => (
             <Link key={tool.slug} href={tool.href}>
               {tool.name}
             </Link>
           ))}
-          <Link href="/tools">All Tools</Link>
+          <Link prefetch={false} href="/tools">All Tools</Link>
         </nav>
         <nav aria-label="Legal">
-          <h3>Legal</h3>
-          <Link href="/editorial-policy">Editorial Policy</Link>
-          <Link href="/privacy-policy">Privacy Policy</Link>
-          <Link href="/terms">Terms of Use</Link>
-          <Link href="/disclaimer">Disclaimer</Link>
+          <h2 className="footer-heading">Legal</h2>
+          <Link prefetch={false} href="/editorial-policy">Editorial Policy</Link>
+          <Link prefetch={false} href="/privacy-policy">Privacy Policy</Link>
+          <Link prefetch={false} href="/terms">Terms of Use</Link>
+          <Link prefetch={false} href="/disclaimer">Disclaimer</Link>
         </nav>
       </div>
       <div className="container footer-note">

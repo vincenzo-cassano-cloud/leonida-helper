@@ -1,24 +1,19 @@
 import Link from "next/link";
 import { site, author, disclaimerShort } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Editorial Policy",
   description:
-    "How Leonida HQ writes and checks its unofficial GTA 6 guides: original work, honest labelling, no invented details, dated updates, corrections and advertising independence.",
-  alternates: { canonical: "/editorial-policy" },
-  openGraph: {
-    title: "Editorial Policy",
-    description:
-      "How Leonida HQ writes and checks its unofficial GTA 6 guides: original work, honest labelling, dated updates and corrections.",
-    type: "article",
-    siteName: site.name,
-    url: `${site.url.replace(/\/$/, "")}/editorial-policy`,
-  },
-};
+    "How Leonida HQ writes and checks its unofficial GTA 6 guides: original work, honest labelling, no invented details, dated updates and corrections.",
+  path: "/editorial-policy",
+});
 
 export default function EditorialPolicyPage() {
   return (
     <div className="container">
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Editorial Policy", path: "/editorial-policy" }]} />
       <article className="article">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}

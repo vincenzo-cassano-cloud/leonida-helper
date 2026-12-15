@@ -40,19 +40,15 @@ export default function PageExtras() {
   function toTop() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    // The button unmounts once at the top; move focus somewhere
+    // sensible instead of dropping it on <body>.
+    document.getElementById("main")?.focus({ preventScroll: true });
   }
 
   return (
     <>
       {isGuide && (
-        <div
-          className="reading-progress"
-          role="progressbar"
-          aria-label="Reading progress"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(progress * 100)}
-        >
+        <div className="reading-progress" aria-hidden="true">
           <span style={{ transform: `scaleX(${progress})` }} />
         </div>
       )}

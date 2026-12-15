@@ -8,6 +8,7 @@ import { toolsForCategory } from "@/lib/related";
 import { site, author, disclaimerShort } from "@/lib/site";
 import { categorySlug } from "@/lib/categories";
 import GuideActions from "@/components/GuideActions";
+import { pageMetadata, absoluteUrl, isoDate, parseDisplayDate, breadcrumbLd } from "@/lib/seo";
 
 // Inline links in guide copy use [label](/guides/slug) syntax.
 function renderInline(text) {
@@ -25,15 +26,6 @@ function renderInline(text) {
   });
 }
 
-function computedReadingTime(guide) {
-  const words = guide.sections
-    .flatMap((section) => section.body)
-    .join(" ")
-    .split(/\s+/)
-    .filter(Boolean).length;
-  return Math.max(2, Math.round(words / 190));
-}
-
 function headingId(text) {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
@@ -47,27 +39,24 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const guide = getGuide(slug);
-  if (!guide) return { title: "Guide Not Found" };
-  return {
+  if (!guide) return { title: "Guide Not Found", robots: { index: false, follow: true } };
+  return pageMetadata({
     title: guide.title,
     description: guide.description,
-    alternates: { canonical: `/guides/${guide.slug}` },
-    openGraph: {
-      title: guide.title,
-      description: guide.description,
-      type: "article",
-      siteName: site.name,
-      url: `${site.url.replace(/\/$/, "")}/guides/${guide.slug}`,
-      modifiedTime: new Date(guide.updated).toISOString(),
-      section: guide.category,
+    path: `/guides/${guide.slug}`,
+    type: "article",
+    // Long titles skip the " | Leonida HQ" suffix so they are not
+    // truncated in search results.
+    absoluteTitle: guide.title.length > 46,
+    image: `/guides/${guide.slug}/opengraph-image`,
+    imageAlt: `${guide.title} — Leonida HQ ${guide.category} guide, original sunset skyline illustration`,
+    article: {
+      publishedTime: parseDisplayDate(guide.published || guide.updated).toISOString(),
+      modifiedTime: parseDisplayDate(guide.updated).toISOString(),
       authors: [author],
+      section: guide.category,
     },
-    twitter: {
-      card: "summary_large_image",
-      title: guide.title,
-      description: guide.description,
-    },
-  };
+  });
 }
 
 export default async function GuidePage({ params }) {
@@ -86,42 +75,48 @@ export default async function GuidePage({ params }) {
   const prevGuide = catIndex > 0 ? sameCategory[catIndex - 1] : null;
   const nextGuide =
     catIndex < sameCategory.length - 1 ? sameCategory[catIndex + 1] : null;
-  const readingTime = computedReadingTime(guide);
-  const base = site.url.replace(/\/$/, "");
-
+  const readingTime = guide.readingTime;
+  
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${absoluteUrl(`/guides/${guide.slug}`)}#article`,
     headline: guide.title,
     description: guide.description,
-    datePublished: new Date(guide.updated).toISOString().slice(0, 10),
-    dateModified: new Date(guide.updated).toISOString().slice(0, 10),
-    image: `${base}/opengraph-image`,
-    author: { "@type": "Organization", name: author, url: `${base}/about` },
+    inLanguage: "en-GB",
+    articleSection: guide.category,
+    datePublished: isoDate(guide.published || guide.updated),
+    dateModified: isoDate(guide.updated),
+    image: {
+      "@type": "ImageObject",
+      url: absoluteUrl(`/guides/${guide.slug}/opengraph-image`),
+      width: 1200,
+      height: 630,
+    },
+    author: { "@type": "Organization", name: author, url: absoluteUrl("/about") },
     publisher: {
       "@type": "Organization",
+      "@id": `${absoluteUrl("/")}/#organization`,
       name: site.name,
-      logo: { "@type": "ImageObject", url: `${base}/favicon.svg` },
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/icon-512.png"),
+        width: 512,
+        height: 512,
+      },
     },
+    isPartOf: { "@type": "WebSite", name: site.name, url: absoluteUrl("/") },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${base}/guides/${guide.slug}`,
+      "@id": absoluteUrl(`/guides/${guide.slug}`),
     },
   };
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: base },
-      { "@type": "ListItem", position: 2, name: "Guides", item: `${base}/guides` },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: guide.title,
-        item: `${base}/guides/${guide.slug}`,
-      },
-    ],
-  };
+  const breadcrumbSchema = breadcrumbLd([
+    { name: "Home", path: "/" },
+    { name: "Guides", path: "/guides" },
+    { name: guide.category, path: `/categories/${categorySlug(guide.category)}` },
+    { name: guide.title, path: `/guides/${guide.slug}` },
+  ]);
   const relatedTools = (toolsForCategory[guide.category] || [])
     .map((slug) => tools.find((tool) => tool.slug === slug))
     .filter(Boolean);
@@ -147,18 +142,20 @@ export default async function GuidePage({ params }) {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <article className="article">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
           <Link href="/guides">Guides</Link> <span aria-hidden="true">/</span>{" "}
-          <Link href={`/categories/${categorySlug(guide.category)}`}>{guide.category}</Link>
+          <Link href={`/categories/${categorySlug(guide.category)}`}>{guide.category}</Link>{" "}
+          <span aria-hidden="true">/</span>{" "}
+          <span aria-current="page">{guide.title}</span>
         </nav>
         <p className="card-kicker hero-anim">{guide.category}</p>
         <h1 className="hero-anim" style={{ "--d": "70ms" }}>{guide.title}</h1>
         <p className="byline hero-anim" style={{ "--d": "140ms" }}>
-          By {author} · Updated {guide.updated} · {readingTime} min read
+          By {author} · Updated <time dateTime={isoDate(guide.updated)}>{guide.updated}</time> · {readingTime} min read
         </p>
         <p className="lead-summary hero-anim" style={{ "--d": "210ms" }}>{guide.description}</p>
         <GuideActions slug={guide.slug} title={guide.title} />
@@ -190,9 +187,13 @@ export default async function GuidePage({ params }) {
         {guide.sections.map((section) => (
           <section key={section.heading}>
             <h2 id={headingId(section.heading)}>{section.heading}</h2>
-            {section.body.map((paragraph, index) => (
-              <p key={index}>{renderInline(paragraph)}</p>
-            ))}
+            {section.body.map((paragraph, index) =>
+              paragraph.startsWith("### ") ? (
+                <h3 key={index}>{paragraph.slice(4)}</h3>
+              ) : (
+                <p key={index}>{renderInline(paragraph)}</p>
+              )
+            )}
           </section>
         ))}
 
@@ -227,8 +228,23 @@ export default async function GuidePage({ params }) {
             full standards, and our{" "}
             <Link href="/disclaimer">Disclaimer</Link> for the site&apos;s
             unofficial status. Spotted an error?{" "}
-            <Link href="/contact">Tell us</Link> and we will check it.
+            <Link href="/contact">Tell us about the error</Link> and we will check it.
           </p>
+          {guide.sources?.length > 0 && (
+            <p>
+              <strong>Sources checked:</strong>{" "}
+              {guide.sources.map((source, index) => (
+                <span key={source.url}>
+                  {index > 0 ? " · " : ""}
+                  <a href={source.url} rel="noopener noreferrer" target="_blank">
+                    {source.label}
+                  </a>
+                </span>
+              ))}
+              . Prices, dates and patch details can change; the official
+              store listing for your region always has the final word.
+            </p>
+          )}
           <p className="muted">{disclaimerShort}</p>
         </div>
 

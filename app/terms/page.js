@@ -1,16 +1,19 @@
 import Link from "next/link";
 import { site, disclaimerShort } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Terms of Use",
   description:
     "The terms for using Leonida HQ guides and tools, including unofficial status, accuracy limits, acceptable use, trademarks and liability.",
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
     <div className="container">
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Terms of Use", path: "/terms" }]} />
       <article className="article">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}

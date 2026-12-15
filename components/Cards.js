@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CategoryArt, ToolIcon } from "@/components/Illustrations";
 import { categorySlug } from "@/lib/categories";
+import { isoDate } from "@/lib/seo";
 
 export function ToolCard({ tool }) {
   return (
@@ -10,13 +11,13 @@ export function ToolCard({ tool }) {
       </span>
       <p className="card-kicker">Browser Tool{tool.isNew ? <span className="new-badge">New</span> : null}</p>
       <h3>
-        <Link href={tool.href}>{tool.name}</Link>
+        <Link href={tool.href} prefetch={false}>{tool.name}</Link>
       </h3>
       <p className="card-tagline">{tool.tagline}</p>
       <p>{tool.description}</p>
-      <Link className="card-link" href={tool.href} aria-label={`Open ${tool.name}`}>
-        Open tool <span aria-hidden="true">→</span>
-      </Link>
+      <span className="card-link" aria-hidden="true">
+        Open tool →
+      </span>
     </article>
   );
 }
@@ -29,11 +30,12 @@ export function GuideCard({ guide }) {
       </span>
       <p className="card-kicker"><Link href={`/categories/${categorySlug(guide.category)}`}>{guide.category}</Link></p>
       <h3>
-        <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>
+        <Link href={`/guides/${guide.slug}`} prefetch={false}>{guide.title}</Link>
       </h3>
       <p>{guide.description}</p>
       <p className="muted">
-        {guide.readingTime} min read · Updated {guide.updated}
+        {guide.readingTime} min read · Updated{" "}
+        <time dateTime={isoDate(guide.updated)}>{guide.updated}</time>
       </p>
     </article>
   );

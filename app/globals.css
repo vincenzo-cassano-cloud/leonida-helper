@@ -1951,3 +1951,87 @@ h1, h2, h3 { text-wrap: balance; }
   .hero-float-guide { left: 0; }
   .hero-float-tool { right: 0; }
 }
+
+/* ============================================================
+   SEO / accessibility / performance pass (Dec 2026)
+   Appended as one final layer so it wins over earlier theme
+   generations without rewriting them.
+   ============================================================ */
+
+/* copy-btn was used by every tool but never styled */
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.28));
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.copy-btn:hover { border-color: currentColor; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* footer headings are h2 for outline order, styled as before */
+.footer-heading { font-size: 1rem; margin: 0 0 0.6rem; }
+
+/* primary button gradient: end at pink so dark ink keeps 4.5:1 */
+.btn-primary {
+  background: linear-gradient(92deg, #ffc53d 0%, #ff7a3d 45%, #ff2e7e 100%);
+}
+
+/* stronger input focus */
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--link, #53c7e8);
+  outline-offset: 2px;
+}
+
+/* touch targets */
+.btn-small, .chip, .main-nav a, .guides-controls select { min-height: 2.75rem; }
+.card-kicker a, .breadcrumbs a, .toc-box a { padding-block: 0.35rem; }
+.main-nav.open { max-height: calc(100dvh - 5rem); overflow-y: auto; }
+
+/* reveal: no permanent will-change layers on dozens of cards */
+.js .reveal { will-change: auto; }
+
+/* long grids: skip off-screen card rendering work */
+.card { content-visibility: auto; contain-intrinsic-size: auto 320px; }
+
+/* back-to-top clear of phone home indicators */
+.back-to-top { bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card:focus-within, .card:hover, .hero-float-card:hover { transform: none !important; }
+}
+
+@media (forced-colors: active) {
+  .btn-primary, .chip.active, .progress-fill, .reading-progress span {
+    forced-color-adjust: none;
+  }
+  .card, .chip, .btn { border: 1px solid ButtonText; }
+}
+
+/* Print: dark-theme colours must not print as near-white on white */
+@media print {
+  @page { margin: 18mm; }
+  body, main, .container, .article, .card, .toc-box, .tips-box,
+  .faq-box, .notice, .editorial-note {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  h1, h2, h3, h4, .muted, .lead-summary, .card-kicker, .byline,
+  .card p, .sub, strong, summary {
+    color: #111 !important;
+    -webkit-text-fill-color: #111 !important;
+  }
+  a { color: #0645ad !important; }
+  .toc-box, .tool-related, .guide-figure, .hero, .prev-next,
+  .back-to-top, .reading-progress, .guide-actions { display: none !important; }
+  h2, h3 { break-after: avoid; }
+  .card, .tips-box, .faq-box { break-inside: avoid; }
+  details.faq-item > p { display: block !important; }
+}

@@ -2,17 +2,20 @@ import Link from "next/link";
 import { site, author, disclaimerShort } from "@/lib/site";
 import { guides } from "@/lib/guides";
 import { tools } from "@/lib/tools";
+import { pageMetadata } from "@/lib/seo";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
-export const metadata = {
-  title: "About Leonida HQ",
+export const metadata = pageMetadata({
+  title: "About Us",
   description:
     "What Leonida HQ is and who it's for: how our original, unofficial GTA 6 guides and browser tools get written and checked, and how to reach us.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <div className="container">
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "About", path: "/about" }]} />
       <article className="article">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}

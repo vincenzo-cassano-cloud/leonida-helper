@@ -1,21 +1,16 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
 import SettingsWizard from "@/components/tools/SettingsWizard";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Settings Wizard - TV and Console Settings Advice",
+export const metadata = pageMetadata({
+  title: "GTA 6 Settings Wizard: TV & Console",
   description:
-    "Choose your platform, screen, preference and room lighting for general settings guidance. No invented performance claims.",
-  alternates: { canonical: "/tools/settings-wizard" },
-    openGraph: {
-      title: "Settings Wizard - TV and Console Settings Advice",
-      description: "Choose your platform, screen, preference and room lighting for general settings guidance. No invented performance claims.",
-      type: "website",
-      siteName: "Leonida HQ",
-      url: "/tools/settings-wizard",
-    },
-    twitter: { card: "summary_large_image", title: "Settings Wizard - TV and Console Settings Advice", description: "Choose your platform, screen, preference and room lighting for general settings guidance. No invented performance claims." },
-};
+    "Choose your platform, screen, preference and room lighting for general GTA 6 settings guidance. No invented performance claims, just starting points.",
+  path: "/tools/settings-wizard",
+  image: "/tools/settings-wizard/opengraph-image",
+  imageAlt: "GTA 6 Settings Wizard: TV & Console — free Leonida HQ browser tool, original sunset skyline illustration",
+});
 
 export default function Page() {
   return (

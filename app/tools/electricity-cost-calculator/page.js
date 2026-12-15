@@ -1,21 +1,16 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
 import ElectricityCost from "@/components/tools/ElectricityCost";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Electricity Cost Calculator for Console Gaming",
+export const metadata = pageMetadata({
+  title: "Electricity Cost Calculator: Gaming",
   description:
-    "Work out what your gaming sessions really cost to run: enter your console and TV power draw in watts, session length and your price per kWh to see cost per session, month and year.",
-  alternates: { canonical: "/tools/electricity-cost-calculator" },
-    openGraph: {
-      title: "Electricity Cost Calculator for Console Gaming",
-      description: "Work out what your gaming sessions really cost to run: enter your console and TV power draw in watts, session length and your price per kWh to see cost per session, month and year.",
-      type: "website",
-      siteName: "Leonida HQ",
-      url: "/tools/electricity-cost-calculator",
-    },
-    twitter: { card: "summary_large_image", title: "Electricity Cost Calculator for Console Gaming", description: "Work out what your gaming sessions really cost to run: enter your console and TV power draw in watts, session length and your price per kWh to see cost per session, month and year." },
-};
+    "Work out what gaming sessions cost to run: console and TV watts, session length and price per kWh give cost per session, month and year.",
+  path: "/tools/electricity-cost-calculator",
+  image: "/tools/electricity-cost-calculator/opengraph-image",
+  imageAlt: "Electricity Cost Calculator: Gaming — free Leonida HQ browser tool, original sunset skyline illustration",
+});
 
 export default function Page() {
   return (

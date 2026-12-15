@@ -1,15 +1,21 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { GuideCard } from "@/components/Cards";
 
-export default function GuidesClient({ guides, categories, initialCategory = null }) {
+export default function GuidesClient({ guides, categories }) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("recommended");
-  const [category, setCategory] = useState(
-    categories.includes(initialCategory) ? initialCategory : "All"
-  );
+  const [category, setCategory] = useState("All");
+
+  // The guides index is a static page; a ?category= link (from
+  // older bookmarks) is applied here in the browser instead of
+  // forcing the whole page to render per request.
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("category");
+    if (param && categories.includes(param)) setCategory(param);
+  }, [categories]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

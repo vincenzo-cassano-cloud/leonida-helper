@@ -1,21 +1,16 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
 import CostPerHour from "@/components/tools/CostPerHour";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Cost Per Hour Calculator: Was the Game Worth It?",
+export const metadata = pageMetadata({
+  title: "Cost Per Hour Calculator: Games",
   description:
-    "Enter the price you paid, hours played, expected total hours and any resale value to see your cost per hour so far — and where it lands if you finish.",
-  alternates: { canonical: "/tools/cost-per-hour-calculator" },
-    openGraph: {
-      title: "Cost Per Hour Calculator: Was the Game Worth It?",
-      description: "Enter the price you paid, hours played, expected total hours and any resale value to see your cost per hour so far — and where it lands if you finish.",
-      type: "website",
-      siteName: "Leonida HQ",
-      url: "/tools/cost-per-hour-calculator",
-    },
-    twitter: { card: "summary_large_image", title: "Cost Per Hour Calculator: Was the Game Worth It?", description: "Enter the price you paid, hours played, expected total hours and any resale value to see your cost per hour so far — and where it lands if you finish." },
-};
+    "Enter price paid, hours played, expected total hours and any resale value to see your cost per hour so far, and where it lands if you finish.",
+  path: "/tools/cost-per-hour-calculator",
+  image: "/tools/cost-per-hour-calculator/opengraph-image",
+  imageAlt: "Cost Per Hour Calculator: Games — free Leonida HQ browser tool, original sunset skyline illustration",
+});
 
 export default function Page() {
   return (

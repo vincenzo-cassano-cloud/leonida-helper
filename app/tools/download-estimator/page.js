@@ -1,21 +1,16 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
 import DownloadEstimator from "@/components/tools/DownloadEstimator";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Download Time Estimator - How Long Will It Take?",
+export const metadata = pageMetadata({
+  title: "Download Time Estimator for Games",
   description:
-    "Enter a download size in GB and your connection speed in Mbps to estimate how long the download will take and what time it will finish.",
-  alternates: { canonical: "/tools/download-estimator" },
-    openGraph: {
-      title: "Download Time Estimator - How Long Will It Take?",
-      description: "Enter a download size in GB and your connection speed in Mbps to estimate how long the download will take and what time it will finish.",
-      type: "website",
-      siteName: "Leonida HQ",
-      url: "/tools/download-estimator",
-    },
-    twitter: { card: "summary_large_image", title: "Download Time Estimator - How Long Will It Take?", description: "Enter a download size in GB and your connection speed in Mbps to estimate how long the download will take and what time it will finish." },
-};
+    "Enter a download size in GB and your speed in Mbps to estimate how long a game download will take and what time it will finish.",
+  path: "/tools/download-estimator",
+  image: "/tools/download-estimator/opengraph-image",
+  imageAlt: "Download Time Estimator for Games — free Leonida HQ browser tool, original sunset skyline illustration",
+});
 
 export default function Page() {
   return (

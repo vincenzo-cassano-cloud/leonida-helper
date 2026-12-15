@@ -1,21 +1,16 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
 import MissableChecker from "@/components/tools/MissableChecker";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Missable Save Checker - When Should You Save?",
+export const metadata = pageMetadata({
+  title: "GTA 6 Missable Save Checker",
   description:
-    "Answer a few questions and learn how important a manual save is before a big choice or new chapter. General advice only.",
-  alternates: { canonical: "/tools/missable-checker" },
-    openGraph: {
-      title: "Missable Save Checker - When Should You Save?",
-      description: "Answer a few questions and learn how important a manual save is before a big choice or new chapter. General advice only.",
-      type: "website",
-      siteName: "Leonida HQ",
-      url: "/tools/missable-checker",
-    },
-    twitter: { card: "summary_large_image", title: "Missable Save Checker - When Should You Save?", description: "Answer a few questions and learn how important a manual save is before a big choice or new chapter. General advice only." },
-};
+    "Answer a few questions and learn how important a manual save is before a big choice or new chapter in GTA 6. General advice only, no spoilers.",
+  path: "/tools/missable-checker",
+  image: "/tools/missable-checker/opengraph-image",
+  imageAlt: "GTA 6 Missable Save Checker — free Leonida HQ browser tool, original sunset skyline illustration",
+});
 
 export default function Page() {
   return (

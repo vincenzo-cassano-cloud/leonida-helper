@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 // Leonida HQ original illustrations.
 // Every scene below is drawn in code from simple geometric shapes:
 // a sunset disc, a city skyline, palm silhouettes and one clear
@@ -7,7 +9,7 @@
 const PALETTES = {
   Beginner: ["#ffc53d", "#ff7a3d", "#ff5277"],
   "Buying Guide": ["#ffd166", "#ff8c42", "#e84393"],
-  Guide: ["#7ee8fa", "#53c7e8", "#4361ee"],
+  "Gameplay & Systems": ["#7ee8fa", "#53c7e8", "#4361ee"],
   "News & Safety": ["#a8e063", "#38b2ac", "#2b6cb0"],
   Settings: ["#c3a6ff", "#7c3aed", "#4361ee"],
   Completion: ["#ffe29a", "#e8b34b", "#d97706"],
@@ -99,7 +101,8 @@ function Symbol({ category }) {
 
 export function CategoryArt({ category, title, className = "" }) {
   const palette = PALETTES[category] || PALETTES.default;
-  const id = `art-${slugify(category || "guide")}`;
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const id = `art-${slugify(category || "guide")}-${uid}`;
   const decorative = title === "";
   const label =
     title ||
@@ -320,6 +323,18 @@ export function ToolIcon({ slug }) {
     "electricity-cost-calculator": (
       <g {...common}>
         <path d="M27 6 L14 27 h9 L20 42 L35 20 h-9 Z" />
+      </g>
+    ),
+    "cost-per-hour-calculator": (
+      <g {...common}>
+        <circle cx="24" cy="24" r="16" />
+        <path d="M24 14 v20 M30 18 c-1.6 -1.8 -4 -2.6 -6 -2.6 c-3.4 0 -6 2 -6 4.6 c0 6.4 12 3.4 12 9 c0 2.6 -2.6 4.6 -6 4.6 c-2.2 0 -4.6 -1 -6 -2.8" />
+      </g>
+    ),
+    "viewing-distance-calculator": (
+      <g {...common}>
+        <rect x="7" y="10" width="34" height="22" rx="2" />
+        <path d="M18 40 h12 M24 32 v8 M12 38 l-3 4 M36 38 l3 4" />
       </g>
     ),
     "storage-planner": (

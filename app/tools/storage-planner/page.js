@@ -1,21 +1,16 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
 import StoragePlanner from "@/components/tools/StoragePlanner";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Storage Space Planner - Will This Install Fit?",
+export const metadata = pageMetadata({
+  title: "Console Storage Space Planner",
   description:
-    "Enter your console drive size, used space and the install size to check whether a big game fits, how much room remains, and whether your reserve for updates stays safe.",
-  alternates: { canonical: "/tools/storage-planner" },
-    openGraph: {
-      title: "Storage Space Planner - Will This Install Fit?",
-      description: "Enter your console drive size, used space and the install size to check whether a big game fits, how much room remains, and whether your reserve for updates stays safe.",
-      type: "website",
-      siteName: "Leonida HQ",
-      url: "/tools/storage-planner",
-    },
-    twitter: { card: "summary_large_image", title: "Storage Space Planner - Will This Install Fit?", description: "Enter your console drive size, used space and the install size to check whether a big game fits, how much room remains, and whether your reserve for updates stays safe." },
-};
+    "Enter drive size, used space and install size to check whether a big game fits, how much room remains, and whether your update reserve is safe.",
+  path: "/tools/storage-planner",
+  image: "/tools/storage-planner/opengraph-image",
+  imageAlt: "Console Storage Space Planner — free Leonida HQ browser tool, original sunset skyline illustration",
+});
 
 export default function Page() {
   return (

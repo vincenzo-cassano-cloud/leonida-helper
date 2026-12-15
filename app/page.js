@@ -7,6 +7,7 @@ import CopyChecklist from "@/components/CopyChecklist";
 import { HeroArt, CategoryArt } from "@/components/Illustrations";
 import SavedAndRecent from "@/components/SavedAndRecent";
 import { categorySlug } from "@/lib/categories";
+import { pageMetadata, absoluteUrl, organizationLd } from "@/lib/seo";
 
 const FAQS = [
   {
@@ -77,11 +78,42 @@ const PATHS = [
   },
 ];
 
+export const metadata = pageMetadata({
+  title: "Leonida HQ — Unofficial GTA 6 Guides & Tools",
+  description: site.description,
+  path: "/",
+  absoluteTitle: true,
+});
+
 export default function HomePage() {
   const recommendedGuides = guides.filter((guide) => guide.featured).slice(0, 6);
   const latestGuides = [...guides].sort((a, b) => new Date(b.updated) - new Date(a.updated)).slice(0, 6);
   const editorsPicks = guides.filter((guide) => guide.featured).slice(0, 5);
   const realCategories = categories.filter((cat) => cat !== "All");
+
+  const siteLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${absoluteUrl("/")}/#website`,
+        name: site.name,
+        url: absoluteUrl("/"),
+        description: site.description,
+        inLanguage: "en-GB",
+        publisher: { "@id": `${absoluteUrl("/")}/#organization` },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${absoluteUrl("/search")}?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
+      },
+      organizationLd(),
+    ],
+  };
 
   const faqLd = {
     "@context": "https://schema.org",
@@ -95,13 +127,14 @@ export default function HomePage() {
 
   return (
     <div className="container">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <section className="hero hero-with-art">
         <div className="hero-copy">
         <span className="hero-badge hero-anim">
           Unofficial fan guide · Original content · Updated {site.lastUpdated}
         </span>
-        <h1 className="hero-anim" style={{ "--d": "80ms" }}>GTA 6 guides &amp; tools, <span className="hero-accent">written clearly.</span></h1>
+        <h1 className="hero-anim">GTA 6 guides &amp; tools, <span className="hero-accent">written clearly.</span></h1>
         <p className="lead lead-summary hero-anim" style={{ "--d": "160ms" }}>
           Welcome to Leonida HQ. We write original, dated GTA 6 guides and
           build free tools that run in your browser. If something&apos;s
@@ -127,7 +160,7 @@ export default function HomePage() {
           </button>
         </form>
         <p className="muted hero-anim" style={{ "--d": "340ms" }}>Suggested searches</p>
-        <div className="chip-row hero-chips hero-anim" style={{ "--d": "380ms" }} aria-label="Suggested searches">
+        <div className="chip-row hero-chips hero-anim" style={{ "--d": "380ms" }} role="group" aria-label="Suggested searches">
           {["money", "save", "PC", "settings", "tracker", "download"].map(
             (word) => (
               <Link
@@ -222,9 +255,9 @@ export default function HomePage() {
         <p className="sub reveal">The guides we&apos;d hand a friend first.</p>
         <div className="picks-magazine">
           <article className="picks-feature reveal">
-            <Link className="picks-feature-art" href={`/guides/${editorsPicks[0].slug}`} tabIndex={-1} aria-hidden="true">
+            <span className="picks-feature-art" aria-hidden="true">
               <CategoryArt category={editorsPicks[0].category} title="" />
-            </Link>
+            </span>
             <div className="picks-feature-body">
               <p className="card-kicker">Top pick · {editorsPicks[0].category}</p>
               <h3><Link href={`/guides/${editorsPicks[0].slug}`}>{editorsPicks[0].title}</Link></h3>
@@ -270,20 +303,18 @@ export default function HomePage() {
           {realCategories.map((cat) => {
             const count = guides.filter((g) => g.category === cat).length;
             return (
-              <Link
-                key={cat}
-                className="card category-card reveal"
-                href={`/categories/${categorySlug(cat)}`}
-              >
+              <article key={cat} className="card category-card reveal">
                 <span className="category-thumb" aria-hidden="true">
                   <CategoryArt category={cat} title="" />
                 </span>
-                <h3>{cat}</h3>
+                <h3>
+                  <Link href={`/categories/${categorySlug(cat)}`}>{cat} guides</Link>
+                </h3>
                 <p>
                   {count} {count === 1 ? "guide" : "guides"}
                 </p>
-                <span className="card-link">Browse category</span>
-              </Link>
+                <span className="card-link" aria-hidden="true">Browse category</span>
+              </article>
             );
           })}
         </div>

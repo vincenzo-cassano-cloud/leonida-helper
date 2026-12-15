@@ -1,19 +1,48 @@
 import Link from "next/link";
 import GuidesClient from "@/components/GuidesClient";
 import { guides, categories } from "@/lib/guides";
+import { site } from "@/lib/site";
+import { pageMetadata, absoluteUrl } from "@/lib/seo";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
-export const metadata = {
-  title: "GTA 6 Guides",
+export const metadata = pageMetadata({
+  title: "GTA 6 Guides: Beginner, Money, Settings",
   description:
-    "Original GTA 6 beginner, buying, settings, completion and safety guides in clear English, each with an updated date.",
-  alternates: { canonical: "/guides" },
-};
+    "Original GTA 6 guides in clear English: beginner roadmap, buying advice, money and save planning, settings, completion and safety, each dated.",
+  path: "/guides",
+});
 
-export default async function GuidesPage({ searchParams }) {
-  const params = await searchParams;
-  const initialCategory = (params?.category || "").toString() || null;
+// Static page: the ?category= filter is read client-side by
+// GuidesClient, so this index is CDN-served instead of rendered
+// per request (it used to await searchParams, which forced
+// dynamic rendering on a key landing page).
+export default function GuidesPage() {
+  const collectionLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "GTA 6 Guides",
+    description: metadata.description,
+    url: absoluteUrl("/guides"),
+    inLanguage: "en-GB",
+    isPartOf: { "@type": "WebSite", name: site.name, url: absoluteUrl("/") },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: guides.length,
+      itemListElement: guides.map((guide, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: guide.title,
+        url: absoluteUrl(`/guides/${guide.slug}`),
+      })),
+    },
+  };
   return (
     <div className="container">
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
+      />
       <section className="section">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
@@ -27,10 +56,10 @@ export default async function GuidesPage({ searchParams }) {
           Search by keyword or filter by category. Every guide shows its
           updated date so you know when the information was last checked.
         </p>
-<GuidesClient
+        <h2 className="visually-hidden">All guides</h2>
+        <GuidesClient
           guides={guides.map(({ slug, title, description, category, readingTime, updated, featured }) => ({ slug, title, description, category, readingTime, updated, featured }))}
           categories={categories}
-          initialCategory={initialCategory}
         />
       </section>
     </div>

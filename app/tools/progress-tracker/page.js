@@ -1,21 +1,16 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
 import ProgressTracker from "@/components/tools/ProgressTracker";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "100% Progress Tracker - GTA 6 Checklist",
+export const metadata = pageMetadata({
+  title: "GTA 6 100% Progress Tracker",
   description:
-    "Tick off story, side activities, collectibles and trophies and watch your percentage grow. Progress is saved in your browser.",
-  alternates: { canonical: "/tools/progress-tracker" },
-    openGraph: {
-      title: "100% Progress Tracker - GTA 6 Checklist",
-      description: "Tick off story, side activities, collectibles and trophies and watch your percentage grow. Progress is saved in your browser.",
-      type: "website",
-      siteName: "Leonida HQ",
-      url: "/tools/progress-tracker",
-    },
-    twitter: { card: "summary_large_image", title: "100% Progress Tracker - GTA 6 Checklist", description: "Tick off story, side activities, collectibles and trophies and watch your percentage grow. Progress is saved in your browser." },
-};
+    "Tick off story, side activities, collectibles and trophies and watch your GTA 6 percentage grow. Your checklist is saved in your browser.",
+  path: "/tools/progress-tracker",
+  image: "/tools/progress-tracker/opengraph-image",
+  imageAlt: "GTA 6 100% Progress Tracker — free Leonida HQ browser tool, original sunset skyline illustration",
+});
 
 export default function Page() {
   return (

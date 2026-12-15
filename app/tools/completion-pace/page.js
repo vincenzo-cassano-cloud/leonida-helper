@@ -1,21 +1,16 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
 import CompletionPace from "@/components/tools/CompletionPace";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Completion Pace Calculator - Estimate Your 100% Date",
+export const metadata = pageMetadata({
+  title: "GTA 6 Completion Pace Calculator",
   description:
-    "Enter your current and target completion, the percentage you gain per session and your sessions per week to estimate sessions, weeks and finish date.",
-  alternates: { canonical: "/tools/completion-pace" },
-    openGraph: {
-      title: "Completion Pace Calculator - Estimate Your 100% Date",
-      description: "Enter your current and target completion, the percentage you gain per session and your sessions per week to estimate sessions, weeks and finish date.",
-      type: "website",
-      siteName: "Leonida HQ",
-      url: "/tools/completion-pace",
-    },
-    twitter: { card: "summary_large_image", title: "Completion Pace Calculator - Estimate Your 100% Date", description: "Enter your current and target completion, the percentage you gain per session and your sessions per week to estimate sessions, weeks and finish date." },
-};
+    "Enter current and target completion, percentage gained per session and sessions per week to estimate sessions, weeks and your 100% date.",
+  path: "/tools/completion-pace",
+  image: "/tools/completion-pace/opengraph-image",
+  imageAlt: "GTA 6 Completion Pace Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+});
 
 export default function Page() {
   return (

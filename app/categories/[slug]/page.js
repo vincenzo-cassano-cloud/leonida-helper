@@ -7,6 +7,7 @@ import { categoryInfo, categoryBySlug } from "@/lib/categories";
 import { GuideCard, ToolCard } from "@/components/Cards";
 import { CategoryArt } from "@/components/Illustrations";
 import { site } from "@/lib/site";
+import { pageMetadata, absoluteUrl, breadcrumbLd } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -17,22 +18,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const cat = categoryBySlug(slug);
-  if (!cat) return { title: "Category Not Found" };
-  const count = guides.filter((guide) => guide.category === cat.name).length;
-  const description = `${count} original GTA 6 ${cat.name.toLowerCase()} guides on Leonida HQ. ${cat.tagline}.`;
-  return {
-    title: `${cat.name} Guides`,
-    description,
-    alternates: { canonical: `/categories/${cat.slug}` },
-    openGraph: {
-      title: `${cat.name} Guides | ${site.name}`,
-      description,
-      type: "website",
-      siteName: site.name,
-      url: `${site.url.replace(/\/$/, "")}/categories/${cat.slug}`,
-    },
-    twitter: { card: "summary_large_image", title: `${cat.name} Guides | ${site.name}`, description },
-  };
+  if (!cat) return { title: "Category Not Found", robots: { index: false, follow: true } };
+  return pageMetadata({
+    title: `GTA 6 ${cat.heading}`,
+    description: cat.metaDescription,
+    path: `/categories/${cat.slug}`,
+    image: `/categories/${cat.slug}/opengraph-image`,
+    imageAlt: `${cat.heading} on Leonida HQ, original sunset skyline illustration`,
+  });
 }
 
 export default async function CategoryPage({ params }) {
@@ -46,29 +39,35 @@ export default async function CategoryPage({ params }) {
     .map((toolSlug) => tools.find((tool) => tool.slug === toolSlug))
     .filter(Boolean);
   const otherCategories = categoryInfo.filter((item) => item.slug !== cat.slug);
-  const base = site.url.replace(/\/$/, "");
 
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: base },
-      { "@type": "ListItem", position: 2, name: "Guides", item: `${base}/guides` },
-      { "@type": "ListItem", position: 3, name: cat.name, item: `${base}/categories/${cat.slug}` },
-    ],
-  };
+  const breadcrumbSchema = breadcrumbLd([
+    { name: "Home", path: "/" },
+    { name: "Guides", path: "/guides" },
+    { name: cat.heading, path: `/categories/${cat.slug}` },
+  ]);
   const collectionLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `${cat.name} Guides`,
-    description: cat.intro,
-    url: `${base}/categories/${cat.slug}`,
-    isPartOf: { "@type": "WebSite", name: site.name, url: base },
+    name: `GTA 6 ${cat.heading}`,
+    description: cat.metaDescription,
+    url: absoluteUrl(`/categories/${cat.slug}`),
+    inLanguage: "en-GB",
+    isPartOf: { "@type": "WebSite", name: site.name, url: absoluteUrl("/") },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: catGuides.length,
+      itemListElement: catGuides.map((guide, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: guide.title,
+        url: absoluteUrl(`/guides/${guide.slug}`),
+      })),
+    },
   };
 
   return (
     <div className="container">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }} />
       <section className="category-hero hero-anim">
         <div>
@@ -78,7 +77,7 @@ export default async function CategoryPage({ params }) {
             <span aria-current="page">{cat.name}</span>
           </nav>
           <p className="card-kicker">Category · {catGuides.length} guides</p>
-          <h1>{cat.name} Guides</h1>
+          <h1>GTA 6 {cat.heading}</h1>
           <p className="lead-summary">{cat.tagline}.</p>
           <p>{cat.intro}</p>
         </div>
@@ -122,7 +121,7 @@ export default async function CategoryPage({ params }) {
 
       <section className="section" aria-labelledby="cat-other">
         <h2 className="reveal" id="cat-other">Other Categories</h2>
-        <div className="chip-row">
+        <div className="chip-row" role="group" aria-label="Other guide categories">
           {otherCategories.map((item) => (
             <Link key={item.slug} className="chip chip-link" href={`/categories/${item.slug}`}>
               {item.name}

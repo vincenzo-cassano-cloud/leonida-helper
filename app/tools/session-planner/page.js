@@ -1,21 +1,16 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
 import SessionPlanner from "@/components/tools/SessionPlanner";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Session Planner - Plan Your GTA 6 Play Time",
+export const metadata = pageMetadata({
+  title: "GTA 6 Session Planner: Play Time",
   description:
-    "Enter your total goal in hours, how long one session lasts and how often you play each week. The planner estimates your sessions, weeks and finish date.",
-  alternates: { canonical: "/tools/session-planner" },
-    openGraph: {
-      title: "Session Planner - Plan Your GTA 6 Play Time",
-      description: "Enter your total goal in hours, how long one session lasts and how often you play each week. The planner estimates your sessions, weeks and finish date.",
-      type: "website",
-      siteName: "Leonida HQ",
-      url: "/tools/session-planner",
-    },
-    twitter: { card: "summary_large_image", title: "Session Planner - Plan Your GTA 6 Play Time", description: "Enter your total goal in hours, how long one session lasts and how often you play each week. The planner estimates your sessions, weeks and finish date." },
-};
+    "Enter your total goal in hours, session length and sessions per week. The planner estimates your sessions, weeks and finish date.",
+  path: "/tools/session-planner",
+  image: "/tools/session-planner/opengraph-image",
+  imageAlt: "GTA 6 Session Planner: Play Time — free Leonida HQ browser tool, original sunset skyline illustration",
+});
 
 export default function Page() {
   return (

@@ -1,17 +1,44 @@
 import Link from "next/link";
 import { tools } from "@/lib/tools";
 import { ToolCard } from "@/components/Cards";
+import { pageMetadata, absoluteUrl } from "@/lib/seo";
+import { site } from "@/lib/site";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
-export const metadata = {
-  title: "Free GTA 6 Tools",
+export const metadata = pageMetadata({
+  title: "Free GTA 6 Tools & Calculators",
   description:
-    "Progress Tracker, Money Planner, Save Slot Planner, Budget Splitter, Completion Pace, Download Estimator and more free tools, each with clear English explanation.",
-  alternates: { canonical: "/tools" },
-};
+    "Free browser tools for GTA 6 players: progress tracker, money planner, save planner, budget splitter, download estimator and more. No sign-up, no data sent.",
+  path: "/tools",
+});
 
 export default function ToolsPage() {
+  const collectionLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Free GTA 6 Tools & Calculators",
+    description: metadata.description,
+    url: absoluteUrl("/tools"),
+    inLanguage: "en-GB",
+    isPartOf: { "@type": "WebSite", name: site.name, url: absoluteUrl("/") },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: tools.length,
+      itemListElement: tools.map((tool, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: tool.name,
+        url: absoluteUrl(tool.href),
+      })),
+    },
+  };
   return (
     <div className="container">
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Tools", path: "/tools" }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
+      />
       <section className="section">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
@@ -26,6 +53,7 @@ export default function ToolsPage() {
           checklist in your own browser. Every tool page explains why and how
           to use it, so no page is just a bare tool.
         </p>
+        <h2 className="visually-hidden">All tools</h2>
         <div className="grid">
           {tools.map((tool) => (
             <ToolCard key={tool.slug} tool={tool} />

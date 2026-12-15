@@ -1,21 +1,16 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
 import BudgetSplitter from "@/components/tools/BudgetSplitter";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Budget Splitter - Divide Your In-Game Money",
+export const metadata = pageMetadata({
+  title: "GTA 6 Budget Splitter Calculator",
   description:
-    "Enter your total in-game money and split it by percentage across needs, upgrades, style and reserve. The tool checks your percentages add up to 100.",
-  alternates: { canonical: "/tools/budget-splitter" },
-    openGraph: {
-      title: "Budget Splitter - Divide Your In-Game Money",
-      description: "Enter your total in-game money and split it by percentage across needs, upgrades, style and reserve. The tool checks your percentages add up to 100.",
-      type: "website",
-      siteName: "Leonida HQ",
-      url: "/tools/budget-splitter",
-    },
-    twitter: { card: "summary_large_image", title: "Budget Splitter - Divide Your In-Game Money", description: "Enter your total in-game money and split it by percentage across needs, upgrades, style and reserve. The tool checks your percentages add up to 100." },
-};
+    "Enter your total in-game money and split it by percentage across needs, upgrades, style and reserve. The tool checks percentages add to 100.",
+  path: "/tools/budget-splitter",
+  image: "/tools/budget-splitter/opengraph-image",
+  imageAlt: "GTA 6 Budget Splitter Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+});
 
 export default function Page() {
   return (

@@ -1,10 +1,10 @@
 # Leonida HQ — Unofficial GTA 6 Guides & Tools
 
-Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **55 English
-guides + 13 working tools** (100% Progress Tracker, Missable Save
+Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **60 English
+guides + 14 working tools** (100% Progress Tracker, Missable Save
 Checker, Money Planner, Cheat Practice Tool, Settings Wizard, Session
 Planner, Save Slot Planner, Budget Splitter, Completion Pace Calculator,
-Download Time Estimator, Storage Space Planner, Electricity Cost Calculator, Cost Per Hour Calculator), search, categories, Editor's Picks / recommended sections,
+Download Time Estimator, Storage Space Planner, Electricity Cost Calculator, Cost Per Hour Calculator, Viewing Distance Calculator), search, categories, Editor's Picks / recommended sections,
 About / Contact / Privacy / Terms / Disclaimer / Editorial Policy pages,
 sitemap, robots, RSS feed (`/feed.xml`) aur social share image
 (OG/Twitter) ke sath. Site ki tamam images original SVG illustrations
@@ -41,6 +41,34 @@ kiya gaya, saaray tools mein validation/copy-result/reset, har tool
 page ka apna social share preview, print-friendly guide view aur
 back-to-top button. Design professional aur original hi rakha hai,
 animations halki hain — koi splash ya heavy 3D nahi.
+
+**SEO upgrade note (version 2.2.0, 15 December 2026):** Teen audits
+(technical SEO, content/metadata, performance/accessibility) ke baad
+poori site ki SEO code-side complete ki gayi hai: har page ka apna
+title/description/canonical, har guide/tool/category ki apni social
+share image (OG/Twitter), structured data (WebSite, Organization,
+Article, Breadcrumb, Collection, FAQ, WebApplication — koi fake
+rating nahi), sahi lastmod dates ke sath sitemap, behtar RSS feed,
+PNG icons + maskable icon ke sath manifest, security headers, aur
+`/guides` + `/search` ab static pages hain (tez load). Category
+"Guide" ka naam "Gameplay & Systems" kar diya hai, purana URL
+`/categories/guide` khud naye par redirect ho jata hai. Kamzor
+guides gehre kiye gaye, naye guides ko purane guides se links mile,
+aur reading time ab har jagah ek hi hisaab se ata hai. **Yaad rahe:**
+SEO tabhi mukammal hogi jab custom domain connect ho, contact email
+lage, aur Google Search Console mein sitemap submit ho — ye teen
+kaam domain khareedne ke baad honge. Ranking ya AdSense approval ki
+koi guarantee nahi hoti; ye sab sirf chances behtar karta hai.
+
+Naya guide/tool add karte waqt SEO rules: title chhota rakho
+(taqreeban 46 characters tak, "GTA 6" jahan sach ho), description
+120–160 characters, har naye guide ko kam az kam 2 purane guides se
+link do, tool add karo to `lib/tools.js` mein `updated` date aur
+tool folder mein `opengraph-image.js` + `twitter-image.js` lazmi
+rakho, aur facts wale guide mein `sources` field mein official
+links do. Metadata hamesha `lib/seo.js` ke `pageMetadata()` se banao
+— haath se openGraph object mat likho, warna share image gayab ho
+jati hai.
 
 ---
 
@@ -145,13 +173,14 @@ Aakhir mein pages ki list ani chahiye aur koi red error nahi hona chahiye.
   `app/globals.css` poori site ka design (rang, cards, mobile menu).
   `app/sitemap.js` aur `app/robots.js` Google ke liye hain.
 - `components/` — Dobara istemal honay walay hisay: Header, Footer,
-  cards, aur `components/tools/` mein 13 tools ka asal code.
+  cards, aur `components/tools/` mein 14 tools ka asal code.
 - `lib/` — Data aur settings. **`lib/site.js` sab se ahem file hai**
   (email aur site settings). Guides ka content `lib/guides.js`,
   `lib/guides-extra-a.js`, `lib/guides-extra-b.js` aur
   `lib/guides-extra-c.js` aur
   `lib/guides-extra-d.js`, `lib/guides-extra-e.js` aur
-  `lib/guides-extra-f.js` mein hai (kul 55 guides). `lib/tools.js` mein 13
+  `lib/guides-extra-f.js` aur
+  `lib/guides-extra-g.js` mein hai (kul 60 guides). `lib/tools.js` mein 14
   tools ki list hai.
 - `public/` — Favicon aur `ads.txt.example` (asal ads.txt approval ke
   baad bane gi, neeche dekho).
@@ -289,3 +318,11 @@ Phir:
 > with your console, voice chat privacy) aur 1 naya tool (Cost Per Hour
 > Calculator) add hua hai — kul **55 guides + 13 tools**. Sitemap aur RSS
 > feed naye pages ko khud shamil kar lete hain.
+
+> **Batch note (14 December 2026, v2.1.0):** Scheduled daily batch mein
+> 5 naye original English guides (`lib/guides-extra-g.js`: motion
+> sickness comfort settings, monitor vs TV, short 30-minute sessions,
+> gift card/account scams, challenge run planning) aur 1 naya tool
+> (Viewing Distance Calculator) add hua hai — kul **60 guides + 14
+> tools**. Sitemap, RSS feed aur instant search naye pages ko khud
+> shamil kar lete hain (guide-meta build par khud ban jata hai).

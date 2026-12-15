@@ -2,25 +2,38 @@ import Link from "next/link";
 import { getGuide } from "@/lib/guides";
 import { guidesForTool } from "@/lib/related";
 import { site } from "@/lib/site";
+import { tools } from "@/lib/tools";
+import { absoluteUrl, breadcrumbLd, isoDate } from "@/lib/seo";
 import { GuideCard } from "@/components/Cards";
 
-// Breadcrumb structured data + genuinely related guides for tool
-// pages, so tools and guides link to each other both ways.
+// Structured data (breadcrumb + WebApplication, no invented
+// ratings) and genuinely related guides for tool pages, so tools
+// and guides link to each other both ways.
 export default function ToolExtras({ slug, name }) {
-  const base = site.url.replace(/\/$/, "");
-  const breadcrumbLd = {
+  const tool = tools.find((entry) => entry.slug === slug);
+  const breadcrumbSchema = breadcrumbLd([
+    { name: "Home", path: "/" },
+    { name: "Tools", path: "/tools" },
+    { name, path: `/tools/${slug}` },
+  ]);
+  const appLd = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: base },
-      { "@type": "ListItem", position: 2, name: "Tools", item: `${base}/tools` },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name,
-        item: `${base}/tools/${slug}`,
-      },
-    ],
+    "@type": "WebApplication",
+    name,
+    description: tool?.description,
+    url: absoluteUrl(`/tools/${slug}`),
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any (web browser)",
+    browserRequirements: "Requires JavaScript",
+    inLanguage: "en-GB",
+    isAccessibleForFree: true,
+    dateModified: tool ? isoDate(tool.updated) : undefined,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${absoluteUrl("/")}/#organization`,
+      name: site.name,
+    },
   };
   const related = (guidesForTool[slug] || [])
     .map((guideSlug) => getGuide(guideSlug))
@@ -30,7 +43,11 @@ export default function ToolExtras({ slug, name }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }}
       />
       {related.length > 0 && (
         <section className="tool-related" aria-labelledby="tool-related-heading">

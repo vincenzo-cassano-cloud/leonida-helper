@@ -1,21 +1,16 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
 import CheatPractice from "@/components/tools/CheatPractice";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Cheat Practice Tool - Button Sequence Practice",
+export const metadata = pageMetadata({
+  title: "Button Sequence Practice Tool",
   description:
-    "Build your own button sequence and practise it against the timer. No cheat codes are listed here, only practice.",
-  alternates: { canonical: "/tools/cheat-practice" },
-    openGraph: {
-      title: "Cheat Practice Tool - Button Sequence Practice",
-      description: "Build your own button sequence and practise it against the timer. No cheat codes are listed here, only practice.",
-      type: "website",
-      siteName: "Leonida HQ",
-      url: "/tools/cheat-practice",
-    },
-    twitter: { card: "summary_large_image", title: "Cheat Practice Tool - Button Sequence Practice", description: "Build your own button sequence and practise it against the timer. No cheat codes are listed here, only practice." },
-};
+    "Build your own button sequence and practise it against the timer until it is automatic. No cheat codes are listed here, only practice.",
+  path: "/tools/cheat-practice",
+  image: "/tools/cheat-practice/opengraph-image",
+  imageAlt: "Button Sequence Practice Tool — free Leonida HQ browser tool, original sunset skyline illustration",
+});
 
 export default function Page() {
   return (

@@ -1,21 +1,16 @@
 import Link from "next/link";
 import ToolExtras from "@/components/ToolExtras";
 import SaveRotation from "@/components/tools/SaveRotation";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Save Slot Planner - Track Your Manual Saves",
+export const metadata = pageMetadata({
+  title: "GTA 6 Save Slot Planner",
   description:
     "Record each manual save slot with a label, note and date. The planner remembers your list in this browser and shows how old each save is.",
-  alternates: { canonical: "/tools/save-rotation" },
-    openGraph: {
-      title: "Save Slot Planner - Track Your Manual Saves",
-      description: "Record each manual save slot with a label, note and date. The planner remembers your list in this browser and shows how old each save is.",
-      type: "website",
-      siteName: "Leonida HQ",
-      url: "/tools/save-rotation",
-    },
-    twitter: { card: "summary_large_image", title: "Save Slot Planner - Track Your Manual Saves", description: "Record each manual save slot with a label, note and date. The planner remembers your list in this browser and shows how old each save is." },
-};
+  path: "/tools/save-rotation",
+  image: "/tools/save-rotation/opengraph-image",
+  imageAlt: "GTA 6 Save Slot Planner — free Leonida HQ browser tool, original sunset skyline illustration",
+});
 
 export default function Page() {
   return (
