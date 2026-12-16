@@ -376,3 +376,13 @@ Phir:
 > Planner) add hua hai — kul **65 guides + 15 tools**. Homepage redesign
 > v2.4.0 is se pehle hi push aur live ho chuka tha. Sitemap, RSS feed aur instant search naye pages ko
 > khud shamil kar lete hain (guide-meta build par khud ban jata hai).
+
+> **Tools note (16 December 2026, v2.6.0):** Teen naye tools add hue
+> hain — Sensitivity Converter (DPI × sensitivity = eDPI, cm/360 sirf
+> tab jab game ka yaw maloom ho, koi invented value nahi), FPS & Frame
+> Time Calculator (FPS ↔ milliseconds, refresh rate headroom, 30/60/120
+> Hz budgets) aur Monitor Height & Desk Setup Calculator (seated eye
+> height + desk height se screen centre ki sahi unchai). Kul **65
+> guides + 18 tools**. Har tool ka apna share image, related guides,
+> Guide Finder points aur icon hai; sitemap aur search khud shamil kar
+> lete hain.

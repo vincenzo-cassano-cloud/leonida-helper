@@ -352,6 +352,26 @@ export function ToolIcon({ slug }) {
         <circle cx="33" cy="24" r="2" fill="currentColor" stroke="none" />
       </g>
     ),
+    "sensitivity-converter": (
+      <g {...common}>
+        <rect x="15" y="7" width="18" height="34" rx="9" />
+        <path d="M24 13 v7" />
+        <path d="M8 24 h4 M36 24 h4" />
+      </g>
+    ),
+    "fps-frame-time-calculator": (
+      <g {...common}>
+        <path d="M8 36 L18 36 L22 18 L28 40 L32 28 L40 28" />
+        <path d="M8 10 h32" />
+      </g>
+    ),
+    "monitor-height-calculator": (
+      <g {...common}>
+        <rect x="9" y="8" width="30" height="20" rx="2" />
+        <path d="M24 28 v6 M15 40 h18 M15 40 v-6 M33 40 v-6" />
+        <path d="M5 14 v20 M3 18 l2 -4 l2 4 M3 30 l2 4 l2 -4" />
+      </g>
+    ),
   };
   return (
     <svg
