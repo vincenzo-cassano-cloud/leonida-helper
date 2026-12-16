@@ -69,10 +69,9 @@ export default function PrivacyPage() {
           browser&apos;s site data or local storage for this site, or by
           using a reset option inside a tool where one is provided.
           Clearing it removes your saved entries permanently, and we cannot
-          recover them for you. The remaining tools, such as the Money
-          Planner Calculator and the Download Time Estimator, simply
-          calculate from the numbers you type and do not need to save
-          anything.
+          recover them for you. Calculators such as the Viewing Distance
+          Calculator and the Data Cap Planner save only the numbers you
+          type, in the same way, so they are still there when you return.
         </p>
 
         <h2>Cookies in general</h2>

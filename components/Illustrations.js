@@ -337,6 +337,14 @@ export function ToolIcon({ slug }) {
         <path d="M18 40 h12 M24 32 v8 M12 38 l-3 4 M36 38 l3 4" />
       </g>
     ),
+    "data-cap-planner": (
+      <g {...common}>
+        <path d="M10 36 a15 15 0 0 1 28 0" />
+        <path d="M14 36 h20" />
+        <path d="M24 36 L31 24" />
+        <circle cx="24" cy="36" r="2.4" fill="currentColor" stroke="none" />
+      </g>
+    ),
     "storage-planner": (
       <g {...common}>
         <rect x="8" y="14" width="32" height="20" rx="4" />

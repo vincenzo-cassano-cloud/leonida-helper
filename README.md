@@ -368,3 +368,11 @@ Phir:
 > (Viewing Distance Calculator) add hua hai — kul **60 guides + 14
 > tools**. Sitemap, RSS feed aur instant search naye pages ko khud
 > shamil kar lete hain (guide-meta build par khud ban jata hai).
+
+> **Batch note (15 December 2026, v2.5.0):** Scheduled daily batch mein
+> 5 naye original English guides (`lib/guides-extra-h.js`: controller
+> drift/deadzone, pre-order or wait, HUD readability, refunds/returns
+> checklist, download data cap planning) aur 1 naya tool (Data Cap
+> Planner) add hua hai — kul **65 guides + 15 tools**. Homepage redesign
+> v2.4.0 is se pehle hi push aur live ho chuka tha. Sitemap, RSS feed aur instant search naye pages ko
+> khud shamil kar lete hain (guide-meta build par khud ban jata hai).
