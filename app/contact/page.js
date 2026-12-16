@@ -30,7 +30,7 @@ export default function ContactPage() {
           <div className="notice">
             <p>
               <strong>Email:</strong>{" "}
-              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+              <a href={`mailto:${site.contactEmail}?subject=${encodeURIComponent("Leonida HQ — message from the website")}`}>{site.contactEmail}</a>
             </p>
             <p className="muted">
               We aim to reply to corrections and rights concerns as
