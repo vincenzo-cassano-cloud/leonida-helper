@@ -1,10 +1,10 @@
 # Leonida HQ — Unofficial GTA 6 Guides & Tools
 
-Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **60 English
-guides + 14 working tools** (100% Progress Tracker, Missable Save
+Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **70 English
+guides + 19 working tools** (100% Progress Tracker, Missable Save
 Checker, Money Planner, Cheat Practice Tool, Settings Wizard, Session
 Planner, Save Slot Planner, Budget Splitter, Completion Pace Calculator,
-Download Time Estimator, Storage Space Planner, Electricity Cost Calculator, Cost Per Hour Calculator, Viewing Distance Calculator), search, categories, Editor's Picks / recommended sections,
+Download Time Estimator, Storage Space Planner, Electricity Cost Calculator, Cost Per Hour Calculator, Viewing Distance Calculator, Data Cap Planner, Sensitivity Converter, FPS & Frame Time Calculator, Monitor Height & Desk Setup Calculator, Screen Size Comparison Calculator), search, categories, Editor's Picks / recommended sections,
 About / Contact / Privacy / Terms / Disclaimer / Editorial Policy pages,
 sitemap, robots, RSS feed (`/feed.xml`) aur social share image
 (OG/Twitter) ke sath. Site ki tamam images original SVG illustrations
@@ -386,3 +386,23 @@ Phir:
 > guides + 18 tools**. Har tool ka apna share image, related guides,
 > Guide Finder points aur icon hai; sitemap aur search khud shamil kar
 > lete hain.
+
+> **Batch note (16 December 2026, v2.7.0):** Scheduled daily batch mein
+> 5 naye original English guides (`lib/guides-extra-i.js`: TV Game Mode
+> / input lag, save names aur version notes, second controller buying,
+> small room gaming setup, launch week time off planning) aur 1 naya
+> tool (Screen Size Comparison Calculator — do diagonals se asal width,
+> height aur picture-area ka farq) add hua hai — kul **70 guides + 19
+> tools**. Har naye guide ko 2 purane guides se inbound link mila hai.
+> Sitemap, RSS feed aur instant search naye pages ko khud shamil kar
+> lete hain (guide-meta build par khud ban jata hai).
+
+> **Tools note (17 December 2026, v2.8.0):** Das naye tools add hue hain
+> — Aspect Ratio, Resolution & PPI, Streaming Bitrate, Safe Listening,
+> HDMI Bandwidth Checker, Subscription Cost Comparator, Storage
+> Price-per-GB Comparator, Input Lag Budget, Field of View aur Chair &
+> Desk Ergonomics calculators. Kul **70 guides + 29 tools** (kal ka
+> daily batch v2.7.0 bhi isi push mein shamil hai). Har tool ka apna
+> share image, related guides, Guide Finder points aur icon hai; saari
+> qeematein user khud dalta hai, koi invented price ya medical dawa
+> nahi. Sitemap aur search naye pages ko khud shamil kar lete hain.

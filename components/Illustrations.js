@@ -365,11 +365,81 @@ export function ToolIcon({ slug }) {
         <path d="M8 10 h32" />
       </g>
     ),
+    "screen-size-comparison-calculator": (
+      <g {...common}>
+        <rect x="6" y="18" width="20" height="14" rx="2" />
+        <rect x="20" y="8" width="22" height="16" rx="2" />
+        <path d="M10 38 h10 M30 38 h8" />
+      </g>
+    ),
     "monitor-height-calculator": (
       <g {...common}>
         <rect x="9" y="8" width="30" height="20" rx="2" />
         <path d="M24 28 v6 M15 40 h18 M15 40 v-6 M33 40 v-6" />
         <path d="M5 14 v20 M3 18 l2 -4 l2 4 M3 30 l2 4 l2 -4" />
+      </g>
+    ),
+    "aspect-ratio-calculator": (
+      <g {...common}>
+        <rect x="6" y="13" width="36" height="22" rx="2" />
+        <path d="M6 27 h36 M18 13 v22" />
+      </g>
+    ),
+    "resolution-ppi-calculator": (
+      <g {...common}>
+        <rect x="8" y="8" width="32" height="32" rx="2" />
+        <path d="M8 19 h32 M8 30 h32 M19 8 v32 M30 8 v32" />
+      </g>
+    ),
+    "streaming-bitrate-calculator": (
+      <g {...common}>
+        <circle cx="24" cy="34" r="3" fill="currentColor" stroke="none" />
+        <path d="M15 27 a13 13 0 0 1 18 0 M10 20 a20 20 0 0 1 28 0 M24 34 L34 12" />
+      </g>
+    ),
+    "safe-listening-calculator": (
+      <g {...common}>
+        <path d="M12 30 v-6 a12 12 0 0 1 24 0 v6" />
+        <rect x="8" y="28" width="8" height="12" rx="3" />
+        <rect x="32" y="28" width="8" height="12" rx="3" />
+      </g>
+    ),
+    "hdmi-bandwidth-checker": (
+      <g {...common}>
+        <rect x="7" y="18" width="34" height="12" rx="3" />
+        <path d="M14 24 h.5 M20 24 h.5 M26 24 h.5 M32 24 h.5 M17 30 v6 M31 30 v6" />
+      </g>
+    ),
+    "subscription-cost-comparator": (
+      <g {...common}>
+        <rect x="9" y="11" width="30" height="28" rx="3" />
+        <path d="M9 20 h30 M17 7 v8 M31 7 v8 M16 31 l5 -4 l4 3 l7 -6" />
+      </g>
+    ),
+    "storage-price-per-gb-comparator": (
+      <g {...common}>
+        <path d="M10 14 h18 l10 10 v16 a2 2 0 0 1 -2 2 H12 a2 2 0 0 1 -2 -2 Z" />
+        <circle cx="18" cy="22" r="2.4" />
+        <path d="M18 34 h14" />
+      </g>
+    ),
+    "input-lag-budget-calculator": (
+      <g {...common}>
+        <circle cx="24" cy="27" r="14" />
+        <path d="M24 19 v8 l6 4 M19 7 h10 M24 7 v6" />
+      </g>
+    ),
+    "field-of-view-calculator": (
+      <g {...common}>
+        <path d="M24 38 L8 12 M24 38 L40 12" />
+        <path d="M12 20 a18 18 0 0 1 24 0" />
+        <circle cx="24" cy="38" r="2.4" fill="currentColor" stroke="none" />
+      </g>
+    ),
+    "chair-desk-ergonomics-calculator": (
+      <g {...common}>
+        <path d="M14 8 v16 h16 M14 24 h18 v6 M18 30 v10 M14 40 h14" />
+        <path d="M34 24 h8 M38 24 v16" />
       </g>
     ),
   };
