@@ -72,6 +72,20 @@ export default function AboutPage() {
           <Link href="/editorial-policy">Editorial Policy</Link>.
         </p>
 
+        <h2>Who runs {site.name}</h2>
+        <p>
+          {site.name} launched in December 2026 and is run by a small
+          independent editorial team — the {author} you will see on every
+          byline. We are players and planners, not a media company, and we
+          are not affiliated with Rockstar Games or Take-Two Interactive.
+          Drafting uses digital tools, including AI assistance, the way a
+          spellchecker or a spreadsheet does; the checking, labelling and
+          final wording are an editorial responsibility, and nothing is
+          published just because a tool produced it. If that process ever
+          lets an error through, the correction route below is how it gets
+          fixed.
+        </p>
+
         <h2>Our tools</h2>
         <p>
           Our {tools.length} tools — the 100% Progress Tracker and the Money
@@ -96,7 +110,9 @@ export default function AboutPage() {
         <h2>Contact and corrections</h2>
         <p>
           Got a question, a correction, or an idea for a guide? We&apos;d
-          genuinely like to hear it — use the{" "}
+          genuinely like to hear it — email{" "}
+          <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> or
+          use the{" "}
           <Link href="/contact">Contact page</Link>. Spotting an error and
           telling us helps every reader who comes after you, and our{" "}
           <Link href="/editorial-policy">Editorial Policy</Link> explains

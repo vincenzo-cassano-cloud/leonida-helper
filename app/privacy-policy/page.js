@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           <span aria-current="page">Privacy Policy</span>
         </nav>
         <h1>Privacy Policy</h1>
-        <p className="meta">Last updated: {site.lastUpdated}</p>
+        <p className="meta">Last updated: {site.legalReviewed}</p>
         <p>
           This policy explains what data {site.name} collects, how cookies
           work on the site, and the choices you have. {site.name} is an
@@ -187,6 +187,17 @@ export default function PrivacyPage() {
           list, and we do not share your email address with third parties
           for marketing. Please never send passwords, login codes or
           payment details by email; we will never ask for them.
+        </p>
+
+        <h2>Hosting logs and email retention</h2>
+        <p>
+          Like almost every website, our hosting provider records basic
+          server logs (such as IP address, browser type and pages
+          requested) to run and secure the service. We do not use those
+          logs to profile readers. Emails you send us are kept only as
+          long as needed to handle your message and any follow-up
+          correction, then deleted; you can ask us to delete an email
+          thread at any time through the Contact page.
         </p>
 
         <h2>Children</h2>

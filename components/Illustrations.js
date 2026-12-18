@@ -442,6 +442,13 @@ export function ToolIcon({ slug }) {
         <path d="M34 24 h8 M38 24 v16" />
       </g>
     ),
+    "cable-length-slack-calculator": (
+      <g {...common}>
+        <path d="M8 12 h18 a8 8 0 0 1 0 16 H20 a8 8 0 0 0 0 16 h20" />
+        <circle cx="8" cy="12" r="2.4" fill="currentColor" stroke="none" />
+        <circle cx="40" cy="44" r="2.4" fill="currentColor" stroke="none" />
+      </g>
+    ),
   };
   return (
     <svg

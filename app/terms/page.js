@@ -20,7 +20,7 @@ export default function TermsPage() {
           <span aria-current="page">Terms of Use</span>
         </nav>
         <h1>Terms of Use</h1>
-        <p className="meta">Last updated: {site.lastUpdated}</p>
+        <p className="meta">Last updated: {site.legalReviewed}</p>
         <p>
           By using {site.name}, you agree to these terms. If you do not
           agree, please do not use the site.

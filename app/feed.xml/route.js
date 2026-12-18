@@ -23,7 +23,7 @@ export function GET() {
     .slice(0, 20)
     .map((guide) => {
       const link = absoluteUrl(`/guides/${guide.slug}`);
-      const pubDate = parseDisplayDate(guide.updated).toUTCString();
+      const pubDate = parseDisplayDate(guide.published || guide.updated).toUTCString();
       return `    <item>
       <title>${escapeXml(guide.title)}</title>
       <link>${link}</link>

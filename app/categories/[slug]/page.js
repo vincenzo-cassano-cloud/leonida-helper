@@ -7,7 +7,7 @@ import { categoryInfo, categoryBySlug } from "@/lib/categories";
 import { GuideCard, ToolCard } from "@/components/Cards";
 import { CategoryArt } from "@/components/Illustrations";
 import { site } from "@/lib/site";
-import { pageMetadata, absoluteUrl, breadcrumbLd } from "@/lib/seo";
+import { pageMetadata, absoluteUrl, breadcrumbLd, jsonLd } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -37,13 +37,14 @@ export default async function CategoryPage({ params }) {
   const rest = catGuides.filter((guide) => !guide.featured);
   const relatedTools = (toolsForCategory[cat.name] || [])
     .map((toolSlug) => tools.find((tool) => tool.slug === toolSlug))
-    .filter(Boolean);
+    .filter(Boolean)
+    .slice(0, 6);
   const otherCategories = categoryInfo.filter((item) => item.slug !== cat.slug);
 
   const breadcrumbSchema = breadcrumbLd([
     { name: "Home", path: "/" },
     { name: "Guides", path: "/guides" },
-    { name: cat.heading, path: `/categories/${cat.slug}` },
+    { name: cat.name, path: `/categories/${cat.slug}` },
   ]);
   const collectionLd = {
     "@context": "https://schema.org",
@@ -67,9 +68,9 @@ export default async function CategoryPage({ params }) {
 
   return (
     <div className="container">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }} />
-      <section className="category-hero hero-anim">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(collectionLd) }} />
+      <section className="category-hero">
         <div>
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}

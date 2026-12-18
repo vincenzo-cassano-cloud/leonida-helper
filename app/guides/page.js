@@ -2,7 +2,7 @@ import Link from "next/link";
 import GuidesClient from "@/components/GuidesClient";
 import { guides, categories } from "@/lib/guides";
 import { site } from "@/lib/site";
-import { pageMetadata, absoluteUrl } from "@/lib/seo";
+import { pageMetadata, absoluteUrl, jsonLd } from "@/lib/seo";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 export const metadata = pageMetadata({
@@ -41,7 +41,7 @@ export default function GuidesPage() {
       <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }]} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(collectionLd) }}
       />
       <section className="section">
         <nav className="breadcrumbs" aria-label="Breadcrumb">

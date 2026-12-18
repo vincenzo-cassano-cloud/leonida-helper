@@ -1,13 +1,10 @@
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo";
-
-export const metadata = pageMetadata({
+export const metadata = {
   title: "Page Not Found",
   description:
     "The page you were looking for does not exist on Leonida HQ. Search the guides and tools, or head back to the homepage.",
-  path: "/404",
-  noindex: true,
-});
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

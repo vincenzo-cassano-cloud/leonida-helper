@@ -3,7 +3,7 @@ import GuideFinderClient from "@/components/GuideFinderClient";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { GuideCard } from "@/components/Cards";
 import { guides } from "@/lib/guides";
-import { pageMetadata, absoluteUrl } from "@/lib/seo";
+import { pageMetadata, absoluteUrl, jsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -43,7 +43,7 @@ export default function GuideFinderPage() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(webPageLd) }}
       />
       <section className="section">
         <nav className="breadcrumbs" aria-label="Breadcrumb">

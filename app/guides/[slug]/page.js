@@ -8,7 +8,7 @@ import { toolsForCategory } from "@/lib/related";
 import { site, author, disclaimerShort } from "@/lib/site";
 import { categorySlug } from "@/lib/categories";
 import GuideActions from "@/components/GuideActions";
-import { pageMetadata, absoluteUrl, isoDate, parseDisplayDate, breadcrumbLd } from "@/lib/seo";
+import { pageMetadata, absoluteUrl, isoDate, parseDisplayDate, breadcrumbLd, jsonLd } from "@/lib/seo";
 
 // Inline links in guide copy use [label](/guides/slug) syntax.
 function renderInline(text) {
@@ -117,9 +117,12 @@ export default async function GuidePage({ params }) {
     { name: guide.category, path: `/categories/${categorySlug(guide.category)}` },
     { name: guide.title, path: `/guides/${guide.slug}` },
   ]);
+  // Cap at four curated tools so related guides are not pushed
+  // far down the page (Settings alone maps to 14 tools).
   const relatedTools = (toolsForCategory[guide.category] || [])
     .map((slug) => tools.find((tool) => tool.slug === slug))
-    .filter(Boolean);
+    .filter(Boolean)
+    .slice(0, 4);
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -134,15 +137,15 @@ export default async function GuidePage({ params }) {
     <div className="container">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(articleLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }}
       />
       <article className="article">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
@@ -152,12 +155,14 @@ export default async function GuidePage({ params }) {
           <span aria-hidden="true">/</span>{" "}
           <span aria-current="page">{guide.title}</span>
         </nav>
-        <p className="card-kicker hero-anim">{guide.category}</p>
-        <h1 className="hero-anim" style={{ "--d": "70ms" }}>{guide.title}</h1>
-        <p className="byline hero-anim" style={{ "--d": "140ms" }}>
-          By {author} · Updated <time dateTime={isoDate(guide.updated)}>{guide.updated}</time> · {readingTime} min read
+        <p className="card-kicker">{guide.category}</p>
+        <h1>{guide.title}</h1>
+        <p className="byline">
+          By <Link href="/about">{author}</Link> · Published{" "}
+          <time dateTime={isoDate(guide.published || guide.updated)}>{guide.published || guide.updated}</time> · Updated{" "}
+          <time dateTime={isoDate(guide.updated)}>{guide.updated}</time> · {readingTime} min read
         </p>
-        <p className="lead-summary hero-anim" style={{ "--d": "210ms" }}>{guide.description}</p>
+        <p className="lead-summary">{guide.description}</p>
         <GuideActions slug={guide.slug} title={guide.title} />
         <figure className="guide-figure hero-anim" style={{ "--d": "290ms" }}>
           <CategoryArt

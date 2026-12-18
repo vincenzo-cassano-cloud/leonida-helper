@@ -1,4 +1,4 @@
-import { breadcrumbLd } from "@/lib/seo";
+import { breadcrumbLd, jsonLd } from "@/lib/seo";
 
 // BreadcrumbList structured data matching the visible breadcrumb
 // nav on static and index pages (guide/tool/category pages build
@@ -7,7 +7,7 @@ export default function BreadcrumbSchema({ items }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(items)) }}
+      dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd(items)) }}
     />
   );
 }

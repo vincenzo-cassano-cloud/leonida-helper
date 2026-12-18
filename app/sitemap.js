@@ -14,7 +14,7 @@ function latestDate(dates) {
 
 export default function sitemap() {
   const contentLatest = latestDate(guides.map((guide) => guide.updated));
-  const siteDate = parseDisplayDate(site.lastUpdated);
+  const siteDate = parseDisplayDate(site.legalReviewed);
 
   // Static pages: indexes change when content lands; trust/legal
   // pages change only when they are actually reviewed.

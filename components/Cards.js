@@ -1,16 +1,24 @@
+import { memo } from "react";
 import Link from "next/link";
 import { CategoryArt, ToolIcon } from "@/components/Illustrations";
 import { categorySlug } from "@/lib/categories";
-import { isoDate } from "@/lib/seo";
+import { isoDate, parseDisplayDate } from "@/lib/seo";
+import { tools as allTools } from "@/lib/tools";
 import { ReadBadge, FavouriteToolButton } from "@/components/PersonalBadges";
 
-export function ToolCard({ tool }) {
+const LATEST_TOOL_DATE = Math.max(...allTools.map((t) => parseDisplayDate(t.updated)?.getTime() || 0));
+function isRecentTool(tool) {
+  const t = parseDisplayDate(tool.updated)?.getTime() || 0;
+  return LATEST_TOOL_DATE - t <= 3 * 24 * 60 * 60 * 1000;
+}
+
+export const ToolCard = memo(function ToolCard({ tool }) {
   return (
     <article className="card tool-card reveal">
       <span className="tool-icon-wrap">
         <ToolIcon slug={tool.slug} />
       </span>
-      <p className="card-kicker">Browser Tool{tool.isNew ? <span className="new-badge">New</span> : null}</p>
+      <p className="card-kicker">Browser Tool{isRecentTool(tool) ? <span className="new-badge">New</span> : null}</p>
       <FavouriteToolButton slug={tool.slug} name={tool.name} compact />
       <h3>
         <Link href={tool.href} prefetch={false}>{tool.name}</Link>
@@ -22,9 +30,9 @@ export function ToolCard({ tool }) {
       </span>
     </article>
   );
-}
+});
 
-export function GuideCard({ guide }) {
+export const GuideCard = memo(function GuideCard({ guide }) {
   return (
     <article className="card guide-card reveal">
       <span className="card-thumb" aria-hidden="true">
@@ -41,4 +49,4 @@ export function GuideCard({ guide }) {
       </p>
     </article>
   );
-}
+});

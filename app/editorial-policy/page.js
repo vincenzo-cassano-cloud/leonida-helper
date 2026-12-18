@@ -20,7 +20,7 @@ export default function EditorialPolicyPage() {
           <span aria-current="page">Editorial Policy</span>
         </nav>
         <h1>Editorial Policy</h1>
-        <p className="meta">Last updated: {site.lastUpdated}</p>
+        <p className="meta">Last updated: {site.legalReviewed}</p>
         <p className="lead-summary">
           This page is about how we work: how the {author} writes, checks and
           updates the guides and tools on {site.name}. Read it and you can
@@ -116,6 +116,25 @@ export default function EditorialPolicyPage() {
           changing anything — then update the text and the guide&apos;s
           date. Bigger corrections are made in the guide itself, so the
           next reader sees the right information, not the mistake.
+        </p>
+
+        <h2>How drafting tools are used</h2>
+        <p>
+          We use digital tools in drafting, including AI assistance, for
+          outlines, first drafts and consistency checks. That does not
+          change the standard a page has to meet: claims are checked
+          against official sources where they exist, unverified detail is
+          labelled or left out, and a human editor reviews the final text
+          before it is published. We never present tool output as
+          first-hand play, testing or reporting we have not done.
+        </p>
+        <p>
+          Review cadence: guides touched by a patch or a verified
+          announcement are rechecked when the news lands, buying guides
+          are rechecked when prices or editions change, and the rest of
+          the library is swept regularly for stale dates and dead links.
+          A guide&apos;s updated date only moves when its content
+          genuinely changes.
         </p>
 
         <h2>Tools are estimates</h2>

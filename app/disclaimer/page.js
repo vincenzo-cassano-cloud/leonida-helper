@@ -20,7 +20,7 @@ export default function DisclaimerPage() {
           <span aria-current="page">Disclaimer</span>
         </nav>
         <h1>Disclaimer</h1>
-        <p className="meta">Last updated: {site.lastUpdated}</p>
+        <p className="meta">Last updated: {site.legalReviewed}</p>
         <div className="notice">
           <p>{disclaimerShort}</p>
         </div>

@@ -14,6 +14,6 @@
     "dev": "next dev",
     "start": "next start"
   },
-  "version": "2.8.0",
+  "version": "3.0.0",
   "type": "module"
 }

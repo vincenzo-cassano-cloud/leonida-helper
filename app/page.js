@@ -7,7 +7,7 @@ import CopyChecklist from "@/components/CopyChecklist";
 import { HeroArt, CategoryArt } from "@/components/Illustrations";
 import SavedAndRecent from "@/components/SavedAndRecent";
 import { categoryInfo, categorySlug } from "@/lib/categories";
-import { pageMetadata, absoluteUrl, organizationLd, isoDate } from "@/lib/seo";
+import { pageMetadata, absoluteUrl, organizationLd, isoDate, jsonLd } from "@/lib/seo";
 import { ReadBadge } from "@/components/PersonalBadges";
 
 const FAQS = [
@@ -115,7 +115,15 @@ function SectionHead({ eyebrow, title, sub, href, linkText, id, tone }) {
 }
 
 export default function HomePage() {
-  const editorsPicks = guides.filter((guide) => guide.featured).slice(0, 5);
+  // Curated pillar picks (one per major intent), not array order.
+  const PICK_SLUGS = [
+    "gta-6-start-here-roadmap",
+    "best-settings-general-guide",
+    "manual-save-missables-guide",
+    "hundred-percent-planning",
+    "after-a-patch-checklist",
+  ];
+  const editorsPicks = PICK_SLUGS.map((slug) => guides.find((g) => g.slug === slug)).filter(Boolean);
   const pickSlugs = new Set(editorsPicks.map((guide) => guide.slug));
   const latestGuides = [...guides]
     .sort((a, b) => new Date(b.updated) - new Date(a.updated))
@@ -153,14 +161,14 @@ export default function HomePage() {
     mainEntity: FAQS.map((faq) => ({
       "@type": "Question",
       name: faq.q,
-      acceptedAnswer: { "@type": "Answer", text: faq.a },
+      acceptedAnswer: { "@type": "Answer", text: faq.a.replace(/:$/, ".") },
     })),
   };
 
   return (
     <div className="container hp">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(siteLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd) }} />
 
       {/* ---------- Cover hero ---------- */}
       <section className="hp-hero" aria-labelledby="hp-title">

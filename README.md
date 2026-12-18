@@ -1,10 +1,10 @@
 # Leonida HQ — Unofficial GTA 6 Guides & Tools
 
-Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **70 English
-guides + 19 working tools** (100% Progress Tracker, Missable Save
+Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **75 English
+guides + 30 working tools** (100% Progress Tracker, Missable Save
 Checker, Money Planner, Cheat Practice Tool, Settings Wizard, Session
 Planner, Save Slot Planner, Budget Splitter, Completion Pace Calculator,
-Download Time Estimator, Storage Space Planner, Electricity Cost Calculator, Cost Per Hour Calculator, Viewing Distance Calculator, Data Cap Planner, Sensitivity Converter, FPS & Frame Time Calculator, Monitor Height & Desk Setup Calculator, Screen Size Comparison Calculator), search, categories, Editor's Picks / recommended sections,
+Download Time Estimator, Storage Space Planner, Electricity Cost Calculator, Cost Per Hour Calculator, Viewing Distance Calculator, Data Cap Planner, Sensitivity Converter, FPS & Frame Time Calculator, Monitor Height & Desk Setup Calculator, Screen Size Comparison Calculator, Aspect Ratio, Resolution & PPI, Streaming Bitrate, Safe Listening, HDMI Bandwidth, Subscription Cost, Storage Price-per-GB, Input Lag Budget, Field of View, Chair & Desk Ergonomics aur Cable Length & Slack calculators), search, categories, Editor's Picks / recommended sections,
 About / Contact / Privacy / Terms / Disclaimer / Editorial Policy pages,
 sitemap, robots, RSS feed (`/feed.xml`) aur social share image
 (OG/Twitter) ke sath. Site ki tamam images original SVG illustrations
@@ -406,3 +406,24 @@ Phir:
 > share image, related guides, Guide Finder points aur icon hai; saari
 > qeematein user khud dalta hai, koi invented price ya medical dawa
 > nahi. Sitemap aur search naye pages ko khud shamil kar lete hain.
+
+> **Batch note (17 December 2026, v2.9.0):** Scheduled daily batch mein
+> 5 naye original English guides (`lib/guides-extra-j.js`: room lighting
+> aur screen glare, NAT type aur router checks, console storage expansion
+> buying, spoiler-safe social media muting, TV stand aur wall mount
+> safety) aur 1 naya tool (Cable Length & Slack Calculator — across + up
+> measurement, corners aur slack mila kar asal cable length aur agli
+> retail size) add hua hai — kul **75 guides + 30 tools**. Har naye guide
+> ko 2 purane guides se inbound link mila hai, tool ka apna share image,
+> related guides, Guide Finder points aur icon hai. Sitemap, RSS feed aur
+> instant search naye pages ko khud shamil kar lete hain (guide-meta build
+> par khud ban jata hai).
+
+## v3.0.0 Ultimate + Google rank readiness (18 December 2026)
+
+- 21 sab se patle guides gehre kiye (naya section + FAQ), average guide ab ~604 words.
+- Titles mein GTA 6 search intent, pillar guides featured, internal links mazboot (koi orphan nahi), Guide Finder mein saaray guides.
+- Published/Updated dates alag aur sachay, About/Editorial mein process + AI-assistance disclosure, sources zyada guides par.
+- Schema saaf: FAQ jawab mukammal, breadcrumb match, Organization har tool page par, JSON-LD safe.
+- Speed: pehle load par fade khatam (LCP), cards memo, search results cap, tools page groups, CLS reserve.
+- Domain + Search Console + AdSense ab bhi user ke steps hain; ranking ki guarantee nahi.

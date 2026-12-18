@@ -81,6 +81,7 @@ export default function RootLayout({ children }) {
               "document.documentElement.dataset.textSize=sizes.indexOf(s.textSize)>-1?s.textSize:'medium';" +
               "var dev=window.matchMedia('(prefers-reduced-motion: reduce)').matches;" +
               "document.documentElement.dataset.reduceMotion=(typeof s.reduceMotion==='boolean'?s.reduceMotion:dev)?'true':'false';" +
+              "if(localStorage.getItem('leonida-hq-favourite-tools')||localStorage.getItem('leonida-hq-recent-tools')||localStorage.getItem('leonida-hq-saved-guides'))document.documentElement.dataset.personal='true';" +
               "}catch(e){}",
           }}
         />

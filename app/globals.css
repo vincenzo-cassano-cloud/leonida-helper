@@ -2594,3 +2594,32 @@ html[data-reduce-motion="true"] .hp-float:hover { transform: none !important; }
 @media print {
   .hp-ticker, .hp-finder, .hp-float, .hp-quick { display: none !important; }
 }
+
+/* ---------- Ultimate v3: CWV / a11y polish layer ---------- */
+/* No fade on initial load: LCP text/art must paint immediately.
+   Route-change animation lives on main.page-enter if present. */
+main { animation: none; }
+.hero-anim { animation-duration: .35s; }
+/* Reserve space for personal strips so returning visitors get
+   no layout shift when localStorage content mounts. */
+html[data-personal="true"] .personal-tools-slot { min-height: 13rem; }
+.guide-actions-message { min-height: 1.4em; }
+/* Header: stop mid-width crowding on tablets/small laptops. */
+@media (max-width: 1240px) { .brand small, .nav-kbd { display: none; } .main-nav a { padding-inline: .6rem; } }
+@media (max-width: 860px) { .site-header { backdrop-filter: none; background: rgba(7,10,28,.97); } }
+.menu-button { min-height: 2.75rem; }
+/* Touch targets + focus visibility */
+.breadcrumbs a, .toc-box a, .card-kicker a { display: inline-block; padding-block: .5rem; }
+.faq-box summary { padding: .8rem 0; cursor: pointer; font-weight: 700; min-height: 2.75rem; }
+.card h3 a:focus-visible::after, .hp-cat h3 a:focus-visible::after { outline: 2px solid var(--link, #7dd3fc); outline-offset: -2px; }
+.settings-dialog { max-height: calc(100dvh - 2rem); overflow-y: auto; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.guide-card { contain-intrinsic-size: auto 500px; }
+.tool-card { contain-intrinsic-size: auto 340px; }
+input, select, textarea { border-color: #5b6cb8; }
+@media (max-width: 1080px) { .article-layout { grid-template-columns: 1fr; } }
+@media print {
+  .tool-panel, .result-box, .hp-hero, .category-hero { background: #fff !important; color: #111 !important; }
+  .tool-related, .section.tools-band { display: none !important; }
+  details { } details > * { display: block !important; }
+}

@@ -145,9 +145,9 @@ export default function SearchClient() {
 
       {matchedTools.length > 0 && (
         <>
-          <h2 style={{ marginTop: 36 }}>Tools</h2>
+          <h2 style={{ marginTop: 36 }}>Tools ({matchedTools.length})</h2>
           <div className="grid">
-            {matchedTools.map((tool) => (
+            {matchedTools.slice(0, 12).map((tool) => (
               <ToolCard key={tool.slug} tool={tool} />
             ))}
           </div>
@@ -156,9 +156,9 @@ export default function SearchClient() {
 
       {matchedGuides.length > 0 && (
         <>
-          <h2 style={{ marginTop: 36 }}>Guides</h2>
+          <h2 style={{ marginTop: 36 }}>Guides ({matchedGuides.length})</h2>
           <div className="grid">
-            {matchedGuides.map((guide) => (
+            {matchedGuides.slice(0, 24).map((guide) => (
               <GuideCard key={guide.slug} guide={guide} />
             ))}
           </div>
