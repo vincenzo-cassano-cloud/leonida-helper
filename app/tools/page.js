@@ -7,10 +7,10 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import PersonalTools from "@/components/PersonalTools";
 
 
-// Grouped so 30 tools stay findable without client-side filtering.
+// Grouped so 32 tools stay findable without client-side filtering.
 const TOOL_GROUPS = [
-  { id: "trackers", title: "Trackers & Planners", blurb: "Checklists and plans that save in your browser.", slugs: ["progress-tracker","missable-checker","session-planner","save-rotation","completion-pace","cheat-practice"] },
-  { id: "money", title: "Money & Buying Calculators", blurb: "Targets, budgets and honest cost comparisons.", slugs: ["money-planner","budget-splitter","cost-per-hour-calculator","electricity-cost-calculator","subscription-cost-comparator","storage-price-per-gb-comparator"] },
+  { id: "trackers", title: "Trackers & Planners", blurb: "Checklists and plans that save in your browser.", slugs: ["progress-tracker","missable-checker","session-planner","save-rotation","completion-pace","cheat-practice","backlog-planner"] },
+  { id: "money", title: "Money & Buying Calculators", blurb: "Targets, budgets and honest cost comparisons.", slugs: ["money-planner","budget-splitter","cost-per-hour-calculator","electricity-cost-calculator","subscription-cost-comparator","storage-price-per-gb-comparator","warranty-expiry-planner"] },
   { id: "downloads", title: "Downloads & Storage", blurb: "Sizes, speeds, caps and drive space.", slugs: ["download-estimator","storage-planner","data-cap-planner"] },
   { id: "display", title: "Display, Settings & Comfort", blurb: "Screens, sensitivity, sound and desk setup.", slugs: ["settings-wizard","viewing-distance-calculator","sensitivity-converter","fps-frame-time-calculator","monitor-height-calculator","screen-size-comparison-calculator","aspect-ratio-calculator","resolution-ppi-calculator","streaming-bitrate-calculator","safe-listening-calculator","hdmi-bandwidth-checker","input-lag-budget-calculator","field-of-view-calculator","chair-desk-ergonomics-calculator","cable-length-slack-calculator"] },
 ];

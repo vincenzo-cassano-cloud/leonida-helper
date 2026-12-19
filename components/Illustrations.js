@@ -449,6 +449,18 @@ export function ToolIcon({ slug }) {
         <circle cx="40" cy="44" r="2.4" fill="currentColor" stroke="none" />
       </g>
     ),
+    "backlog-planner": (
+      <g {...common}>
+        <path d="M10 40 h28 M14 40 V22 h6 v18 M24 40 V14 h6 v26 M34 40 V27 h6 v13" />
+        <path d="M12 10 l8 4 l7 -6 l9 5" />
+      </g>
+    ),
+    "warranty-expiry-planner": (
+      <g {...common}>
+        <path d="M24 6 l14 5 v12 c0 9 -6 15 -14 19 c-8 -4 -14 -10 -14 -19 V11 Z" />
+        <path d="M17 24 l5 5 l9 -10" />
+      </g>
+    ),
   };
   return (
     <svg

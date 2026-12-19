@@ -427,3 +427,27 @@ Phir:
 - Schema saaf: FAQ jawab mukammal, breadcrumb match, Organization har tool page par, JSON-LD safe.
 - Speed: pehle load par fade khatam (LCP), cards memo, search results cap, tools page groups, CLS reserve.
 - Domain + Search Console + AdSense ab bhi user ke steps hain; ranking ki guarantee nahi.
+
+> **Batch note (18 December 2026, v3.1.0):** Scheduled daily batch mein
+> 5 naye original English guides (`lib/guides-extra-k.js`: HDMI cable
+> buying, soundbar/headset/TV speakers, console power protection, disc
+> care aur used disc checks, internet speed test) aur 1 naya tool (Game
+> Backlog Planner — games, hours, weekly time aur buffer se finish date)
+> add hua hai — kul **80 guides + 31 tools**. Har naye guide ko 2 purane
+> guides se inbound link mila hai, tool ka apna share image, related
+> guides, Guide Finder points aur icon hai. Sitemap, RSS feed aur instant
+> search naye pages ko khud shamil kar lete hain (guide-meta build par
+> khud ban jata hai).
+
+> **Batch note (19 December 2026, v3.2.0):** Aaj ke batch mein 5 naye
+> original English guides (`lib/guides-extra-l.js`: extended warranty
+> buying, purana console bechna aur data wipe, adaptive controller
+> accessibility, naye console par data transfer, parental controls
+> setup) aur 1 naya tool (Warranty Expiry Planner — purchase date aur
+> warranty months se exact expiry date, bache hue din aur reminder
+> date) add hua hai. Kal ka parked batch v3.1.0 bhi isi push mein
+> shamil hai — kul **85 guides + 32 tools**. Har naye guide ko 3 purane
+> guides se inbound link mila hai, tool ka apna share image, related
+> guides, Guide Finder points aur icon hai. Sitemap, RSS feed aur
+> instant search naye pages ko khud shamil kar lete hain (guide-meta
+> build par khud ban jata hai).
