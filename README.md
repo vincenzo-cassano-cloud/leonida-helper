@@ -1,7 +1,7 @@
 # Leonida HQ — Unofficial GTA 6 Guides & Tools
 
-Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **75 English
-guides + 30 working tools** (100% Progress Tracker, Missable Save
+Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **100 English
+guides + 35 working tools** (100% Progress Tracker, Missable Save
 Checker, Money Planner, Cheat Practice Tool, Settings Wizard, Session
 Planner, Save Slot Planner, Budget Splitter, Completion Pace Calculator,
 Download Time Estimator, Storage Space Planner, Electricity Cost Calculator, Cost Per Hour Calculator, Viewing Distance Calculator, Data Cap Planner, Sensitivity Converter, FPS & Frame Time Calculator, Monitor Height & Desk Setup Calculator, Screen Size Comparison Calculator, Aspect Ratio, Resolution & PPI, Streaming Bitrate, Safe Listening, HDMI Bandwidth, Subscription Cost, Storage Price-per-GB, Input Lag Budget, Field of View, Chair & Desk Ergonomics aur Cable Length & Slack calculators), search, categories, Editor's Picks / recommended sections,
@@ -451,3 +451,74 @@ Phir:
 > guides, Guide Finder points aur icon hai. Sitemap, RSS feed aur
 > instant search naye pages ko khud shamil kar lete hain (guide-meta
 > build par khud ban jata hai).
+
+> **Batch note (20 December 2026, v3.3.0):** Aaj ke scheduled daily
+> batch mein 5 naye original English guides (`lib/guides-extra-m.js`:
+> gaming chair buying, desk cable management, console subscription
+> value, game library organisation, slow-travel exploration) aur 1
+> naya tool (Trade-In Value Estimator — price paid, age aur condition
+> se trade-in vs private-sale range, sirf estimate, quote nahi) add
+> hua hai — kul **90 guides + 33 tools**. Har naye guide ko 2 purane
+> guides se inbound link mila hai, tool ka apna share image, related
+> guides, Guide Finder points aur icon hai. Sitemap, RSS feed aur
+> instant search naye pages ko khud shamil kar lete hain (guide-meta
+> build par khud ban jata hai).
+
+> **Batch note (21 December 2026, v3.4.0):** Aaj ke scheduled daily
+> batch mein 5 naye original English guides (`lib/guides-extra-n.js`:
+> difficulty settings choosing, aim assist aur camera settings, remote
+> play setup, streamer privacy aur safety, price tracking aur wishlist)
+> aur 1 naya tool (Sale Discount Calculator — sale percentage, extra
+> coupon aur delivery se true final price aur asal bachat; stacked
+> discounts add nahi hotay, multiply hotay hain) add hua hai. Kal ka
+> parked batch v3.3.0 bhi isi push mein shamil hai — kul
+> **95 guides + 34 tools**. Har naye guide ko 2 purane guides se
+> inbound link mila hai, tool ka apna share image, related guides,
+> Guide Finder points aur icon hai. Homepage ki "last updated" date
+> `lib/site.js` mein 21 December 2026 kar di hai. Sitemap, RSS feed aur
+> instant search naye pages ko khud shamil kar lete hain (guide-meta
+> build par khud ban jata hai).
+
+> **Batch note (22 December 2026, v3.5.0):** Aaj ke scheduled daily
+> batch mein 5 naye original English guides (`lib/guides-extra-o.js`:
+> console rest mode aur downloads, controller cleaning aur care, kids
+> ke kamray mein honay par khelna, internet outage par offline play,
+> bahar mulk se games khareedna aur region checks) aur 1 naya tool
+> (Controller Charge Time Calculator — battery mAh, voltage aur
+> charger watts se full-charge aur 20–80% top-up ka andaza) add hua
+> hai. Parked batches v3.3.0 + v3.4.0 bhi isi push mein shamil hain —
+> kul **100 guides + 35 tools** ready hain (live tab honge jab push
+> approve ho jaye). Har naye guide ko 2 purane guides se inbound link
+> mila hai, tool ka apna share image, related guides, Guide Finder
+> points aur icon hai. Homepage ki "last updated" date `lib/site.js`
+> mein 22 December 2026 kar di hai. Sitemap, RSS feed aur instant
+> search naye pages ko khud shamil kar lete hain (guide-meta build par
+> khud ban jata hai).
+
+> **Batch note (23 December 2026, v3.6.0):** Aaj ke scheduled daily
+> batch mein 5 naye original English guides (`lib/guides-extra-p.js`:
+> TV audio delay aur lip-sync, ghar shift karne par console setup,
+> games trade-in ki timing, console fan noise aur overheating,
+> holiday gaming time planning) aur 1 naya tool (UPS Runtime
+> Calculator — battery Wh, console/TV load, efficiency aur reserve
+> se runtime ka andaza, taake save karke sakoon se shutdown ho sakay)
+> add hua hai. Parked batches v3.3.0 + v3.4.0 + v3.5.0 bhi isi push
+> mein shamil hain — kul **105 guides + 36 tools** ready hain (live
+> tab honge jab push approve ho jaye). Har naye guide ko 2 purane
+> guides se inbound link mila hai, tool ka apna share image, related
+> guides, Guide Finder points aur icon hai. Homepage ki "last
+> updated" date `lib/site.js` mein 23 December 2026 kar di hai.
+> Sitemap, RSS feed aur instant search naye pages ko khud shamil kar
+> lete hain (guide-meta build par khud ban jata hai).
+
+> **Batch note (24 December 2026, v3.7.0):** Aaj user ki request par
+> 5 naye original tools add hue hain — Capture Storage Estimator,
+> Desk Space Planner, Speaker Placement Calculator, Monitor Arm
+> Load Checker aur Currency Price Converter. Har tool ka apna
+> page, validation, copy/reset, localStorage, share images, icon,
+> related guides aur Guide Finder points hain; koi invented GTA
+> data, price ya rate nahi — sab hisaab user ke diye numbers se
+> hota hai aur estimates saaf labelled hain. Parked batches sameet
+> kul **105 guides + 41 tools** ready hain (live tab honge jab
+> push approve ho jaye). Homepage ki "last updated" date
+> `lib/site.js` mein 24 December 2026 kar di hai.

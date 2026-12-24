@@ -461,6 +461,57 @@ export function ToolIcon({ slug }) {
         <path d="M17 24 l5 5 l9 -10" />
       </g>
     ),
+    "trade-in-value-estimator": (
+      <g {...common}>
+        <path d="M10 16 h24 M28 9 l7 7 -7 7" />
+        <path d="M38 34 H14 M20 27 l-7 7 7 7" />
+      </g>
+    ),
+    "sale-discount-calculator": (
+      <g {...common}>
+        <path d="M8 8 h16 l16 16 -16 16 L8 24 Z" />
+        <circle cx="16" cy="16" r="2.6" />
+        <path d="M30 20 L20 30" />
+      </g>
+    ),
+    "controller-charge-time-calculator": (
+      <g {...common}>
+        <rect x="6" y="16" width="32" height="16" rx="3" />
+        <path d="M42 21 v6" />
+        <path d="M24 19 l-5 6 h5 l-3 5" />
+      </g>
+    ),
+    "ups-runtime-calculator": (
+      <g {...common}>
+        <rect x="8" y="10" width="32" height="28" rx="3" />
+        <path d="M26 15 l-7 10 h6 l-3 8 8 -11 h-6 Z" />
+      </g>
+    ),
+    "capture-storage-estimator": (
+      <g {...common}>
+        <rect x="7" y="13" width="26" height="22" rx="3" /><path d="M33 21 l8-5 v18 l-8-5" /><circle cx="20" cy="24" r="5" />
+      </g>
+    ),
+    "desk-space-planner": (
+      <g {...common}>
+        <path d="M6 16 h36 M10 16 v18 M38 16 v18" /><rect x="17" y="7" width="14" height="9" rx="1" /><path d="M15 24 h18" />
+      </g>
+    ),
+    "speaker-placement-calculator": (
+      <g {...common}>
+        <path d="M10 18 v12 h6 l10 8 V10 L16 18 Z" /><path d="M32 17 q6 7 0 14 M37 13 q9 11 0 22" />
+      </g>
+    ),
+    "monitor-arm-load-checker": (
+      <g {...common}>
+        <path d="M10 40 h18 M19 40 V24 l14-8" /><rect x="30" y="8" width="13" height="16" rx="2" /><circle cx="19" cy="24" r="2.4" />
+      </g>
+    ),
+    "currency-price-converter": (
+      <g {...common}>
+        <circle cx="24" cy="24" r="17" /><path d="M7 24 h34 M24 7 q8 8 0 34 M24 7 q-8 8 0 34" />
+      </g>
+    ),
   };
   return (
     <svg
