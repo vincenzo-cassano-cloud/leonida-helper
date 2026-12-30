@@ -7,12 +7,12 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import PersonalTools from "@/components/PersonalTools";
 
 
-// Grouped so 41 tools stay findable without client-side filtering.
+// Grouped so 44 tools stay findable without client-side filtering.
 const TOOL_GROUPS = [
   { id: "trackers", title: "Trackers & Planners", blurb: "Checklists and plans that save in your browser.", slugs: ["progress-tracker","missable-checker","session-planner","save-rotation","completion-pace","cheat-practice","backlog-planner"] },
   { id: "money", title: "Money & Buying Calculators", blurb: "Targets, budgets and honest cost comparisons.", slugs: ["money-planner","budget-splitter","cost-per-hour-calculator","electricity-cost-calculator","subscription-cost-comparator","storage-price-per-gb-comparator","warranty-expiry-planner","trade-in-value-estimator","sale-discount-calculator","currency-price-converter"] },
   { id: "downloads", title: "Downloads & Storage", blurb: "Sizes, speeds, caps and drive space.", slugs: ["download-estimator","storage-planner","data-cap-planner","capture-storage-estimator"] },
-  { id: "display", title: "Display, Settings & Comfort", blurb: "Screens, sensitivity, sound and desk setup.", slugs: ["settings-wizard","viewing-distance-calculator","sensitivity-converter","fps-frame-time-calculator","monitor-height-calculator","screen-size-comparison-calculator","aspect-ratio-calculator","resolution-ppi-calculator","streaming-bitrate-calculator","safe-listening-calculator","hdmi-bandwidth-checker","input-lag-budget-calculator","field-of-view-calculator","chair-desk-ergonomics-calculator","cable-length-slack-calculator","controller-charge-time-calculator","ups-runtime-calculator","desk-space-planner","speaker-placement-calculator","monitor-arm-load-checker"] },
+  { id: "display", title: "Display, Settings & Comfort", blurb: "Screens, sensitivity, sound and desk setup.", slugs: ["settings-wizard","viewing-distance-calculator","sensitivity-converter","fps-frame-time-calculator","monitor-height-calculator","screen-size-comparison-calculator","aspect-ratio-calculator","resolution-ppi-calculator","streaming-bitrate-calculator","safe-listening-calculator","hdmi-bandwidth-checker","input-lag-budget-calculator","field-of-view-calculator","chair-desk-ergonomics-calculator","cable-length-slack-calculator","controller-charge-time-calculator","ups-runtime-calculator","desk-space-planner","speaker-placement-calculator","monitor-arm-load-checker","controller-battery-life-estimator","projector-throw-distance-calculator","bias-light-length-calculator","acoustic-panel-coverage-calculator","room-mode-calculator","screenshot-print-size-calculator"] },
 ];
 
 export const metadata = pageMetadata({

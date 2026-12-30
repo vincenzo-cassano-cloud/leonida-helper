@@ -1,7 +1,7 @@
 # Leonida HQ — Unofficial GTA 6 Guides & Tools
 
-Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **100 English
-guides + 35 working tools** (100% Progress Tracker, Missable Save
+Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **137 English
+guides + 47 working tools** (100% Progress Tracker, Missable Save
 Checker, Money Planner, Cheat Practice Tool, Settings Wizard, Session
 Planner, Save Slot Planner, Budget Splitter, Completion Pace Calculator,
 Download Time Estimator, Storage Space Planner, Electricity Cost Calculator, Cost Per Hour Calculator, Viewing Distance Calculator, Data Cap Planner, Sensitivity Converter, FPS & Frame Time Calculator, Monitor Height & Desk Setup Calculator, Screen Size Comparison Calculator, Aspect Ratio, Resolution & PPI, Streaming Bitrate, Safe Listening, HDMI Bandwidth, Subscription Cost, Storage Price-per-GB, Input Lag Budget, Field of View, Chair & Desk Ergonomics aur Cable Length & Slack calculators), search, categories, Editor's Picks / recommended sections,
@@ -522,3 +522,92 @@ Phir:
 > kul **105 guides + 41 tools** ready hain (live tab honge jab
 > push approve ho jaye). Homepage ki "last updated" date
 > `lib/site.js` mein 24 December 2026 kar di hai.
+
+> **Batch note (24 December 2026, dopahar + timely guides):** Dopahar
+> ke scheduled batch mein 5 naye guides (`lib/guides-extra-q.js`) aur
+> 1 naya tool (Controller Battery Life Estimator) add hua, aur usi
+> ke upar 2 timely guides (`lib/guides-extra-r.js`: GTA 6 Christmas
+> update/snow confusion — 24 Dec tak koi official Christmas event ya
+> snow announce nahi hua, snow wala event GTA Online ka hai; aur
+> five chapters / January 2027 DLC rumor ka fact-check — Rockstar ne
+> kuch announce nahi kiya, rumor ko fact nahi likha) locally add
+> kar diye hain. Kul **112 guides + 42 tools** ready hain — ye abhi
+> LOCAL hain, live nahi; live tab honge jab user "Push" keh kar
+> approve kare. Homepage ki date `lib/site.js` mein 24 December
+> 2026 hi hai.
+
+> **Batch note (25 December 2026):** Aaj ke scheduled daily batch mein
+> 5 naye original English guides (`lib/guides-extra-s.js`: TV overscan
+> screen-fit, wired vs wireless controller, screenshot privacy aur
+> metadata, projector gaming setup, 2027 gaming goals planning) aur
+> 1 naya tool (Projector Throw Distance Calculator — screen diagonal,
+> throw ratio range aur room ki asal depth se lens distance ka range
+> aur fits/does-not-fit verdict; sab hisaab user ke diye numbers se)
+> locally add hua hai. Parked batches sameet kul **117 guides + 43
+> tools** ready hain — ye abhi LOCAL hain, live nahi; live site par
+> abhi **105 guides + 41 tools** hain, aur ye batch tab live hoga jab
+> user "Push" keh kar approve kare. Har naye guide ko 2 purane guides
+> se inbound link mila hai, tool ka apna share image, related guides,
+> Guide Finder points aur icon hai. Homepage ki date `lib/site.js`
+> mein 25 December 2026 hai.
+
+> **Batch note (26 December 2026):** Aaj ke scheduled daily batch mein
+> 5 naye original English guides (`lib/guides-extra-t.js`: Boxing Day
+> gift exchange, TV bias lighting setup, HDMI ARC/eARC soundbar setup,
+> game drop karna bina guilt ke, aur mulk badalne par gaming account
+> sort karna) aur 1 naya tool (Bias Light Length Calculator — TV ki
+> width/height, inset, slack aur strip ke watts-per-metre se teen-side
+> aur chaar-side strip length, kharidne ki miqdaar aur power draw; sab
+> hisaab user ke diye numbers se) locally add hua hai. Parked batches
+> sameet kul **122 guides + 44 tools** ready hain — ye abhi LOCAL hain,
+> live nahi; live site par abhi **105 guides + 41 tools** hain, aur ye
+> sab tab live hoga jab user "Push" keh kar approve kare. Har naye
+> guide ko 2 purane guides se inbound link mila hai, tool ka apna share
+> image, related guides, Guide Finder points aur icon hai. Homepage ki
+> date `lib/site.js` mein 26 December 2026 hai.
+
+> **Batch note (27 December 2026):** Aaj ke scheduled daily batch mein
+> 5 naye original English guides (`lib/guides-extra-u.js`: gaming room
+> acoustics, capture card buying, controller firmware updates, account
+> recovery codes, aur game shelf storage) aur 1 naya tool (Acoustic
+> Panel Coverage Calculator — wall size, panel size, target coverage
+> aur spare allowance se fit/buy panel count; sab hisaab user ke diye
+> numbers se) locally add hua hai. Parked batches sameet kul **127
+> guides + 45 tools** ready hain — ye abhi LOCAL hain, live nahi; live
+> site par abhi **105 guides + 41 tools** hain (24 December 2026 wali
+> homepage date ke sath live check mein confirm), aur ye sab tab live
+> hoga jab user ki pehle wali go-ahead par ek fresh push approve ho.
+> Har naye guide ko 2 purane guides se inbound link mila hai, tool ka
+> apna share image, related guides, Guide Finder points aur icon hai.
+> Homepage ki date `lib/site.js` mein 27 December 2026 hai.
+
+> **Batch note (28 December 2026):** Aaj ke scheduled daily batch mein
+> 5 naye original English guides (`lib/guides-extra-v.js`: subwoofer
+> placement, clip editing workflow, console warranty claim, router
+> placement aur left-handed controller remapping) aur 1 naya tool
+> (Room Mode Calculator — room ki length, width aur height se axial
+> bass mode frequencies; sab hisaab user ke diye numbers se) locally
+> add hua hai. Parked batches sameet kul **132 guides + 46 tools**
+> ready hain — ye abhi LOCAL hain, live nahi; live site par abhi
+> **105 guides + 41 tools** hain (24 December 2026 wali homepage date
+> ke sath live check mein confirm), aur ye sab tab live hoga jab user
+> ki pehle wali go-ahead par ek fresh push approve ho. Har naye guide
+> ko 2 purane guides se inbound link mila hai, tool ka apna share
+> image, related guides, Guide Finder points aur icon hai. Homepage
+> ki date `lib/site.js` mein 28 December 2026 hai.
+
+> **Batch note (29 December 2026):** Aaj ke scheduled daily batch mein
+> 5 naye original English guides (`lib/guides-extra-w.js`: ethernet
+> cable run planning, buying used accessories, printing game
+> screenshots, controller thumbstick wear aur teaching a friend to
+> play) aur 1 naya tool (Screenshot Print Size Calculator — image
+> pixels aur print width se effective sharpness aur sab se bara
+> saaf print size; sab hisaab user ke diye numbers se) locally add
+> hua hai. Parked batches sameet kul **137 guides + 47 tools** ready
+> hain — ye abhi LOCAL hain, live nahi; live site par abhi **105
+> guides + 41 tools** hain (24 December 2026 wali homepage date ke
+> sath live check mein confirm), aur ye sab tab live hoga jab user
+> ki pehle wali go-ahead par ek fresh push approve ho. Har naye
+> guide ko 2 purane guides se inbound link mila hai, tool ka apna
+> share image, related guides, Guide Finder points aur icon hai.
+> Homepage ki date `lib/site.js` mein 29 December 2026 hai.

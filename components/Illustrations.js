@@ -512,6 +512,36 @@ export function ToolIcon({ slug }) {
         <circle cx="24" cy="24" r="17" /><path d="M7 24 h34 M24 7 q8 8 0 34 M24 7 q-8 8 0 34" />
       </g>
     ),
+    "controller-battery-life-estimator": (
+      <g {...common}>
+        <rect x="6" y="17" width="30" height="15" rx="3" /><path d="M40 22 v5 M11 22 v5 M17 22 v5 M23 22 v5" />
+      </g>
+    ),
+    "projector-throw-distance-calculator": (
+      <g {...common}>
+        <rect x="5" y="19" width="13" height="10" rx="2" /><path d="M18 21 L41 12 v24 L18 27 M11 29 v6 M7 35 h9" />
+      </g>
+    ),
+    "bias-light-length-calculator": (
+      <g {...common}>
+        <rect x="13" y="11" width="22" height="17" rx="2" /><path d="M8 8 h32 M8 32 h32 M5 14 v12 M43 14 v12 M19 35 h10" />
+      </g>
+    ),
+    "acoustic-panel-coverage-calculator": (
+      <g {...common}>
+        <rect x="7" y="8" width="15" height="15" rx="2" /><rect x="26" y="8" width="15" height="15" rx="2" /><rect x="7" y="27" width="15" height="13" rx="2" /><path d="M30 34 q4-4 8 0 M29 38 q5-5 10 0" />
+      </g>
+    ),
+    "room-mode-calculator": (
+      <g {...common}>
+        <rect x="6" y="9" width="36" height="30" rx="2" /><path d="M13 24 q3-7 6 0 t6 0 t6 0 t6 0 M13 33 h22" />
+      </g>
+    ),
+    "screenshot-print-size-calculator": (
+      <g {...common}>
+        <rect x="8" y="6" width="32" height="36" rx="2" /><circle cx="17" cy="16" r="3" /><path d="M10 36 l9-9 6 6 5-5 8 8 M14 42 h20" />
+      </g>
+    ),
   };
   return (
     <svg
