@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "How long is your backlog really? Games, honest hours each, hours a week and a detour buffer give a finish date you can plan around.",
   path: "/tools/backlog-planner",
   image: "/tools/backlog-planner/opengraph-image",
-  imageAlt: "Game Backlog Planner — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Game Backlog Planner — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

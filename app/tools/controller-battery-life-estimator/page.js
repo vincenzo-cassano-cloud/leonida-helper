@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   description: "Battery capacity, average draw, daily play hours and a spare reserve, turned into honest hours of play and days between charges for your pad.",
   path: "/tools/controller-battery-life-estimator",
   image: "/tools/controller-battery-life-estimator/opengraph-image",
-  imageAlt: "Controller Battery Life Estimator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Controller Battery Life Estimator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

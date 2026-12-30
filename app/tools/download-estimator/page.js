@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Enter a download size in GB and your speed in Mbps to estimate how long a game download will take and what time it will finish.",
   path: "/tools/download-estimator",
   image: "/tools/download-estimator/opengraph-image",
-  imageAlt: "Download Time Estimator for Games — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Download Time Estimator for Games — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

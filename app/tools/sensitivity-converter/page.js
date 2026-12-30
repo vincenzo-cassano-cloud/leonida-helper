@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Convert mouse DPI and in-game sensitivity into eDPI, work out cm per 360 with your game's yaw, and find the sensitivity that keeps your aim feel.",
   path: "/tools/sensitivity-converter",
   image: "/tools/sensitivity-converter/opengraph-image",
-  imageAlt: "GTA 6 Sensitivity Converter: eDPI — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "GTA 6 Sensitivity Converter: eDPI — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

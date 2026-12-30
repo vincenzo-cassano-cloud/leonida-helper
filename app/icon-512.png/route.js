@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// Original Leonida HQ icon, drawn with plain shapes (sunset disc,
+// Original Neon Vice HQ icon, drawn with plain shapes (sunset disc,
 // skyline stripes, palm) to match public/favicon.svg. Generated
 // as PNG because installability/apple-touch/publisher-logo
 // consumers do not accept SVG.

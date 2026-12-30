@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Check whether HDMI 1.4, 2.0 or 2.1 can carry your resolution, refresh rate, chroma and bit depth, with an estimated required bandwidth in Gbps.",
   path: "/tools/hdmi-bandwidth-checker",
   image: "/tools/hdmi-bandwidth-checker/opengraph-image",
-  imageAlt: "HDMI Bandwidth Checker — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "HDMI Bandwidth Checker — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

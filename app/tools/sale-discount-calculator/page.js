@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Sale percentage, extra coupon and delivery worked into one true final price and real saving — because stacked discounts multiply, they do not add.",
   path: "/tools/sale-discount-calculator",
   image: "/tools/sale-discount-calculator/opengraph-image",
-  imageAlt: "Sale Discount Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Sale Discount Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

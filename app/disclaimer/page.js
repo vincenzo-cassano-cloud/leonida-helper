@@ -6,7 +6,7 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 export const metadata = pageMetadata({
   title: "Disclaimer",
   description:
-    "Leonida HQ is an unofficial fan guide, not affiliated with Rockstar Games or Take-Two Interactive. Trademarks belong to their owners; no downloads offered.",
+    "Neon Vice HQ is an unofficial fan guide, not affiliated with Rockstar Games or Take-Two Interactive. Trademarks belong to their owners; no downloads offered.",
   path: "/disclaimer",
 });
 

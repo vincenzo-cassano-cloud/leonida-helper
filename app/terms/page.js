@@ -6,7 +6,7 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 export const metadata = pageMetadata({
   title: "Terms of Use",
   description:
-    "The terms for using Leonida HQ guides and tools, including unofficial status, accuracy limits, acceptable use, trademarks and liability.",
+    "The terms for using Neon Vice HQ guides and tools, including unofficial status, accuracy limits, acceptable use, trademarks and liability.",
   path: "/terms",
 });
 

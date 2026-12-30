@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Monthly allowance, data already used, download size and update reserve — see whether a big game download fits your cap before you press download.",
   path: "/tools/data-cap-planner",
   image: "/tools/data-cap-planner/opengraph-image",
-  imageAlt: "Data Cap Planner for Game Downloads — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Data Cap Planner for Game Downloads — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

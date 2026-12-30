@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   description: "Desk width and depth against monitor, keyboard and console footprints, showing the surface left over and the depth remaining in front.",
   path: "/tools/desk-space-planner",
   image: "/tools/desk-space-planner/opengraph-image",
-  imageAlt: "Desk Space Planner — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Desk Space Planner — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

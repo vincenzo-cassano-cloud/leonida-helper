@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Compare one or two screens by diagonal size and pixel resolution to see pixels per inch, pixel pitch and which display is sharper at your desk.",
   path: "/tools/resolution-ppi-calculator",
   image: "/tools/resolution-ppi-calculator/opengraph-image",
-  imageAlt: "Resolution & PPI Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Resolution & PPI Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

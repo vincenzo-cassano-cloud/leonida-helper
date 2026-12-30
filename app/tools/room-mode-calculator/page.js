@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   description: "Room length, width and height turned into the axial bass frequencies your room tends to exaggerate, so subwoofer boom stops being a mystery.",
   path: "/tools/room-mode-calculator",
   image: "/tools/room-mode-calculator/opengraph-image",
-  imageAlt: "Room Mode Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Room Mode Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

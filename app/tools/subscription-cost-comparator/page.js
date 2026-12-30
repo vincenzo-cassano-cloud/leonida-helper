@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Compare monthly versus annual subscription plans side by side: yearly cost each way, the saving from paying yearly, and the break-even month.",
   path: "/tools/subscription-cost-comparator",
   image: "/tools/subscription-cost-comparator/opengraph-image",
-  imageAlt: "Subscription Cost Comparator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Subscription Cost Comparator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

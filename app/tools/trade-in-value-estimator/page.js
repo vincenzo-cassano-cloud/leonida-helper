@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "What you paid, how old it is and its condition give a rough trade-in range versus private sale — so you can judge real offers with open eyes.",
   path: "/tools/trade-in-value-estimator",
   image: "/tools/trade-in-value-estimator/opengraph-image",
-  imageAlt: "Trade-In Value Estimator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Trade-In Value Estimator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

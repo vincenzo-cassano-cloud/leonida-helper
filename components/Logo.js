@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-// Leonida HQ original logo: neon sunset disc with stripe cuts, a palm
+// Neon Vice HQ original logo: neon sunset disc with stripe cuts, a palm
 // silhouette and horizon lines inside a rounded midnight tile.
 // Pure inline SVG, no external assets.
 export default function Logo({ size = 44, className = "" }) {

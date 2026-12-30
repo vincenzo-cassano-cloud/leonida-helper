@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Enter your total in-game money and split it by percentage across needs, upgrades, style and reserve. The tool checks percentages add to 100.",
   path: "/tools/budget-splitter",
   image: "/tools/budget-splitter/opengraph-image",
-  imageAlt: "GTA 6 Budget Splitter Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "GTA 6 Budget Splitter Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

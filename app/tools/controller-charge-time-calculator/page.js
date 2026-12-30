@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Battery capacity, voltage and charger watts turned into an honest charge-time estimate, including a 20–80% top-up for between sessions.",
   path: "/tools/controller-charge-time-calculator",
   image: "/tools/controller-charge-time-calculator/opengraph-image",
-  imageAlt: "Controller Charge Time Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Controller Charge Time Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

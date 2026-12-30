@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   description: "Wall size, panel size and a target coverage percentage turned into how many acoustic panels to fit and buy for a calmer gaming room, spares included.",
   path: "/tools/acoustic-panel-coverage-calculator",
   image: "/tools/acoustic-panel-coverage-calculator/opengraph-image",
-  imageAlt: "Acoustic Panel Coverage Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Acoustic Panel Coverage Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

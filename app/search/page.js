@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Search Guides and Tools",
   description:
-    "Search every Leonida HQ GTA 6 guide and free browser tool in one place: money, saves, settings, downloads, completion and safety topics.",
+    "Search every Neon Vice HQ GTA 6 guide and free browser tool in one place: money, saves, settings, downloads, completion and safety topics.",
   path: "/search",
   noindex: true,
 });

@@ -6,7 +6,7 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "How Leonida HQ handles data: no accounts, no analytics and no ads at present, browser-only tool storage, cookies, and future advertising cookies.",
+    "How Neon Vice HQ handles data: no accounts, no analytics and no ads at present, browser-only tool storage, cookies, and future advertising cookies.",
   path: "/privacy-policy",
 });
 

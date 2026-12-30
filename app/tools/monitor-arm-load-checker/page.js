@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   description: "Monitor weight, accessories and the arm rated capacity, showing load percentage, headroom left and whether your safety margin holds.",
   path: "/tools/monitor-arm-load-checker",
   image: "/tools/monitor-arm-load-checker/opengraph-image",
-  imageAlt: "Monitor Arm Load Checker — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Monitor Arm Load Checker — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

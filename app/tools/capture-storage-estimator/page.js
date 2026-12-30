@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   description: "Capture bitrate, minutes recorded each week and how long you keep clips, turned into gigabytes used and how soon your free space runs out.",
   path: "/tools/capture-storage-estimator",
   image: "/tools/capture-storage-estimator/opengraph-image",
-  imageAlt: "Capture Storage Estimator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Capture Storage Estimator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Enter your current money, target and earnings per session to estimate the sessions and hours you need to reach your GTA 6 money goal.",
   path: "/tools/money-planner",
   image: "/tools/money-planner/opengraph-image",
-  imageAlt: "GTA 6 Money Planner Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "GTA 6 Money Planner Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

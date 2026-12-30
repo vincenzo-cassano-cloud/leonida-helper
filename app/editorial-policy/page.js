@@ -6,7 +6,7 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 export const metadata = pageMetadata({
   title: "Editorial Policy",
   description:
-    "How Leonida HQ writes and checks its unofficial GTA 6 guides: original work, honest labelling, no invented details, dated updates and corrections.",
+    "How Neon Vice HQ writes and checks its unofficial GTA 6 guides: original work, honest labelling, no invented details, dated updates and corrections.",
   path: "/editorial-policy",
 });
 

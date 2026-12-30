@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Measure across and up, count the corners, add honest slack — get the cable length to buy for HDMI, ethernet or power runs that actually reach.",
   path: "/tools/cable-length-slack-calculator",
   image: "/tools/cable-length-slack-calculator/opengraph-image",
-  imageAlt: "Cable Length & Slack Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Cable Length & Slack Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

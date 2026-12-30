@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Enter TV or monitor size and seating distance to see the usual comfort range and how much of your view the screen fills before you buy.",
   path: "/tools/viewing-distance-calculator",
   image: "/tools/viewing-distance-calculator/opengraph-image",
-  imageAlt: "Viewing Distance Calculator: TV — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Viewing Distance Calculator: TV — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

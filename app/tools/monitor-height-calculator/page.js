@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Enter seated eye height, desk height and screen size to find the comfortable monitor centre height, top edge and how far to raise the screen.",
   path: "/tools/monitor-height-calculator",
   image: "/tools/monitor-height-calculator/opengraph-image",
-  imageAlt: "Monitor Height & Desk Setup Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Monitor Height & Desk Setup Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

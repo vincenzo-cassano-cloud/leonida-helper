@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "From popliteal height or your own height, estimate a comfortable seat height, desk height and armrest height range for long gaming sessions.",
   path: "/tools/chair-desk-ergonomics-calculator",
   image: "/tools/chair-desk-ergonomics-calculator/opengraph-image",
-  imageAlt: "Chair & Desk Ergonomics Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Chair & Desk Ergonomics Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   description: "Image pixels and the print width you fancy, turned into effective sharpness and the largest poster size your capture can honestly handle.",
   path: "/tools/screenshot-print-size-calculator",
   image: "/tools/screenshot-print-size-calculator/opengraph-image",
-  imageAlt: "Screenshot Print Size Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Screenshot Print Size Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

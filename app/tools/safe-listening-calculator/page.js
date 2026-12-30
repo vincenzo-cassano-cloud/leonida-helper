@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Estimate weekly headphone listening exposure from level, hours and days, with cautious break guidance — general information, not medical advice.",
   path: "/tools/safe-listening-calculator",
   image: "/tools/safe-listening-calculator/opengraph-image",
-  imageAlt: "Safe Listening Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Safe Listening Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

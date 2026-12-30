@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Your Saved Guides",
   description:
-    "Guides you saved on Leonida HQ, stored in your browser only on this device. No account, no tracking and nothing is sent to us.",
+    "Guides you saved on Neon Vice HQ, stored in your browser only on this device. No account, no tracking and nothing is sent to us.",
   path: "/saved",
   noindex: true,
 });

@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   description: "Screen diagonal, throw ratio range and the depth your room really has, turned into the lens distance range that fills your wall — before you drill.",
   path: "/tools/projector-throw-distance-calculator",
   image: "/tools/projector-throw-distance-calculator/opengraph-image",
-  imageAlt: "Projector Throw Distance Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Projector Throw Distance Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

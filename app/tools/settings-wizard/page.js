@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Choose your platform, screen, preference and room lighting for general GTA 6 settings guidance. No invented performance claims, just starting points.",
   path: "/tools/settings-wizard",
   image: "/tools/settings-wizard/opengraph-image",
-  imageAlt: "GTA 6 Settings Wizard: TV & Console — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "GTA 6 Settings Wizard: TV & Console — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

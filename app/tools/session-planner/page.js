@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Enter your total goal in hours, session length and sessions per week. The planner estimates your sessions, weeks and finish date.",
   path: "/tools/session-planner",
   image: "/tools/session-planner/opengraph-image",
-  imageAlt: "GTA 6 Session Planner: Play Time — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "GTA 6 Session Planner: Play Time — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

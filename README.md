@@ -1,4 +1,10 @@
-# Leonida HQ — Unofficial GTA 6 Guides & Tools
+# Neon Vice HQ — Unofficial GTA 6 Guides & Tools
+
+**Rebrand note (30 December 2026, version 3.8.0):** Site ka naam ab
+**Neon Vice HQ** hai — trend aur Google par doosri GTA 6 sites ke
+chhotay, yaad rehne walay naamon ko dekh kar ye naam chuna gaya.
+Sirf naam/tagline badla hai: guides, tools, URL aur saved data
+(localStorage) waisay ke waisay hain, kuch delete nahi hua.
 
 Ye ek mukammal Next.js website hai (professional editorial theme ke sath — saaf design, halki si animation, koi splash screen ya heavy 3D effects nahi): **137 English
 guides + 47 working tools** (100% Progress Tracker, Missable Save
@@ -190,7 +196,7 @@ browser mein ye address kholo:
 http://localhost:3000
 ```
 
-Tumhein Leonida HQ ki homepage nazar ani chahiye: hero, search,
+Tumhein Neon Vice HQ ki homepage nazar ani chahiye: hero, search,
 tools, guides aur FAQ ke sath. Guides aur tools par click karke check
 kar lo ke sab khul raha hai.
 

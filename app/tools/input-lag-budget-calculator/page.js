@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Add display lag, controller delay and network ping at your frame rate to estimate total input lag, frames of delay, and the biggest contributor.",
   path: "/tools/input-lag-budget-calculator",
   image: "/tools/input-lag-budget-calculator/opengraph-image",
-  imageAlt: "Input Lag Budget Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Input Lag Budget Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

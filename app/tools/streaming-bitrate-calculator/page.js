@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Pick a stream resolution, frame rate and content type for a sensible starting bitrate range, the upload speed to allow for and data per hour.",
   path: "/tools/streaming-bitrate-calculator",
   image: "/tools/streaming-bitrate-calculator/opengraph-image",
-  imageAlt: "Streaming Bitrate Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Streaming Bitrate Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

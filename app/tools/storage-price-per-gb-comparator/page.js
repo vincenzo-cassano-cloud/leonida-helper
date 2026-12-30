@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Enter price and capacity for two or three drives to compare price per gigabyte and per terabyte, spot the best value, and see the percentage gap.",
   path: "/tools/storage-price-per-gb-comparator",
   image: "/tools/storage-price-per-gb-comparator/opengraph-image",
-  imageAlt: "Storage Price-per-GB Comparator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Storage Price-per-GB Comparator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   description: "Listening distance and a target speaker angle turned into the separation between speakers and how far each one sits from your ears.",
   path: "/tools/speaker-placement-calculator",
   image: "/tools/speaker-placement-calculator/opengraph-image",
-  imageAlt: "Speaker Placement Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Speaker Placement Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

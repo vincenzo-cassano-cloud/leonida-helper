@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Compare two TV or monitor diagonals and see the real width, height and picture-area change — because area grows faster than the inch numbers suggest.",
   path: "/tools/screen-size-comparison-calculator",
   image: "/tools/screen-size-comparison-calculator/opengraph-image",
-  imageAlt: "Screen Size Comparison Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Screen Size Comparison Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

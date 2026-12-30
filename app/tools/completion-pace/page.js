@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Enter current and target completion, percentage gained per session and sessions per week to estimate sessions, weeks and your 100% date.",
   path: "/tools/completion-pace",
   image: "/tools/completion-pace/opengraph-image",
-  imageAlt: "GTA 6 Completion Pace Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "GTA 6 Completion Pace Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

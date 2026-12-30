@@ -37,7 +37,7 @@ const FAQS = [
   },
   {
     q: "Is this site official?",
-    a: "No, and we'd rather be upfront about that. Leonida HQ is an unofficial fan guide with original writing. We're not affiliated with Rockstar Games or Take-Two Interactive.",
+    a: "No, and we'd rather be upfront about that. Neon Vice HQ is an unofficial fan guide with original writing. We're not affiliated with Rockstar Games or Take-Two Interactive.",
     href: "/disclaimer",
     linkText: "Read the disclaimer",
   },
@@ -91,7 +91,7 @@ const PATHS = [
 ];
 
 export const metadata = pageMetadata({
-  title: "Leonida HQ — Unofficial GTA 6 Guides & Tools",
+  title: "Neon Vice HQ — Unofficial GTA 6 Guides & Tools",
   description: site.description,
   path: "/",
   absoluteTitle: true,
@@ -181,7 +181,7 @@ export default function HomePage() {
             GTA 6 guides &amp; tools, <span className="hero-accent">written clearly.</span>
           </h1>
           <p className="hp-lead">
-            Welcome to Leonida HQ — your calm corner of Leonida and Vice City.
+            Welcome to Neon Vice HQ — your neon-lit corner of Leonida and Vice City.
             Original, dated guides for beginners, money, saves, settings and
             the long road to 100%, plus free tools that run in your browser.
             Confirmed facts are labelled confirmed. Reported stuff is labelled
@@ -417,7 +417,7 @@ export default function HomePage() {
 
       {/* ---------- Trust + personal ---------- */}
       <section className="hp-trust reveal" aria-labelledby="trust-heading">
-        <h2 id="trust-heading" className="visually-hidden">How Leonida HQ works</h2>
+        <h2 id="trust-heading" className="visually-hidden">How Neon Vice HQ works</h2>
         <div><strong>Original writing</strong><span>Every guide written for this site, human-edited before publishing.</span></div>
         <div><strong>Honest labels</strong><span>Verified facts and reported information are never blurred together.</span></div>
         <div><strong>No downloads</strong><span>No fake codes, no APKs, no copied artwork or screenshots.</span></div>

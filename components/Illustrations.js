@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-// Leonida HQ original illustrations.
+// Neon Vice HQ original illustrations.
 // Every scene below is drawn in code from simple geometric shapes:
 // a sunset disc, a city skyline, palm silhouettes and one clear
 // symbol per topic. No game artwork, logos, screenshots, stock
@@ -106,7 +106,7 @@ export function CategoryArt({ category, title, className = "" }) {
   const decorative = title === "";
   const label =
     title ||
-    `Original Leonida HQ illustration for ${category || "guide"} articles: a sunset over a city skyline with palm trees`;
+    `Original Neon Vice HQ illustration for ${category || "guide"} articles: a sunset over a city skyline with palm trees`;
   return (
     <svg
       className={`category-art ${className}`.trim()}
@@ -156,7 +156,7 @@ export function HeroArt() {
       className="hero-art"
       viewBox="0 0 560 380"
       role="img"
-      aria-label="Original Leonida HQ illustration: a neon sunset over a coastal city skyline with palm trees, a road and map pins"
+      aria-label="Original Neon Vice HQ illustration: a neon sunset over a coastal city skyline with palm trees, a road and map pins"
       focusable="false"
       preserveAspectRatio="xMidYMid slice"
     >

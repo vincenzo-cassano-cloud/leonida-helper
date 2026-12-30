@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Build your own button sequence and practise it against the timer until it is automatic. No cheat codes are listed here, only practice.",
   path: "/tools/cheat-practice",
   image: "/tools/cheat-practice/opengraph-image",
-  imageAlt: "Button Sequence Practice Tool — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Button Sequence Practice Tool — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

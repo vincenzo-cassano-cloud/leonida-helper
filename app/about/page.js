@@ -8,7 +8,7 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 export const metadata = pageMetadata({
   title: "About Us",
   description:
-    "What Leonida HQ is and who it's for: how our original, unofficial GTA 6 guides and browser tools get written and checked, and how to reach us.",
+    "What Neon Vice HQ is and who it's for: how our original, unofficial GTA 6 guides and browser tools get written and checked, and how to reach us.",
   path: "/about",
 });
 

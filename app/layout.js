@@ -22,8 +22,8 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Leonida HQ — Unofficial GTA 6 Guides & Tools",
-    template: "%s | Leonida HQ",
+    default: "Neon Vice HQ — Unofficial GTA 6 Guides & Tools",
+    template: "%s | Neon Vice HQ",
   },
   description: site.description,
   applicationName: site.name,

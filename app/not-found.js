@@ -2,7 +2,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Page Not Found",
   description:
-    "The page you were looking for does not exist on Leonida HQ. Search the guides and tools, or head back to the homepage.",
+    "The page you were looking for does not exist on Neon Vice HQ. Search the guides and tools, or head back to the homepage.",
   robots: { index: false, follow: true },
 };
 

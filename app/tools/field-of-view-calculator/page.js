@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Enter screen width and viewing distance to work out horizontal and vertical field of view in degrees, with a comfort check against general guidance.",
   path: "/tools/field-of-view-calculator",
   image: "/tools/field-of-view-calculator/opengraph-image",
-  imageAlt: "Field of View Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Field of View Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

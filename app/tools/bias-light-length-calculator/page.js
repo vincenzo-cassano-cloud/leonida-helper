@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   description: "TV width, height, inset and slack turned into the LED strip length to buy for a soft bias-light glow, plus the power draw to check before you stick it on.",
   path: "/tools/bias-light-length-calculator",
   image: "/tools/bias-light-length-calculator/opengraph-image",
-  imageAlt: "Bias Light Length Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Bias Light Length Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

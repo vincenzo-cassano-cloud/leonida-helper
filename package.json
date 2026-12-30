@@ -4,7 +4,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
-  "description": "Leonida HQ - unofficial GTA 6 guides and browser tools in clear English",
+  "description": "Neon Vice HQ - unofficial GTA 6 guides and browser tools in clear English",
   "name": "leonida-helper",
   "private": true,
   "scripts": {
@@ -14,6 +14,6 @@
     "dev": "next dev",
     "start": "next start"
   },
-  "version": "3.7.0",
+  "version": "3.8.0",
   "type": "module"
 }

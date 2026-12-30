@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Enter price paid, hours played, expected total hours and any resale value to see your cost per hour so far, and where it lands if you finish.",
   path: "/tools/cost-per-hour-calculator",
   image: "/tools/cost-per-hour-calculator/opengraph-image",
-  imageAlt: "Cost Per Hour Calculator: Games — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Cost Per Hour Calculator: Games — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

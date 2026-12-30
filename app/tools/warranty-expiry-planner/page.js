@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Purchase date plus warranty length gives the exact expiry date, days left and a reminder date — so a fault gets claimed inside the term, not after.",
   path: "/tools/warranty-expiry-planner",
   image: "/tools/warranty-expiry-planner/opengraph-image",
-  imageAlt: "Warranty Expiry Planner — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Warranty Expiry Planner — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

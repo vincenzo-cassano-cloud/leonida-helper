@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Enter a width and height in pixels to get the simplified aspect ratio, decimal ratio, nearest common ratio, megapixels and a matching scaled height.",
   path: "/tools/aspect-ratio-calculator",
   image: "/tools/aspect-ratio-calculator/opengraph-image",
-  imageAlt: "Aspect Ratio Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Aspect Ratio Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

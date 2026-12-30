@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Tick off story, side activities, collectibles and trophies and watch your GTA 6 percentage grow. Your checklist is saved in your browser.",
   path: "/tools/progress-tracker",
   image: "/tools/progress-tracker/opengraph-image",
-  imageAlt: "GTA 6 100% Progress Tracker — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "GTA 6 100% Progress Tracker — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

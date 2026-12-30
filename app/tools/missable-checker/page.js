@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Answer a few questions and learn how important a manual save is before a big choice or new chapter in GTA 6. General advice only, no spoilers.",
   path: "/tools/missable-checker",
   image: "/tools/missable-checker/opengraph-image",
-  imageAlt: "GTA 6 Missable Save Checker — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "GTA 6 Missable Save Checker — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

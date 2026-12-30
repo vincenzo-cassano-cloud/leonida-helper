@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   description: "A price in another currency, your exchange rate, card fee and tax, combined into the real amount that leaves your account at home.",
   path: "/tools/currency-price-converter",
   image: "/tools/currency-price-converter/opengraph-image",
-  imageAlt: "Currency Price Converter — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Currency Price Converter — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

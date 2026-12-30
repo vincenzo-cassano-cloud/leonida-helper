@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Convert FPS to frame time in milliseconds, compare it with your display's refresh rate, and see the headroom and frame budgets for 30, 60 and 120 Hz.",
   path: "/tools/fps-frame-time-calculator",
   image: "/tools/fps-frame-time-calculator/opengraph-image",
-  imageAlt: "GTA 6 FPS & Frame Time Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "GTA 6 FPS & Frame Time Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

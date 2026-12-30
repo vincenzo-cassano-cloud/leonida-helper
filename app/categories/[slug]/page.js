@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
     description: cat.metaDescription,
     path: `/categories/${cat.slug}`,
     image: `/categories/${cat.slug}/opengraph-image`,
-    imageAlt: `${cat.heading} on Leonida HQ, original sunset skyline illustration`,
+    imageAlt: `${cat.heading} on Neon Vice HQ, original sunset skyline illustration`,
   });
 }
 

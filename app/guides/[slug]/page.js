@@ -45,11 +45,11 @@ export async function generateMetadata({ params }) {
     description: guide.description,
     path: `/guides/${guide.slug}`,
     type: "article",
-    // Long titles skip the " | Leonida HQ" suffix so they are not
+    // Long titles skip the " | Neon Vice HQ" suffix so they are not
     // truncated in search results.
     absoluteTitle: guide.title.length > 46,
     image: `/guides/${guide.slug}/opengraph-image`,
-    imageAlt: `${guide.title} — Leonida HQ ${guide.category} guide, original sunset skyline illustration`,
+    imageAlt: `${guide.title} — Neon Vice HQ ${guide.category} guide, original sunset skyline illustration`,
     article: {
       publishedTime: parseDisplayDate(guide.published || guide.updated).toISOString(),
       modifiedTime: parseDisplayDate(guide.updated).toISOString(),
@@ -167,10 +167,10 @@ export default async function GuidePage({ params }) {
         <figure className="guide-figure hero-anim" style={{ "--d": "290ms" }}>
           <CategoryArt
             category={guide.category}
-            title={`Original Leonida HQ illustration for this ${guide.category} guide: a sunset over a city skyline with palm trees`}
+            title={`Original Neon Vice HQ illustration for this ${guide.category} guide: a sunset over a city skyline with palm trees`}
           />
           <figcaption>
-            Original Leonida HQ illustration for {guide.category} guides. No
+            Original Neon Vice HQ illustration for {guide.category} guides. No
             game artwork or screenshots are used on this site.
           </figcaption>
         </figure>

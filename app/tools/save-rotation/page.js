@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Record each manual save slot with a label, note and date. The planner remembers your list in this browser and shows how old each save is.",
   path: "/tools/save-rotation",
   image: "/tools/save-rotation/opengraph-image",
-  imageAlt: "GTA 6 Save Slot Planner — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "GTA 6 Save Slot Planner — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Battery watt-hours, your console and TV load, efficiency and reserve turned into an honest UPS runtime estimate for a calm save and shutdown.",
   path: "/tools/ups-runtime-calculator",
   image: "/tools/ups-runtime-calculator/opengraph-image",
-  imageAlt: "UPS Runtime Calculator — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "UPS Runtime Calculator — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

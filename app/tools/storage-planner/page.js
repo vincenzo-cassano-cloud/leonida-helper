@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Enter drive size, used space and install size to check whether a big game fits, how much room remains, and whether your update reserve is safe.",
   path: "/tools/storage-planner",
   image: "/tools/storage-planner/opengraph-image",
-  imageAlt: "Console Storage Space Planner — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Console Storage Space Planner — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {

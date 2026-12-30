@@ -6,7 +6,7 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 export const metadata = pageMetadata({
   title: "Contact",
   description:
-    "Contact the Leonida HQ editorial team with corrections, questions, suggestions, or copyright and trademark concerns about our unofficial GTA 6 guides.",
+    "Contact the Neon Vice HQ editorial team with corrections, questions, suggestions, or copyright and trademark concerns about our unofficial GTA 6 guides.",
   path: "/contact",
 });
 
@@ -30,7 +30,7 @@ export default function ContactPage() {
           <div className="notice">
             <p>
               <strong>Email:</strong>{" "}
-              <a href={`mailto:${site.contactEmail}?subject=${encodeURIComponent("Leonida HQ — message from the website")}`}>{site.contactEmail}</a>
+              <a href={`mailto:${site.contactEmail}?subject=${encodeURIComponent("Neon Vice HQ — message from the website")}`}>{site.contactEmail}</a>
             </p>
             <p className="muted">
               We aim to reply to corrections and rights concerns as

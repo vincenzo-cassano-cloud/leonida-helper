@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     "Work out what gaming sessions cost to run: console and TV watts, session length and price per kWh give cost per session, month and year.",
   path: "/tools/electricity-cost-calculator",
   image: "/tools/electricity-cost-calculator/opengraph-image",
-  imageAlt: "Electricity Cost Calculator: Gaming — free Leonida HQ browser tool, original sunset skyline illustration",
+  imageAlt: "Electricity Cost Calculator: Gaming — free Neon Vice HQ browser tool, original sunset skyline illustration",
 });
 
 export default function Page() {
